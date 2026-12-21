@@ -1,0 +1,8 @@
+{
+  "name": "tenshoku-lens",
+  "version": "0.1.0",
+  "description": "Japan job-change (転職) helper: interviews you to build a scoring table, reads recruiting-agency emails and signed-in job sites, and builds a matching report (HTML) in Korean, Japanese, English or Chinese.",
+  "author": { "name": "HIGHSOUL STUDIO" },
+  "repository": "https://github.com/highsoul-studio/tenshoku-lens",
+  "license": "MIT"
+}

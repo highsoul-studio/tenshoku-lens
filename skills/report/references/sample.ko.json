@@ -1,0 +1,1688 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "title": "이직 매칭 리포트: SaaS 백엔드 · 데이터 엔지니어 방향",
+  "subtitle": "doda·리크루트 에이전트·비즈리치·Green·메일 추천 공고를 구인표 원문으로 확인 · 권역 외 근무지·고객처 상주·고정잔업 45h 초과는 아래 \"제외한 공고\"로 분리",
+  "updated": "2026-12-19",
+  "homeStation": "三軒茶屋",
+  "disclaimer": "점수는 구인표 내용으로 판단한 추정치이며 합격을 보장하지 않습니다. 통근 시간은 역 간 소요에 역에서 회사까지 도보를 더한 값입니다. 구인표 원문은 대부분 제3자 제공이 금지돼 있으니 개인 검토용으로만 쓰세요."
+ },
+ "display": {
+  "lang": "ko",
+  "theme": "auto",
+  "hide": []
+ },
+ "profile": {
+  "sourceNote": "doda Web 이력서 · 리크루트 레쥬메 · 비즈리치 직무경력서를 대조해 정리",
+  "facts": [
+   {
+    "label": "기본",
+    "value": "29세 · JLPT N1 · TOEIC 800"
+   },
+   {
+    "label": "현직",
+    "value": "株式会社サンプルコマース (약 300명) · EC 플랫폼 백엔드 개발 · 2022년 4월 입사 → **실무 약 4년 9개월**"
+   },
+   {
+    "label": "업무",
+    "value": "결제·주문 API 개발, 야간 배치 성능 개선, 사내 데이터 파이프라인 일부 운영"
+   },
+   {
+    "label": "희망 방향",
+    "value": "**SaaS 백엔드 · 데이터 엔지니어**, 가능하면 리모트 주 2일 이상"
+   },
+   {
+    "label": "연봉",
+    "value": "현재 약 504만엔 (상여 포함) · 보장분 444만엔"
+   }
+  ],
+  "skills": [
+   "Go",
+   "TypeScript",
+   "Node.js",
+   "PostgreSQL",
+   "AWS",
+   "Terraform",
+   "BigQuery (1년 미만)"
+  ],
+  "focusSkills": [
+   "dbt",
+   "Airflow",
+   "데이터 모델링"
+  ],
+  "strengths": [
+   "결제·주문 같은 핵심 API를 직접 설계한 경험",
+   "백엔드와 데이터 파이프라인을 모두 만져 본 경험",
+   "업무 전부 일본어, 영어 문서 작업 가능"
+  ],
+  "risks": [
+   "데이터 엔지니어 경력 연수가 짧음 (실무 약 1년)",
+   "리드·매니지먼트 경험 없음",
+   "Kubernetes 등 인프라 실무 요건"
+  ]
+ },
+ "japan": {
+  "visa": "기술·인문지식·국제업무",
+  "visaExpiry": "2028-03",
+  "jlpt": "N1",
+  "relocation": false,
+  "note": "이직 후 14일 이내에 출입국재류관리청에 소속기관 변경 신고 필요"
+ },
+ "siteChecks": [
+  {
+   "site": "리크루트 에이전트",
+   "severity": "hi",
+   "items": [
+    "현재 연봉이 **420만**으로 등록 → 실제 504만과 차이",
+    "희망 직종에 데이터 엔지니어 추가 권장"
+   ]
+  },
+  {
+   "site": "doda",
+   "severity": "md",
+   "items": [
+    "자기PR이 결제 API 중심 → 데이터 파이프라인 경험도 추가",
+    "전근 불가로 등록돼 있음"
+   ]
+  },
+  {
+   "site": "비즈리치",
+   "severity": "ok",
+   "items": [
+    "직무경력서 완성. 스카우트 수신 설정만 확인"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "D",
+   "name": "doda",
+   "color": "#C26A1E"
+  },
+  {
+   "id": "R",
+   "name": "리크루트 에이전트",
+   "color": "#2D5BD3"
+  },
+  {
+   "id": "B",
+   "name": "비즈리치",
+   "color": "#0E8A8A"
+  },
+  {
+   "id": "G",
+   "name": "Green",
+   "color": "#B4446E"
+  },
+  {
+   "id": "M",
+   "name": "메일·LinkedIn",
+   "color": "#8A4FB7"
+  }
+ ],
+ "baseline": {
+  "monthlyBase": 300000,
+  "fixedOtPay": 50000,
+  "fixedOtHours": 20,
+  "allowances": 20000,
+  "allowanceNote": "주택수당",
+  "commuteMonthly": 12000,
+  "bonusAnnual": 600000,
+  "dailyHours": 8,
+  "note": "12월 급여명세 기준. 고정잔업 20h분이 포함된 금액이라, 같은 월급이면 고정잔업 시간이 적은 회사가 실질적으로 유리합니다."
+ },
+ "criteria": {
+  "overtime": {
+   "label": "잔업",
+   "max": 20,
+   "desc": "고정잔업 20h 이하·평균 20h 이하 만점, 45h 이상 최저"
+  },
+  "salary": {
+   "label": "연봉",
+   "max": 15,
+   "desc": "월 고정급×12 (상여 제외) 기준. 현재 보장분 미만은 감점, 미기재 7"
+  },
+  "ownProduct": {
+   "label": "자사",
+   "max": 15,
+   "desc": "자사 프로덕트 만점, 사내 내제 12, 혼합 9, 수탁 4, SES·파견 0"
+  },
+  "commute": {
+   "label": "통근",
+   "max": 10,
+   "desc": "25분 이내 만점, 리모트 주 3일 이상은 만점 취급"
+  },
+  "direction": {
+   "label": "방향",
+   "max": 40,
+   "desc": "데이터 엔지니어 32~40, SaaS 백엔드 24~30, 인프라 16~20, 그 외 0~15"
+  },
+  "chance": {
+   "label": "가능성",
+   "max": 20,
+   "desc": "필수 요건 대비 현재 경력으로 서류 통과 가능성"
+  }
+ },
+ "directionLabel": "데이터·백엔드 방향",
+ "jobs": [
+  {
+   "id": "j01",
+   "source": "D",
+   "company": "株式会社ハルカゼクラウド",
+   "short": "하루카제클라우드",
+   "position": "バックエンドエンジニア(Go/経費精算SaaS)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "월평균 18h · 20h 초과분 전액 지급",
+   "workplace": "渋谷駅 도보 5분",
+   "station": "渋谷",
+   "commuteMin": 9,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "Go 또는 백엔드 실무 3년 이상, RDB 설계 경험",
+   "scores": {
+    "overtime": 16,
+    "salary": 13,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 30,
+    "chance": 15
+   },
+   "industry": "HR·경비 SaaS",
+   "role": "백엔드 엔지니어",
+   "product": "법인용 경비 정산 SaaS",
+   "work": "Go 마이크로서비스 개발, 결제·회계 연동 API 설계",
+   "fit": 3,
+   "fitReason": "Go·RDB 경험이 요건과 그대로 겹치고 백엔드 중심 업무",
+   "pros": [
+    "자사 SaaS",
+    "통근 9분",
+    "요건 충족"
+   ],
+   "cons": [
+    "데이터 쪽 업무는 적음"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 340000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "연 2회 (실적 연동)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "1차 면접 12/24",
+   "statusDate": "2026-12-17",
+   "visaSupport": true,
+   "japaneseLevel": "비즈니스 (N2 이상)"
+  },
+  {
+   "id": "j02",
+   "source": "R",
+   "company": "ミトラデータ株式会社",
+   "short": "미트라데이터",
+   "position": "データエンジニア(BigQuery/dbt)",
+   "salaryMin": 600,
+   "salaryMax": 850,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h · 초과분 지급",
+   "workplace": "大手町駅 직결",
+   "station": "大手町",
+   "commuteMin": 25,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 실무, 데이터 파이프라인 구축 2년 이상",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 8,
+    "direction": 38,
+    "chance": 11
+   },
+   "industry": "데이터 분석 플랫폼",
+   "role": "데이터 엔지니어",
+   "product": "기업용 데이터 통합 플랫폼",
+   "work": "BigQuery·dbt 기반 데이터 모델 설계, Airflow 운영",
+   "fit": 3,
+   "fitReason": "희망 방향과 가장 가깝지만 파이프라인 구축 연수가 빠듯",
+   "pros": [
+    "희망 방향 그대로",
+    "보장분이 현재보다 높음"
+   ],
+   "cons": [
+    "파이프라인 2년 이상 요건이 빠듯",
+    "고정잔업 30h"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 380000,
+    "fixedOtPay": 90000,
+    "allowances": 0,
+    "bonus": "연 1회 (평가 연동)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "서류 심사 중",
+   "statusDate": "2026-12-16",
+   "visaSupport": true,
+   "japaneseLevel": "비즈니스 (N2 이상)"
+  },
+  {
+   "id": "j03",
+   "source": "B",
+   "company": "株式会社ソラマメ技研",
+   "short": "소라마메기연",
+   "position": "SREエンジニア",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "mixed",
+   "fixedOtHours": null,
+   "overtimeNote": "전문업무형 재량노동제",
+   "workplace": "品川駅 도보 8분",
+   "station": "品川",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "AWS 운영 3년 이상, Kubernetes 실무",
+   "scores": {
+    "overtime": 8,
+    "salary": 15,
+    "ownProduct": 9,
+    "commute": 7,
+    "direction": 20,
+    "chance": 8
+   },
+   "industry": "IoT 플랫폼",
+   "role": "SRE",
+   "product": "제조업용 IoT 플랫폼 (일부 수탁)",
+   "work": "인프라 운영 자동화, 장애 대응 체계 정비",
+   "fit": 2,
+   "fitReason": "AWS 경험은 살릴 수 있지만 방향이 인프라 쪽",
+   "pros": [
+    "연봉 수준 높음"
+   ],
+   "cons": [
+    "재량노동제라 잔업 상한이 보이지 않음",
+    "Kubernetes 실무 부족"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "annual",
+    "annual": 7000000,
+    "bonus": "연봉제 (상여 없음)",
+    "note": "연봉제 · 고정잔업 40h분 포함"
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "label": "scout"
+  },
+  {
+   "id": "j04",
+   "source": "G",
+   "company": "株式会社クモノスラボ",
+   "short": "쿠모노스랩",
+   "position": "フルスタックエンジニア(Next.js/Go)",
+   "salaryMin": 480,
+   "salaryMax": 650,
+   "type": "own",
+   "fixedOtHours": 15,
+   "overtimeNote": "고정잔업 15h · 월평균 10h",
+   "workplace": "下北沢駅 도보 3분",
+   "station": "下北沢",
+   "commuteMin": 8,
+   "transfers": 0,
+   "commuteStatus": "remote",
+   "requirements": "웹 서비스 개발 2년 이상",
+   "scores": {
+    "overtime": 18,
+    "salary": 10,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 26,
+    "chance": 17
+   },
+   "industry": "교육 서비스",
+   "role": "풀스택 엔지니어",
+   "product": "학원용 학습 관리 앱",
+   "work": "Next.js 화면과 Go API를 함께 개발",
+   "fit": 3,
+   "fitReason": "요건이 낮고 근무 조건이 좋음. 데이터 직무는 아님",
+   "pros": [
+    "주 3일 리모트",
+    "잔업 적음",
+    "요건 충족"
+   ],
+   "cons": [
+    "보장분이 현재와 같은 수준"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 330000,
+    "fixedOtPay": 30000,
+    "allowances": 10000,
+    "bonus": "연 2회 (기본급 2개월분 실적)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "inexperienced": {
+    "industry": true,
+    "role": false,
+    "junior": false
+   }
+  },
+  {
+   "id": "j05",
+   "source": "M",
+   "company": "株式会社アオイロ物流テック",
+   "short": "아오이로물류테크",
+   "position": "社内システムエンジニア(物流DX)",
+   "salaryMin": 500,
+   "salaryMax": 620,
+   "type": "inhouse",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "新木場駅 도보 10분",
+   "station": "新木場",
+   "commuteMin": 42,
+   "transfers": 2,
+   "commuteStatus": "ok",
+   "requirements": "사내 시스템 개발 또는 운용 경험",
+   "scores": {
+    "overtime": 16,
+    "salary": 9,
+    "ownProduct": 12,
+    "commute": 4,
+    "direction": 18,
+    "chance": 18
+   },
+   "industry": "물류",
+   "role": "사내 SE",
+   "product": "창고 관리 시스템 (사내용)",
+   "work": "사내 업무 자동화, 외부 벤더 관리",
+   "fit": 2,
+   "fitReason": "합격 가능성은 높지만 통근이 길고 직무가 관리 중심",
+   "pros": [
+    "요건 충족",
+    "사내 내제"
+   ],
+   "cons": [
+    "통근 42분·환승 2회",
+    "월 고정급이 현재보다 낮음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 310000,
+    "fixedOtPay": 45000,
+    "allowances": 0,
+    "bonus": "연 2회 (작년 실적 4개월분)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "j06",
+   "source": "D",
+   "company": "株式会社ナナホシペイメント",
+   "short": "나나호시페이먼트",
+   "position": "決済基盤エンジニア",
+   "salaryMin": 700,
+   "salaryMax": 1000,
+   "type": "own",
+   "fixedOtHours": 40,
+   "overtimeNote": "고정잔업 40h",
+   "workplace": "六本木一丁目駅 직결",
+   "station": "六本木一丁目",
+   "commuteMin": 28,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "결제 시스템 5년 이상, 리드 경험",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 24,
+    "chance": 6
+   },
+   "industry": "핀테크",
+   "role": "결제 기반 엔지니어",
+   "product": "온라인 결제 대행 서비스",
+   "work": "결제 코어 시스템 설계, 팀 리드",
+   "fit": 2,
+   "fitReason": "결제 경험은 맞지만 연수와 리드 요건이 높음",
+   "pros": [
+    "결제 도메인 경험이 직접 쓰임"
+   ],
+   "cons": [
+    "5년 이상·리드 요건",
+    "고정잔업 40h"
+   ],
+   "status": "declined",
+   "salary": {
+    "payType": "monthly",
+    "base": 480000,
+    "fixedOtPay": 150000,
+    "allowances": 0,
+    "bonus": "연 1회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-12"
+  },
+  {
+   "id": "j07",
+   "source": "R",
+   "company": "株式会社シロツメクサ",
+   "short": "시로츠메쿠사",
+   "position": "データ基盤エンジニア(医療SaaS)",
+   "salaryMin": 550,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "고정잔업 25h",
+   "workplace": "神保町駅 도보 2분",
+   "station": "神保町",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "데이터 기반 구축 3년 이상, 의료 데이터 우대",
+   "scores": {
+    "overtime": 14,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 35,
+    "chance": 9
+   },
+   "industry": "의료 SaaS",
+   "role": "데이터 기반 엔지니어",
+   "product": "병원용 진료 데이터 분석 SaaS",
+   "work": "데이터 웨어하우스 설계, ETL 개발",
+   "fit": 3,
+   "fitReason": "방향은 맞지만 3년 이상 요건이 걸림",
+   "pros": [
+    "희망 방향"
+   ],
+   "cons": [
+    "데이터 기반 3년 이상 요건"
+   ],
+   "status": "rejected",
+   "salary": {
+    "payType": "monthly",
+    "base": 360000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-16"
+  },
+  {
+   "id": "j08",
+   "source": "R",
+   "company": "株式会社ヒトツボシ・システムズ",
+   "short": "히토츠보시시스템즈",
+   "position": "アプリケーションエンジニア",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "si",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "고객처 (도쿄 23구 내)",
+   "station": "-",
+   "commuteMin": null,
+   "transfers": null,
+   "commuteStatus": "client",
+   "requirements": "Java 개발 경험",
+   "scores": {
+    "overtime": 12,
+    "salary": 6,
+    "ownProduct": 4,
+    "commute": 3,
+    "direction": 14,
+    "chance": 16
+   },
+   "industry": "SI",
+   "role": "애플리케이션 엔지니어",
+   "product": "고객사 업무 시스템",
+   "work": "고객처 상주 개발",
+   "fit": 1,
+   "fitReason": "고객처 상주형이라 희망 조건과 다름",
+   "pros": [
+    "요건 충족"
+   ],
+   "cons": [
+    "고객처 상주",
+    "자사 제품 없음"
+   ],
+   "status": "declined",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-10"
+  },
+  {
+   "id": "j09",
+   "source": "B",
+   "company": "株式会社ルリハコ",
+   "short": "루리하코",
+   "position": "バックエンドエンジニア(英語環境)",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "own",
+   "fixedOtHours": 0,
+   "overtimeNote": "잔업수당 전액 지급 · 월평균 12h",
+   "workplace": "恵比寿駅 도보 4분",
+   "station": "恵比寿",
+   "commuteMin": 14,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "백엔드 실무 3년 이상, 영어로 설계 논의 가능",
+   "scores": {
+    "overtime": 20,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 28,
+    "chance": 12
+   },
+   "industry": "여행 플랫폼",
+   "role": "백엔드 엔지니어",
+   "product": "해외 여행자용 예약 플랫폼",
+   "work": "예약·결제 API 개발, 영어 회의",
+   "fit": 3,
+   "fitReason": "조건은 최상이지만 영어 설계 논의가 관건",
+   "pros": [
+    "잔업 적음",
+    "영어 환경",
+    "보장분 높음"
+   ],
+   "cons": [
+    "영어 면접"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 480000,
+    "fixedOtPay": 0,
+    "allowances": 0,
+    "bonus": "연 1회 (성과급)",
+    "note": "",
+    "avgOtHours": 12,
+    "avgOtPay": 45000
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "2차 면접 조정 중",
+   "statusDate": "2026-12-18",
+   "label": "offer",
+   "visaSupport": true,
+   "japaneseLevel": "일상 회화 (사내 영어)"
+  },
+  {
+   "id": "j10",
+   "source": "G",
+   "company": "株式会社ツキミソウ",
+   "short": "츠키미소",
+   "position": "データアナリティクスエンジニア",
+   "salaryMin": 520,
+   "salaryMax": 700,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "中目黒駅 도보 6분",
+   "station": "中目黒",
+   "commuteMin": 10,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 실무, BI 도구 경험",
+   "scores": {
+    "overtime": 16,
+    "salary": 11,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 34,
+    "chance": 14
+   },
+   "industry": "광고 분석",
+   "role": "애널리틱스 엔지니어",
+   "product": "광고 효과 측정 SaaS",
+   "work": "dbt 모델링, 대시보드 설계",
+   "fit": 3,
+   "fitReason": "데이터 방향과 맞고 요건도 낮음. 다만 월 고정급이 조금 낮음",
+   "pros": [
+    "희망 방향",
+    "통근 10분"
+   ],
+   "cons": [
+    "월 고정급이 현재보다 1만 엔 낮음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 320000,
+    "fixedOtPay": 40000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "addedOn": "2026-12-18",
+   "inexperienced": {
+    "industry": true,
+    "role": true,
+    "junior": false
+   }
+  },
+  {
+   "id": "j11",
+   "source": "M",
+   "company": "株式会社ハナビシ総研",
+   "short": "하나비시총연",
+   "position": "AIエンジニア(研究開発)",
+   "salaryMin": 600,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "本郷三丁目駅 도보 5분",
+   "station": "本郷三丁目",
+   "commuteMin": 38,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Python 머신러닝 실무 3년 이상, 논문 실적",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 5,
+    "direction": 22,
+    "chance": 4
+   },
+   "industry": "AI 연구",
+   "role": "AI 엔지니어",
+   "product": "자사 자연어 처리 엔진",
+   "work": "모델 연구 개발",
+   "fit": 1,
+   "fitReason": "연구 실적 요건이라 현재 경력으로는 어려움",
+   "pros": [
+    "연봉 수준"
+   ],
+   "cons": [
+    "논문 실적 필수",
+    "ML 실무 없음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "undisclosed",
+    "bonus": "미기재",
+    "note": "월급 내역 미기재"
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "메일 추천"
+  },
+  {
+   "id": "j12",
+   "source": "D",
+   "company": "株式会社コハクメディア",
+   "short": "코하쿠미디어",
+   "position": "Webエンジニア(Rails)",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "own",
+   "fixedOtHours": 45,
+   "overtimeNote": "고정잔업 45h",
+   "workplace": "池袋駅 도보 7분",
+   "station": "池袋",
+   "commuteMin": 32,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Rails 또는 웹 개발 2년 이상",
+   "scores": {
+    "overtime": 4,
+    "salary": 8,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 16,
+    "chance": 17
+   },
+   "industry": "미디어",
+   "role": "웹 엔지니어",
+   "product": "생활 정보 미디어",
+   "work": "Rails 기능 개발",
+   "fit": 2,
+   "fitReason": "요건은 맞지만 고정잔업 45h",
+   "pros": [
+    "요건 충족",
+    "자사 서비스"
+   ],
+   "cons": [
+    "고정잔업 45h"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 280000,
+    "fixedOtPay": 90000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "j13",
+   "source": "R",
+   "company": "株式会社ユウヅツ",
+   "short": "유우즈츠",
+   "position": "バックエンドエンジニア(物流SaaS)",
+   "salaryMin": 560,
+   "salaryMax": 760,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h · 월평균 15h",
+   "workplace": "五反田駅 도보 3분",
+   "station": "五反田",
+   "commuteMin": 22,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "백엔드 실무 3년 이상",
+   "scores": {
+    "overtime": 16,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 28,
+    "chance": 13
+   },
+   "industry": "물류 SaaS",
+   "role": "백엔드 엔지니어",
+   "product": "배송 관리 SaaS",
+   "work": "Go·TypeScript API 개발, 데이터 연동",
+   "fit": 3,
+   "fitReason": "백엔드와 데이터 연동이 섞여 있어 방향에 가까움",
+   "pros": [
+    "자사 SaaS",
+    "통근 22분"
+   ],
+   "cons": [
+    "면접에서 설계 과제 있음"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 350000,
+    "fixedOtPay": 55000,
+    "allowances": 0,
+    "bonus": "연 2회 (작년 실적 3개월분)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "서류 통과 · 1차 면접 1/8",
+   "statusDate": "2026-12-18",
+   "hold": true
+  },
+  {
+   "id": "n01",
+   "source": "R",
+   "company": "株式会社ツムギソラ",
+   "short": "츠무기소라",
+   "position": "データエンジニア(小売向け需要予測SaaS)",
+   "salaryMin": 600,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "表参道駅 도보 4분",
+   "station": "表参道",
+   "commuteMin": 16,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "데이터 엔지니어링 2년 이상, Python",
+   "scores": {
+    "overtime": 16,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 34,
+    "chance": 8
+   },
+   "industry": "리테일 SaaS",
+   "role": "데이터 엔지니어",
+   "product": "소매점용 수요 예측 SaaS",
+   "work": "dbt 모델과 Airflow 파이프라인 개발",
+   "fit": 3,
+   "fitReason": "희망 방향 그대로지만 요구 연수가 빠듯",
+   "pros": [
+    "희망 방향",
+    "통근 16분"
+   ],
+   "cons": [
+    "데이터 엔지니어링 2년 이상 요건"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 360000,
+    "fixedOtPay": 55000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n02",
+   "source": "D",
+   "company": "株式会社ホタルブネ",
+   "short": "호타루부네",
+   "position": "バックエンドエンジニア(予約管理SaaS)",
+   "salaryMin": 500,
+   "salaryMax": 700,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "고정잔업 25h",
+   "workplace": "九段下駅 도보 3분",
+   "station": "九段下",
+   "commuteMin": 27,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "백엔드 실무 3년 이상",
+   "scores": {
+    "overtime": 14,
+    "salary": 12,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 27,
+    "chance": 12
+   },
+   "industry": "예약 SaaS",
+   "role": "백엔드 엔지니어",
+   "product": "매장용 예약 관리 SaaS",
+   "work": "Go API 개발, 캘린더·결제 연동",
+   "fit": 3,
+   "fitReason": "결제 API 경험을 그대로 살릴 수 있음",
+   "pros": [
+    "자사 SaaS",
+    "환승 없음"
+   ],
+   "cons": [
+    "고정잔업 25h"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 330000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n03",
+   "source": "R",
+   "company": "株式会社ミズタマリ",
+   "short": "미즈타마리",
+   "position": "アナリティクスエンジニア(EC)",
+   "salaryMin": 520,
+   "salaryMax": 720,
+   "type": "inhouse",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "新宿三丁目駅 도보 5분",
+   "station": "新宿三丁目",
+   "commuteMin": 31,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 실무, dbt 경험 우대",
+   "scores": {
+    "overtime": 13,
+    "salary": 14,
+    "ownProduct": 12,
+    "commute": 7,
+    "direction": 32,
+    "chance": 14
+   },
+   "industry": "이커머스",
+   "role": "애널리틱스 엔지니어",
+   "product": "자사 온라인 쇼핑몰",
+   "work": "매출 데이터 마트 구축, 부서별 대시보드",
+   "fit": 3,
+   "fitReason": "데이터 방향이고 요건도 맞음",
+   "pros": [
+    "희망 방향",
+    "요건 충족"
+   ],
+   "cons": [
+    "고정잔업 30h"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 335000,
+    "fixedOtPay": 70000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n04",
+   "source": "M",
+   "company": "株式会社カゼマチ",
+   "short": "카제마치",
+   "position": "バックエンドエンジニア(接客チャット)",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "mixed",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "目黒駅 도보 6분",
+   "station": "目黒",
+   "commuteMin": 25,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "웹 개발 2년 이상",
+   "scores": {
+    "overtime": 16,
+    "salary": 9,
+    "ownProduct": 9,
+    "commute": 8,
+    "direction": 24,
+    "chance": 16
+   },
+   "industry": "고객 응대 도구",
+   "role": "백엔드 엔지니어",
+   "product": "상담 채팅 도구 (일부 수탁)",
+   "work": "Node.js API 개발, 고객사별 맞춤 개발",
+   "fit": 2,
+   "fitReason": "요건은 맞지만 일부가 수탁 개발",
+   "pros": [
+    "요건 충족"
+   ],
+   "cons": [
+    "월 고정급이 현재보다 조금 낮음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 320000,
+    "fixedOtPay": 48000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "n05",
+   "source": "G",
+   "company": "株式会社ユキウサギ",
+   "short": "유키우사기",
+   "position": "データ基盤エンジニア(ゲーム)",
+   "salaryMin": 600,
+   "salaryMax": 850,
+   "type": "own",
+   "fixedOtHours": 40,
+   "overtimeNote": "고정잔업 40h",
+   "workplace": "新橋駅 도보 5분",
+   "station": "新橋",
+   "commuteMin": 33,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "데이터 기반 4년 이상, Spark",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 33,
+    "chance": 5
+   },
+   "industry": "게임",
+   "role": "데이터 기반 엔지니어",
+   "product": "스마트폰 게임",
+   "work": "플레이 로그 기반과 스트리밍 처리 개발",
+   "fit": 2,
+   "fitReason": "방향은 맞지만 Spark 경험이 없음",
+   "pros": [
+    "보장분이 높음"
+   ],
+   "cons": [
+    "Spark 경험 없음",
+    "고정잔업 40h"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 380000,
+    "fixedOtPay": 110000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n06",
+   "source": "M",
+   "company": "株式会社ホシクズ工房",
+   "short": "호시쿠즈공방",
+   "position": "Webエンジニア(ハンドメイドEC)",
+   "salaryMin": 420,
+   "salaryMax": 560,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "吉祥寺駅 도보 6분",
+   "station": "吉祥寺",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "웹 개발 1년 이상",
+   "scores": {
+    "overtime": 16,
+    "salary": 6,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 14,
+    "chance": 18
+   },
+   "industry": "핸드메이드 마켓",
+   "role": "웹 엔지니어",
+   "product": "핸드메이드 작품 거래 앱",
+   "work": "TypeScript로 화면과 API 개발",
+   "fit": 2,
+   "fitReason": "합격 가능성은 높지만 데이터 업무가 없고 급여가 낮음",
+   "pros": [
+    "요건 충족"
+   ],
+   "cons": [
+    "월 고정급이 현재보다 낮음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 44000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "메일 추천"
+  },
+  {
+   "id": "n07",
+   "source": "R",
+   "company": "株式会社アメフラシ",
+   "short": "아메후라시",
+   "position": "インフラエンジニア(気象データ)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "mixed",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "大門駅 도보 4분",
+   "station": "大門",
+   "commuteMin": 36,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "AWS·Terraform 경험",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 9,
+    "commute": 5,
+    "direction": 18,
+    "chance": 10
+   },
+   "industry": "기상 데이터",
+   "role": "인프라 엔지니어",
+   "product": "기상 데이터 서비스 (일부 수탁)",
+   "work": "Terraform으로 AWS 운영",
+   "fit": 2,
+   "fitReason": "AWS·Terraform 경험은 맞지만 방향이 인프라 쪽",
+   "pros": [
+    "Terraform 경험을 살릴 수 있음"
+   ],
+   "cons": [
+    "데이터·백엔드 직무가 아님"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 350000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n08",
+   "source": "D",
+   "company": "株式会社クサブエ",
+   "short": "쿠사부에",
+   "position": "バックエンドエンジニア(農業IoT)",
+   "salaryMin": 480,
+   "salaryMax": 650,
+   "type": "mixed",
+   "overtimeNote": "미기재",
+   "workplace": "秋葉原駅 도보 7분",
+   "station": "秋葉原",
+   "commuteMin": 38,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "백엔드 실무 2년 이상",
+   "scores": {
+    "overtime": 10,
+    "salary": 7,
+    "ownProduct": 9,
+    "commute": 5,
+    "direction": 22,
+    "chance": 15
+   },
+   "industry": "농업 IoT",
+   "role": "백엔드 엔지니어",
+   "product": "농장 센서 서비스 (일부 수탁)",
+   "work": "센서 데이터 API 개발",
+   "fit": 2,
+   "fitReason": "요건은 맞지만 급여 내역과 잔업이 적혀 있지 않음",
+   "pros": [
+    "요건 충족"
+   ],
+   "cons": [
+    "급여 내역·고정잔업 미기재"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "undisclosed",
+    "bonus": "미기재",
+    "note": "월급 내역 미기재"
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n09",
+   "source": "M",
+   "company": "株式会社ナミオト",
+   "short": "나미오토",
+   "position": "社内SE(音楽配信)",
+   "salaryMin": 450,
+   "salaryMax": 580,
+   "type": "inhouse",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "水道橋駅 도보 3분",
+   "station": "水道橋",
+   "commuteMin": 36,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "ERP 도입 경험",
+   "scores": {
+    "overtime": 13,
+    "salary": 9,
+    "ownProduct": 12,
+    "commute": 5,
+    "direction": 10,
+    "chance": 7
+   },
+   "industry": "음악 스트리밍",
+   "role": "사내 SE",
+   "product": "회계·저작권 관리 시스템 (사내용)",
+   "work": "패키지 소프트웨어 운영, 헬프데스크",
+   "fit": 1,
+   "fitReason": "패키지 운영이 중심인 직무",
+   "pros": [
+    "사내 직무"
+   ],
+   "cons": [
+    "ERP 경험 없음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 62000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "n10",
+   "source": "B",
+   "company": "株式会社ツチグモリ",
+   "short": "츠치구모리",
+   "position": "データコンサルタント",
+   "salaryMin": 700,
+   "salaryMax": 1000,
+   "type": "si",
+   "fixedOtHours": 40,
+   "overtimeNote": "고정잔업 40h",
+   "workplace": "東京駅 도보 8분",
+   "station": "東京",
+   "commuteMin": 32,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "데이터 또는 컨설팅 3년 이상",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 4,
+    "commute": 6,
+    "direction": 16,
+    "chance": 12
+   },
+   "industry": "컨설팅",
+   "role": "데이터 컨설턴트",
+   "product": "고객사 데이터 프로젝트",
+   "work": "고객사 요건 정리와 데이터 설계",
+   "fit": 2,
+   "fitReason": "급여는 높지만 고객사 프로젝트 중심",
+   "pros": [
+    "보장분이 높음"
+   ],
+   "cons": [
+    "자사 제품 없음",
+    "고정잔업 40h"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 400000,
+    "fixedOtPay": 120000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n11",
+   "source": "M",
+   "company": "株式会社ヒナタボコ",
+   "short": "히나타보코",
+   "position": "QAエンジニア(介護SaaS)",
+   "salaryMin": 400,
+   "salaryMax": 540,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "고정잔업 20h",
+   "workplace": "三鷹駅 도보 9분",
+   "station": "三鷹",
+   "commuteMin": 44,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "개발 또는 테스트 경험",
+   "scores": {
+    "overtime": 16,
+    "salary": 6,
+    "ownProduct": 15,
+    "commute": 4,
+    "direction": 6,
+    "chance": 17
+   },
+   "industry": "돌봄 SaaS",
+   "role": "QA 엔지니어",
+   "product": "요양 시설용 기록 SaaS",
+   "work": "테스트 자동화, 출시 전 점검",
+   "fit": 1,
+   "fitReason": "합격 가능성은 높지만 희망 직무와 멂",
+   "pros": [
+    "요건 충족"
+   ],
+   "cons": [
+    "통근 44분",
+    "월 고정급이 현재보다 낮음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 290000,
+    "fixedOtPay": 42000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "메일 추천"
+  },
+  {
+   "id": "n12",
+   "source": "R",
+   "company": "株式会社トオリアメ",
+   "short": "토오리아메",
+   "position": "データエンジニア(電力需給)",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "inhouse",
+   "fixedOtHours": 0,
+   "overtimeNote": "잔업수당 전액 지급",
+   "workplace": "青山一丁目駅 도보 2분",
+   "station": "青山一丁目",
+   "commuteMin": 18,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "데이터 엔지니어링 5년 이상",
+   "scores": {
+    "overtime": 20,
+    "salary": 14,
+    "ownProduct": 12,
+    "commute": 9,
+    "direction": 36,
+    "chance": 4
+   },
+   "industry": "에너지",
+   "role": "데이터 엔지니어",
+   "product": "전력 수급 예측 시스템 (사내용)",
+   "work": "BigQuery 데이터 기반과 예측 파이프라인 개발",
+   "fit": 2,
+   "fitReason": "조건은 가장 좋지만 5년 이상 요건에 크게 못 미침",
+   "pros": [
+    "잔업수당 전액 지급",
+    "희망 방향"
+   ],
+   "cons": [
+    "데이터 엔지니어링 5년 이상 요건"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 400000,
+    "fixedOtPay": 0,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n13",
+   "source": "D",
+   "company": "株式会社カワセミ堂",
+   "short": "카와세미도",
+   "position": "バックエンドエンジニア(オンライン書店)",
+   "salaryMin": 500,
+   "salaryMax": 680,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "고정잔업 25h",
+   "workplace": "飯田橋駅 도보 5분",
+   "station": "飯田橋",
+   "commuteMin": 33,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Java 실무 3년 이상",
+   "scores": {
+    "overtime": 14,
+    "salary": 12,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 25,
+    "chance": 9
+   },
+   "industry": "온라인 서점",
+   "role": "백엔드 엔지니어",
+   "product": "온라인 서점",
+   "work": "주문·재고 API 개발, 옛 시스템 이전",
+   "fit": 2,
+   "fitReason": "주문 API 경험은 맞지만 주 언어가 Java",
+   "pros": [
+    "이커머스 경험을 살릴 수 있음"
+   ],
+   "cons": [
+    "Java 경험 적음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 325000,
+    "fixedOtPay": 58000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n14",
+   "source": "B",
+   "company": "株式会社モミジバ",
+   "short": "모미지바",
+   "position": "プラットフォームエンジニア(医療予約)",
+   "salaryMin": 700,
+   "salaryMax": 950,
+   "type": "own",
+   "overtimeNote": "전문업무형 재량노동제",
+   "workplace": "日本橋駅 도보 3분",
+   "station": "日本橋",
+   "commuteMin": 31,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Kubernetes 3년 이상, 리드 경험",
+   "scores": {
+    "overtime": 8,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 19,
+    "chance": 4
+   },
+   "industry": "의료 예약",
+   "role": "플랫폼 엔지니어",
+   "product": "병원 예약 서비스",
+   "work": "Kubernetes 기반 운영, 개발 도구 정비",
+   "fit": 1,
+   "fitReason": "Kubernetes와 리드 요건은 지금 경력으로 어려움",
+   "pros": [
+    "연봉 수준"
+   ],
+   "cons": [
+    "Kubernetes·리드 경험 없음",
+    "재량노동제라 잔업 상한이 보이지 않음"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "annual",
+    "annual": 7000000,
+    "bonus": "연봉제 (상여 없음)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n15",
+   "source": "G",
+   "company": "株式会社ヨイヤミ",
+   "short": "요이야미",
+   "position": "バックエンドエンジニア(ライブ配信)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "고정잔업 30h",
+   "workplace": "六本木駅 도보 4분",
+   "station": "六本木",
+   "commuteMin": 28,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "대규모 트래픽 운영 경험",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 24,
+    "chance": 6
+   },
+   "industry": "라이브 방송",
+   "role": "백엔드 엔지니어",
+   "product": "라이브 방송 앱",
+   "work": "Go로 저지연 API 개발",
+   "fit": 2,
+   "fitReason": "Go는 맞지만 대규모 트래픽 경험이 없음",
+   "pros": [
+    "Go 사용"
+   ],
+   "cons": [
+    "대규모 트래픽 경험 요건"
+   ],
+   "status": "rejected",
+   "salary": {
+    "payType": "monthly",
+    "base": 345000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "연 2회",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-18"
+  }
+ ],
+ "excluded": [
+  {
+   "company": "株式会社カザミドリ",
+   "position": "バックエンドエンジニア(大阪)",
+   "salaryMin": 500,
+   "salaryMax": 700,
+   "location": "大阪府大阪市",
+   "reason": "권역 외 근무지",
+   "url": ""
+  },
+  {
+   "company": "株式会社ホシゾラ北海道",
+   "position": "Webエンジニア",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "location": "北海道札幌市",
+   "reason": "권역 외 근무지",
+   "url": ""
+  },
+  {
+   "company": "株式会社アサギリ・テクノ",
+   "position": "Javaエンジニア(客先常駐)",
+   "salaryMin": 400,
+   "salaryMax": 550,
+   "location": "東京都港区 (고객처)",
+   "reason": "고객처 상주 (SES·파견)",
+   "url": ""
+  },
+  {
+   "company": "株式会社ミナモシステム",
+   "position": "インフラエンジニア(客先)",
+   "salaryMin": 420,
+   "salaryMax": 600,
+   "location": "東京都千代田区 (고객처)",
+   "reason": "고객처 상주 (SES·파견)",
+   "url": ""
+  },
+  {
+   "company": "株式会社ユキワリ",
+   "position": "Webエンジニア",
+   "salaryMin": 350,
+   "salaryMax": 450,
+   "location": "東京都新宿区",
+   "reason": "보장 연봉이 현재보다 크게 낮음",
+   "url": ""
+  },
+  {
+   "company": "株式会社ネムノキ商事",
+   "position": "IT営業",
+   "salaryMin": 400,
+   "salaryMax": 600,
+   "location": "東京都中央区",
+   "reason": "엔지니어 직무 아님",
+   "url": ""
+  },
+  {
+   "company": "株式会社ツユクサ",
+   "position": "社内SE(ヘルプデスク)",
+   "salaryMin": 380,
+   "salaryMax": 480,
+   "location": "東京都品川区",
+   "reason": "엔지니어 직무 아님",
+   "url": ""
+  }
+ ],
+ "notes": [
+  {
+   "title": "doda 쪽 정리",
+   "items": [
+    "조건과 가능성이 모두 고른 곳은 **하루카제클라우드** (통근 9분, 요건 충족)",
+    "**코하쿠미디어**는 요건은 맞지만 고정잔업 45h라 우선순위 낮음"
+   ]
+  },
+  {
+   "title": "리크루트 에이전트 쪽 정리",
+   "items": [
+    "**미트라데이터**는 방향이 가장 가깝지만 파이프라인 2년 이상 요건이 빠듯 → 에이전트에 요건 완화 여부 확인",
+    "**시로츠메쿠사**는 12/16 서류 불합격"
+   ]
+  },
+  {
+   "title": "비즈리치·Green 쪽 정리",
+   "items": [
+    "**루리하코** 오퍼는 조건 최상. 영어 설계 논의가 관건이라 2차 면접 전 영어 준비",
+    "**쿠모노스랩**은 리모트 주 3일, 보장분은 현재와 같은 수준"
+   ]
+  }
+ ],
+ "nextSteps": [
+  "세 사이트의 현재 연봉을 실제 수준(504만)으로 통일하고, 고정잔업 20h분이 포함된 금액이라고 메모란에 적기",
+  "면접·오퍼 단계에서는 연봉 총액보다 **월 기본급·고정잔업 시간·상여 지급 실적(몇 개월분)**을 먼저 확인",
+  "외국 국적이면 내정 후 재류자격(업무 내용이 현재 비자 범위인지)을 회사와 확인하고, 입사 후 14일 이내 소속기관 변경 신고",
+  "희망 직종에 데이터 엔지니어·애널리틱스 엔지니어 추가 → 제안 폭이 넓어짐"
+ ]
+}

@@ -1,0 +1,630 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Japan job-change matching report data (schemaVersion 1)",
+ "description": "Units: salaryMin/salaryMax, excluded salaryMin/salaryMax and review.avgSalary are in 10,000 yen (man-yen); all other pay and allowances are in yen. Dates are YYYY-MM-DD. Inside strings only **bold** is treated as formatting; everything else is shown as plain text.",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "sources",
+  "jobs"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "const": 1
+  },
+  "meta": {
+   "type": "object",
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "subtitle": {
+     "type": "string"
+    },
+    "updated": {
+     "type": "string",
+     "format": "date"
+    },
+    "homeStation": {
+     "type": "string",
+     "description": "Home station for commute (for example 三軒茶屋). Never the home address"
+    },
+    "disclaimer": {
+     "type": "string"
+    }
+   }
+  },
+  "profile": {
+   "type": "object",
+   "properties": {
+    "sourceNote": {
+     "type": "string"
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "value"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "skills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "focusSkills": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Skills shown as highlighted chips"
+    },
+    "strengths": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "risks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "japan": {
+   "type": "object",
+   "description": "Conditions for working in Japan. Shown automatically as a 'Working in Japan' row in the profile",
+   "properties": {
+    "visa": {
+     "type": "string",
+     "description": "Residence status (for example Engineer/Specialist in Humanities/International Services, Permanent Resident; empty for Japanese nationals)"
+    },
+    "visaExpiry": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "jlpt": {
+     "type": "string"
+    },
+    "relocation": {
+     "type": "boolean",
+     "description": "Whether relocation is possible"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "siteChecks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "site"
+    ],
+    "properties": {
+     "site": {
+      "type": "string"
+     },
+     "severity": {
+      "enum": [
+       "hi",
+       "md",
+       "ok"
+      ]
+     },
+     "badge": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "sources": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Short Latin-letter id (D, R, B, ...)"
+     },
+     "name": {
+      "type": "string"
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+     }
+    }
+   }
+  },
+  "baseline": {
+   "type": "object",
+   "description": "Current monthly pay (baseline for comparison), in yen",
+   "properties": {
+    "monthlyBase": {
+     "type": "integer"
+    },
+    "fixedOtPay": {
+     "type": "integer"
+    },
+    "fixedOtHours": {
+     "type": "number"
+    },
+    "allowances": {
+     "type": "integer"
+    },
+    "allowanceNote": {
+     "type": "string"
+    },
+    "commuteMonthly": {
+     "type": "integer",
+     "description": "Commuting allowance (excluded from comparison)"
+    },
+    "bonusAnnual": {
+     "type": "integer"
+    },
+    "dailyHours": {
+     "type": "number",
+     "description": "Contracted working hours per day"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "criteria": {
+   "type": "object",
+   "description": "Six scoring criteria. Keys are fixed; change only label, max and desc. Sum of the first five = condition fit; chance = chance of passing",
+   "properties": {
+    "overtime": {
+     "$ref": "#/$defs/crit"
+    },
+    "salary": {
+     "$ref": "#/$defs/crit"
+    },
+    "ownProduct": {
+     "$ref": "#/$defs/crit"
+    },
+    "commute": {
+     "$ref": "#/$defs/crit"
+    },
+    "direction": {
+     "$ref": "#/$defs/crit"
+    },
+    "chance": {
+     "$ref": "#/$defs/crit"
+    }
+   }
+  },
+  "directionLabel": {
+   "type": "string",
+   "description": "Name of the direction filter in the ranking"
+  },
+  "jobs": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/job"
+   }
+  },
+  "excluded": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "company",
+     "reason"
+    ],
+    "properties": {
+     "company": {
+      "type": "string"
+     },
+     "position": {
+      "type": "string"
+     },
+     "salaryMin": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "salaryMax": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "location": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "nextSteps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "display": {
+   "type": "object",
+   "description": "Report display settings, decided in the interview",
+   "properties": {
+    "lang": {
+     "enum": [
+      "en",
+      "ko",
+      "ja",
+      "zh"
+     ],
+     "description": "Interface language; zh is Simplified Chinese. Text in the data is not translated, so write it in the same language"
+    },
+    "theme": {
+     "enum": [
+      "auto",
+      "light",
+      "dark"
+     ]
+    },
+    "hide": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "profile",
+       "sites",
+       "weights",
+       "cards",
+       "matrix",
+       "commute",
+       "salary",
+       "ranking",
+       "excluded",
+       "notes"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "$defs": {
+  "crit": {
+   "type": "object",
+   "properties": {
+    "label": {
+     "type": "string"
+    },
+    "max": {
+     "type": "number"
+    },
+    "desc": {
+     "type": "string"
+    }
+   }
+  },
+  "job": {
+   "type": "object",
+   "required": [
+    "id",
+    "source",
+    "company",
+    "scores"
+   ],
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string",
+     "description": "One of sources[].id"
+    },
+    "company": {
+     "type": "string"
+    },
+    "short": {
+     "type": "string",
+     "description": "Short name for charts"
+    },
+    "position": {
+     "type": "string"
+    },
+    "salaryMin": {
+     "type": "number",
+     "description": "10,000 yen (man-yen)"
+    },
+    "salaryMax": {
+     "type": "number",
+     "description": "10,000 yen (man-yen)"
+    },
+    "type": {
+     "enum": [
+      "own",
+      "inhouse",
+      "mixed",
+      "si",
+      "ses"
+     ],
+     "description": "Own product, in-house development, mixed, contract/SIer, SES/dispatch. Leave out when not stated"
+    },
+    "fixedOtHours": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Fixed (みなし) overtime hours. 0 only when the posting says there is none; null or left out when not stated"
+    },
+    "overtimeNote": {
+     "type": "string"
+    },
+    "workplace": {
+     "type": "string"
+    },
+    "station": {
+     "type": "string"
+    },
+    "commuteMin": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "transfers": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "commuteStatus": {
+     "enum": [
+      "ok",
+      "remote",
+      "client",
+      "outside",
+      "unknown"
+     ],
+     "description": "client = client-site work, outside = outside the commuting area"
+    },
+    "requirements": {
+     "type": "string"
+    },
+    "scores": {
+     "type": "object",
+     "required": [
+      "overtime",
+      "salary",
+      "ownProduct",
+      "commute",
+      "direction",
+      "chance"
+     ],
+     "additionalProperties": {
+      "type": "number"
+     }
+    },
+    "industry": {
+     "type": "string"
+    },
+    "role": {
+     "type": "string"
+    },
+    "product": {
+     "type": "string"
+    },
+    "work": {
+     "type": "string"
+    },
+    "fit": {
+     "enum": [
+      1,
+      2,
+      3
+     ],
+     "description": "Role fit: 3 good fit, 2 partial, 1 poor fit"
+    },
+    "fitReason": {
+     "type": "string"
+    },
+    "pros": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "cons": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "enum": [
+      "applied",
+      "todo",
+      "rejected",
+      "declined"
+     ]
+    },
+    "stage": {
+     "type": "string"
+    },
+    "statusDate": {
+     "type": "string"
+    },
+    "hold": {
+     "type": "boolean"
+    },
+    "label": {
+     "enum": [
+      "offer",
+      "scout",
+      ""
+     ]
+    },
+    "via": {
+     "type": "string"
+    },
+    "addedOn": {
+     "type": "string"
+    },
+    "inexperienced": {
+     "type": "object",
+     "properties": {
+      "industry": {
+       "type": "boolean"
+      },
+      "role": {
+       "type": "boolean"
+      },
+      "junior": {
+       "type": "boolean"
+      }
+     }
+    },
+    "visaSupport": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "japaneseLevel": {
+     "type": "string"
+    },
+    "salary": {
+     "type": "object",
+     "properties": {
+      "payType": {
+       "enum": [
+        "monthly",
+        "annual",
+        "undisclosed"
+       ],
+       "description": "monthly = monthly breakdown, annual = annual salary system (年俸制)"
+      },
+      "base": {
+       "type": "integer"
+      },
+      "fixedOtPay": {
+       "type": "integer"
+      },
+      "allowances": {
+       "type": "integer"
+      },
+      "annual": {
+       "type": "integer",
+       "description": "Annual salary under 年俸制 (yen)"
+      },
+      "avgOtHours": {
+       "type": "number"
+      },
+      "avgOtPay": {
+       "type": "integer",
+       "description": "Average monthly overtime pay when overtime is paid in full"
+      },
+      "bonus": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "review": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "properties": {
+      "site": {
+       "type": "string"
+      },
+      "score": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "reviews": {
+       "type": "integer"
+      },
+      "overtime": {
+       "type": "number"
+      },
+      "paidLeave": {
+       "type": "number"
+      },
+      "avgSalary": {
+       "type": "number"
+      },
+      "good": {
+       "type": "string"
+      },
+      "bad": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     },
+     "description": "Only reputation notes the user checked and wrote down themselves. The agent does not collect from review sites such as OpenWork"
+    },
+    "url": {
+     "type": "string"
+    },
+    "updated": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

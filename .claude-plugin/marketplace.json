@@ -1,0 +1,8 @@
+{
+  "name": "tenshoku-lens",
+  "owner": { "name": "HIGHSOUL STUDIO" },
+  "description": "Plugins from HIGHSOUL STUDIO for job hunting in Japan.",
+  "plugins": [
+    { "name": "tenshoku-lens", "source": "./", "description": "Japan job-change matching report: interview, collect, analyze, report." }
+  ]
+}

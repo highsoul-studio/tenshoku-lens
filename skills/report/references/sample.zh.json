@@ -1,0 +1,1688 @@
+{
+ "schemaVersion": 1,
+ "meta": {
+  "title": "跳槽匹配报告:SaaS 后端·数据工程方向",
+  "subtitle": "对照招聘原文确认了 doda、Recruit Agent、BizReach、Green 和邮件推荐的职位。通勤圈外、客户现场常驻、固定加班超过 45 小时的职位列在下方“已排除”中",
+  "updated": "2026-12-19",
+  "homeStation": "三軒茶屋",
+  "disclaimer": "分数是根据招聘内容判断的估计值,不保证录用。通勤时间为车站间所需时间加上车站到公司的步行时间。大多数招聘信息禁止向第三方提供,请仅供本人查看。"
+ },
+ "display": {
+  "lang": "zh",
+  "theme": "auto",
+  "hide": []
+ },
+ "profile": {
+  "sourceNote": "对照 doda 网上简历、Recruit Agent 简历和 BizReach 职业经历整理",
+  "facts": [
+   {
+    "label": "基本",
+    "value": "29 岁 · JLPT N1 · TOEIC 800"
+   },
+   {
+    "label": "现职",
+    "value": "株式会社サンプルコマース(约 300 人)· 电商平台后端开发 · 2022 年 4 月入职 → **实际工作约 4 年 9 个月**"
+   },
+   {
+    "label": "工作内容",
+    "value": "支付和订单 API 开发、夜间批处理性能优化、部分内部数据管道运维"
+   },
+   {
+    "label": "希望方向",
+    "value": "**SaaS 后端·数据工程**,最好每周远程 2 天以上"
+   },
+   {
+    "label": "年薪",
+    "value": "目前约 504 万日元(含奖金)· 保障部分 444 万日元"
+   }
+  ],
+  "skills": [
+   "Go",
+   "TypeScript",
+   "Node.js",
+   "PostgreSQL",
+   "AWS",
+   "Terraform",
+   "BigQuery(不到 1 年)"
+  ],
+  "focusSkills": [
+   "dbt",
+   "Airflow",
+   "数据建模"
+  ],
+  "strengths": [
+   "亲自设计过支付、订单等核心 API",
+   "后端和数据管道都有实际经验",
+   "工作全部使用日语,能用英语写文档"
+  ],
+  "risks": [
+   "数据工程经验年限短(约 1 年)",
+   "没有带团队或管理经验",
+   "Kubernetes 等基础设施实务要求"
+  ]
+ },
+ "japan": {
+  "visa": "技术·人文知识·国际业务",
+  "visaExpiry": "2028-03",
+  "jlpt": "N1",
+  "relocation": false,
+  "note": "跳槽后 14 天内需向出入国在留管理厅申报所属机构变更"
+ },
+ "siteChecks": [
+  {
+   "site": "Recruit Agent",
+   "severity": "hi",
+   "items": [
+    "当前年薪登记为 **420 万**,与实际的 504 万有差距",
+    "建议在希望职种中加入数据工程师"
+   ]
+  },
+  {
+   "site": "doda",
+   "severity": "md",
+   "items": [
+    "自我介绍以支付 API 为主 → 补充数据管道经验",
+    "登记为不可调动"
+   ]
+  },
+  {
+   "site": "BizReach",
+   "severity": "ok",
+   "items": [
+    "职业经历已完成,只需确认猎头邀请接收设置"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "D",
+   "name": "doda",
+   "color": "#C26A1E"
+  },
+  {
+   "id": "R",
+   "name": "Recruit Agent",
+   "color": "#2D5BD3"
+  },
+  {
+   "id": "B",
+   "name": "BizReach",
+   "color": "#0E8A8A"
+  },
+  {
+   "id": "G",
+   "name": "Green",
+   "color": "#B4446E"
+  },
+  {
+   "id": "M",
+   "name": "邮件·LinkedIn",
+   "color": "#8A4FB7"
+  }
+ ],
+ "baseline": {
+  "monthlyBase": 300000,
+  "fixedOtPay": 50000,
+  "fixedOtHours": 20,
+  "allowances": 20000,
+  "allowanceNote": "住房津贴",
+  "commuteMonthly": 12000,
+  "bonusAnnual": 600000,
+  "dailyHours": 8,
+  "note": "依据 12 月工资单。当前金额已含 20 小时固定加班,同样月薪下固定加班时间少的公司实际上更划算。"
+ },
+ "criteria": {
+  "overtime": {
+   "label": "加班",
+   "max": 20,
+   "desc": "固定加班 20 小时以下且平均 20 小时以下得满分,45 小时以上最低"
+  },
+  "salary": {
+   "label": "年薪",
+   "max": 15,
+   "desc": "按月固定工资 ×12(不含奖金)。低于当前保障部分扣分,未注明为 7"
+  },
+  "ownProduct": {
+   "label": "自有产品",
+   "max": 15,
+   "desc": "自有产品满分,内部开发 12,混合 9,外包 4,SES·派遣 0"
+  },
+  "commute": {
+   "label": "通勤",
+   "max": 10,
+   "desc": "25 分钟以内满分,每周远程 3 天以上视为满分"
+  },
+  "direction": {
+   "label": "方向",
+   "max": 40,
+   "desc": "数据工程 32〜40,SaaS 后端 24〜30,基础设施 16〜20,其他 0〜15"
+  },
+  "chance": {
+   "label": "可能性",
+   "max": 20,
+   "desc": "以目前经历对照必要条件的简历通过可能性"
+  }
+ },
+ "directionLabel": "数据·后端方向",
+ "jobs": [
+  {
+   "id": "j01",
+   "source": "D",
+   "company": "株式会社ハルカゼクラウド",
+   "short": "Harukaze Cloud",
+   "position": "バックエンドエンジニア(Go/経費精算SaaS)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "月平均 18 小时 · 超过 20 小时部分全额支付",
+   "workplace": "涩谷站 步行 5 分钟",
+   "station": "渋谷",
+   "commuteMin": 9,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "Go 或后端实务 3 年以上,RDB 设计经验",
+   "scores": {
+    "overtime": 16,
+    "salary": 13,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 30,
+    "chance": 15
+   },
+   "industry": "人事·报销 SaaS",
+   "role": "后端工程师",
+   "product": "企业报销 SaaS",
+   "work": "Go 微服务开发,支付·会计对接 API 设计",
+   "fit": 3,
+   "fitReason": "Go 和 RDB 经验与要求完全吻合,以后端为主",
+   "pros": [
+    "自有 SaaS",
+    "通勤 9 分钟",
+    "满足要求"
+   ],
+   "cons": [
+    "数据类工作较少"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 340000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "每年 2 次(与业绩挂钩)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "一面 12/24",
+   "statusDate": "2026-12-17",
+   "visaSupport": true,
+   "japaneseLevel": "商务水平(N2 以上)"
+  },
+  {
+   "id": "j02",
+   "source": "R",
+   "company": "ミトラデータ株式会社",
+   "short": "Mitra Data",
+   "position": "データエンジニア(BigQuery/dbt)",
+   "salaryMin": 600,
+   "salaryMax": 850,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时 · 超出部分支付",
+   "workplace": "大手町站 直通",
+   "station": "大手町",
+   "commuteMin": 25,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 实务,数据管道搭建 2 年以上",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 8,
+    "direction": 38,
+    "chance": 11
+   },
+   "industry": "数据分析平台",
+   "role": "数据工程师",
+   "product": "企业数据整合平台",
+   "work": "基于 BigQuery·dbt 的数据模型设计,Airflow 运维",
+   "fit": 3,
+   "fitReason": "最接近希望方向,但管道搭建年限偏紧",
+   "pros": [
+    "正是希望的方向",
+    "保障部分高于当前"
+   ],
+   "cons": [
+    "管道 2 年以上的要求偏紧",
+    "固定加班 30 小时"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 380000,
+    "fixedOtPay": 90000,
+    "allowances": 0,
+    "bonus": "每年 1 次(与评价挂钩)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "简历审核中",
+   "statusDate": "2026-12-16",
+   "visaSupport": true,
+   "japaneseLevel": "商务水平(N2 以上)"
+  },
+  {
+   "id": "j03",
+   "source": "B",
+   "company": "株式会社ソラマメ技研",
+   "short": "Soramame Giken",
+   "position": "SREエンジニア",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "mixed",
+   "fixedOtHours": null,
+   "overtimeNote": "专业业务型裁量劳动制",
+   "workplace": "品川站 步行 8 分钟",
+   "station": "品川",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "AWS 运维 3 年以上,Kubernetes 实务",
+   "scores": {
+    "overtime": 8,
+    "salary": 15,
+    "ownProduct": 9,
+    "commute": 7,
+    "direction": 20,
+    "chance": 8
+   },
+   "industry": "物联网平台",
+   "role": "SRE",
+   "product": "面向制造业的物联网平台(部分外包)",
+   "work": "基础设施运维自动化,故障响应体系建设",
+   "fit": 2,
+   "fitReason": "AWS 经验能用上,但方向偏基础设施",
+   "pros": [
+    "年薪水平高"
+   ],
+   "cons": [
+    "裁量劳动制看不到加班上限",
+    "Kubernetes 实务不足"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "annual",
+    "annual": 7000000,
+    "bonus": "年薪制(无奖金)",
+    "note": "年薪制 · 含 40 小时固定加班"
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "label": "scout"
+  },
+  {
+   "id": "j04",
+   "source": "G",
+   "company": "株式会社クモノスラボ",
+   "short": "Kumonosu Lab",
+   "position": "フルスタックエンジニア(Next.js/Go)",
+   "salaryMin": 480,
+   "salaryMax": 650,
+   "type": "own",
+   "fixedOtHours": 15,
+   "overtimeNote": "固定加班 15 小时 · 月平均 10 小时",
+   "workplace": "下北泽站 步行 3 分钟",
+   "station": "下北沢",
+   "commuteMin": 8,
+   "transfers": 0,
+   "commuteStatus": "remote",
+   "requirements": "网络服务开发 2 年以上",
+   "scores": {
+    "overtime": 18,
+    "salary": 10,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 26,
+    "chance": 17
+   },
+   "industry": "教育服务",
+   "role": "全栈工程师",
+   "product": "面向补习班的学习管理应用",
+   "work": "同时开发 Next.js 页面和 Go API",
+   "fit": 3,
+   "fitReason": "要求低、条件好,但不是数据岗位",
+   "pros": [
+    "每周远程 3 天",
+    "加班少",
+    "满足要求"
+   ],
+   "cons": [
+    "保障部分与现在持平"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 330000,
+    "fixedOtPay": 30000,
+    "allowances": 10000,
+    "bonus": "每年 2 次(实绩为 2 个月基本工资)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "inexperienced": {
+    "industry": true,
+    "role": false,
+    "junior": false
+   }
+  },
+  {
+   "id": "j05",
+   "source": "M",
+   "company": "株式会社アオイロ物流テック",
+   "short": "Aoiro Logitech",
+   "position": "社内システムエンジニア(物流DX)",
+   "salaryMin": 500,
+   "salaryMax": 620,
+   "type": "inhouse",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "新木场站 步行 10 分钟",
+   "station": "新木場",
+   "commuteMin": 42,
+   "transfers": 2,
+   "commuteStatus": "ok",
+   "requirements": "有内部系统开发或运维经验",
+   "scores": {
+    "overtime": 16,
+    "salary": 9,
+    "ownProduct": 12,
+    "commute": 4,
+    "direction": 18,
+    "chance": 18
+   },
+   "industry": "物流",
+   "role": "内部系统工程师",
+   "product": "仓库管理系统(内部使用)",
+   "work": "内部业务自动化,外部供应商管理",
+   "fit": 2,
+   "fitReason": "通过可能性高,但通勤长且以管理为主",
+   "pros": [
+    "满足要求",
+    "内部开发"
+   ],
+   "cons": [
+    "通勤 42 分钟·换乘 2 次",
+    "月固定工资低于当前"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 310000,
+    "fixedOtPay": 45000,
+    "allowances": 0,
+    "bonus": "每年 2 次(去年实绩 4 个月)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "j06",
+   "source": "D",
+   "company": "株式会社ナナホシペイメント",
+   "short": "Nanahoshi Payment",
+   "position": "決済基盤エンジニア",
+   "salaryMin": 700,
+   "salaryMax": 1000,
+   "type": "own",
+   "fixedOtHours": 40,
+   "overtimeNote": "固定加班 40 小时",
+   "workplace": "六本木一丁目站 直通",
+   "station": "六本木一丁目",
+   "commuteMin": 28,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "支付系统 5 年以上,带队经验",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 24,
+    "chance": 6
+   },
+   "industry": "金融科技",
+   "role": "支付平台工程师",
+   "product": "在线支付代理服务",
+   "work": "支付核心系统设计,团队负责人",
+   "fit": 2,
+   "fitReason": "支付经验对口,但年限和带队要求高",
+   "pros": [
+    "支付领域经验可直接发挥"
+   ],
+   "cons": [
+    "5 年以上·带队要求",
+    "固定加班 40 小时"
+   ],
+   "status": "declined",
+   "salary": {
+    "payType": "monthly",
+    "base": 480000,
+    "fixedOtPay": 150000,
+    "allowances": 0,
+    "bonus": "每年 1 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-12"
+  },
+  {
+   "id": "j07",
+   "source": "R",
+   "company": "株式会社シロツメクサ",
+   "short": "Shirotsumekusa",
+   "position": "データ基盤エンジニア(医療SaaS)",
+   "salaryMin": 550,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "固定加班 25 小时",
+   "workplace": "神保町站 步行 2 分钟",
+   "station": "神保町",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "数据平台搭建 3 年以上,有医疗数据经验优先",
+   "scores": {
+    "overtime": 14,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 35,
+    "chance": 9
+   },
+   "industry": "医疗 SaaS",
+   "role": "数据平台工程师",
+   "product": "面向医院的诊疗数据分析 SaaS",
+   "work": "数据仓库设计,ETL 开发",
+   "fit": 3,
+   "fitReason": "方向对口,但卡在 3 年以上的要求",
+   "pros": [
+    "希望方向"
+   ],
+   "cons": [
+    "数据平台 3 年以上的要求"
+   ],
+   "status": "rejected",
+   "salary": {
+    "payType": "monthly",
+    "base": 360000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-16"
+  },
+  {
+   "id": "j08",
+   "source": "R",
+   "company": "株式会社ヒトツボシ・システムズ",
+   "short": "Hitotsuboshi Systems",
+   "position": "アプリケーションエンジニア",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "si",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "客户现场(东京 23 区内)",
+   "station": "-",
+   "commuteMin": null,
+   "transfers": null,
+   "commuteStatus": "client",
+   "requirements": "Java 开发经验",
+   "scores": {
+    "overtime": 12,
+    "salary": 6,
+    "ownProduct": 4,
+    "commute": 3,
+    "direction": 14,
+    "chance": 16
+   },
+   "industry": "系统集成",
+   "role": "应用工程师",
+   "product": "客户业务系统",
+   "work": "在客户现场常驻开发",
+   "fit": 1,
+   "fitReason": "客户现场常驻,与希望条件不符",
+   "pros": [
+    "满足要求"
+   ],
+   "cons": [
+    "客户现场常驻",
+    "没有自有产品"
+   ],
+   "status": "declined",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-10"
+  },
+  {
+   "id": "j09",
+   "source": "B",
+   "company": "株式会社ルリハコ",
+   "short": "Rurihako",
+   "position": "バックエンドエンジニア(英語環境)",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "own",
+   "fixedOtHours": 0,
+   "overtimeNote": "加班费全额支付 · 月平均 12 小时",
+   "workplace": "惠比寿站 步行 4 分钟",
+   "station": "恵比寿",
+   "commuteMin": 14,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "后端实务 3 年以上,能用英语讨论设计",
+   "scores": {
+    "overtime": 20,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 28,
+    "chance": 12
+   },
+   "industry": "旅行平台",
+   "role": "后端工程师",
+   "product": "面向访日游客的预订平台",
+   "work": "预订·支付 API 开发,英语会议",
+   "fit": 3,
+   "fitReason": "条件最好,关键是用英语讨论设计",
+   "pros": [
+    "加班少",
+    "英语环境",
+    "保障部分高"
+   ],
+   "cons": [
+    "英语面试"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 480000,
+    "fixedOtPay": 0,
+    "allowances": 0,
+    "bonus": "每年 1 次(绩效奖金)",
+    "note": "",
+    "avgOtHours": 12,
+    "avgOtPay": 45000
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "二面日程调整中",
+   "statusDate": "2026-12-18",
+   "label": "offer",
+   "visaSupport": true,
+   "japaneseLevel": "日常会话(公司内部使用英语)"
+  },
+  {
+   "id": "j10",
+   "source": "G",
+   "company": "株式会社ツキミソウ",
+   "short": "Tsukimisou",
+   "position": "データアナリティクスエンジニア",
+   "salaryMin": 520,
+   "salaryMax": 700,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "中目黑站 步行 6 分钟",
+   "station": "中目黒",
+   "commuteMin": 10,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 实务,BI 工具经验",
+   "scores": {
+    "overtime": 16,
+    "salary": 11,
+    "ownProduct": 15,
+    "commute": 10,
+    "direction": 34,
+    "chance": 14
+   },
+   "industry": "广告分析",
+   "role": "分析工程师",
+   "product": "广告效果测量 SaaS",
+   "work": "dbt 建模,仪表盘设计",
+   "fit": 3,
+   "fitReason": "符合数据方向且要求低,只是月固定工资略低",
+   "pros": [
+    "希望方向",
+    "通勤 10 分钟"
+   ],
+   "cons": [
+    "月固定工资比当前低 1 万日元"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 320000,
+    "fixedOtPay": 40000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "addedOn": "2026-12-18",
+   "inexperienced": {
+    "industry": true,
+    "role": true,
+    "junior": false
+   }
+  },
+  {
+   "id": "j11",
+   "source": "M",
+   "company": "株式会社ハナビシ総研",
+   "short": "Hanabishi Research",
+   "position": "AIエンジニア(研究開発)",
+   "salaryMin": 600,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "本乡三丁目站 步行 5 分钟",
+   "station": "本郷三丁目",
+   "commuteMin": 38,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Python 机器学习实务 3 年以上,论文成果",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 5,
+    "direction": 22,
+    "chance": 4
+   },
+   "industry": "AI 研究",
+   "role": "AI 工程师",
+   "product": "自有自然语言处理引擎",
+   "work": "模型研发",
+   "fit": 1,
+   "fitReason": "要求研究成果,以目前经历较难",
+   "pros": [
+    "年薪水平"
+   ],
+   "cons": [
+    "必须有论文成果",
+    "没有机器学习实务"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "undisclosed",
+    "bonus": "未注明",
+    "note": "未注明月薪明细"
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "邮件推荐"
+  },
+  {
+   "id": "j12",
+   "source": "D",
+   "company": "株式会社コハクメディア",
+   "short": "Kohaku Media",
+   "position": "Webエンジニア(Rails)",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "own",
+   "fixedOtHours": 45,
+   "overtimeNote": "固定加班 45 小时",
+   "workplace": "池袋站 步行 7 分钟",
+   "station": "池袋",
+   "commuteMin": 32,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Rails 或网页开发 2 年以上",
+   "scores": {
+    "overtime": 4,
+    "salary": 8,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 16,
+    "chance": 17
+   },
+   "industry": "媒体",
+   "role": "网页工程师",
+   "product": "生活资讯媒体",
+   "work": "Rails 功能开发",
+   "fit": 2,
+   "fitReason": "符合要求,但固定加班 45 小时",
+   "pros": [
+    "满足要求",
+    "自有服务"
+   ],
+   "cons": [
+    "固定加班 45 小时"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 280000,
+    "fixedOtPay": 90000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "j13",
+   "source": "R",
+   "company": "株式会社ユウヅツ",
+   "short": "Yuuzutsu",
+   "position": "バックエンドエンジニア(物流SaaS)",
+   "salaryMin": 560,
+   "salaryMax": 760,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时 · 月平均 15 小时",
+   "workplace": "五反田站 步行 3 分钟",
+   "station": "五反田",
+   "commuteMin": 22,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "后端实务 3 年以上",
+   "scores": {
+    "overtime": 16,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 28,
+    "chance": 13
+   },
+   "industry": "物流 SaaS",
+   "role": "后端工程师",
+   "product": "配送管理 SaaS",
+   "work": "Go·TypeScript API 开发,数据对接",
+   "fit": 3,
+   "fitReason": "后端与数据对接兼有,接近希望方向",
+   "pros": [
+    "自有 SaaS",
+    "通勤 22 分钟"
+   ],
+   "cons": [
+    "面试有设计题"
+   ],
+   "status": "applied",
+   "salary": {
+    "payType": "monthly",
+    "base": 350000,
+    "fixedOtPay": 55000,
+    "allowances": 0,
+    "bonus": "每年 2 次(去年实绩 3 个月)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "stage": "简历通过 · 一面 1/8",
+   "statusDate": "2026-12-18",
+   "hold": true
+  },
+  {
+   "id": "n01",
+   "source": "R",
+   "company": "株式会社ツムギソラ",
+   "short": "Tsumugisora",
+   "position": "データエンジニア(小売向け需要予測SaaS)",
+   "salaryMin": 600,
+   "salaryMax": 800,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "表参道站 步行 4 分钟",
+   "station": "表参道",
+   "commuteMin": 16,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "数据工程 2 年以上,Python",
+   "scores": {
+    "overtime": 16,
+    "salary": 14,
+    "ownProduct": 15,
+    "commute": 9,
+    "direction": 34,
+    "chance": 8
+   },
+   "industry": "零售 SaaS",
+   "role": "数据工程师",
+   "product": "面向零售店的需求预测 SaaS",
+   "work": "dbt 模型和 Airflow 管道开发",
+   "fit": 3,
+   "fitReason": "正是希望的方向,但年限要求偏紧",
+   "pros": [
+    "希望方向",
+    "通勤 16 分钟"
+   ],
+   "cons": [
+    "数据工程 2 年以上的要求"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 360000,
+    "fixedOtPay": 55000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n02",
+   "source": "D",
+   "company": "株式会社ホタルブネ",
+   "short": "Hotarubune",
+   "position": "バックエンドエンジニア(予約管理SaaS)",
+   "salaryMin": 500,
+   "salaryMax": 700,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "固定加班 25 小时",
+   "workplace": "九段下站 步行 3 分钟",
+   "station": "九段下",
+   "commuteMin": 27,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "后端实务 3 年以上",
+   "scores": {
+    "overtime": 14,
+    "salary": 12,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 27,
+    "chance": 12
+   },
+   "industry": "预约 SaaS",
+   "role": "后端工程师",
+   "product": "面向门店的预约管理 SaaS",
+   "work": "Go API 开发,日历·支付对接",
+   "fit": 3,
+   "fitReason": "支付 API 经验可以直接发挥",
+   "pros": [
+    "自有 SaaS",
+    "无需换乘"
+   ],
+   "cons": [
+    "固定加班 25 小时"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 330000,
+    "fixedOtPay": 60000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n03",
+   "source": "R",
+   "company": "株式会社ミズタマリ",
+   "short": "Mizutamari",
+   "position": "アナリティクスエンジニア(EC)",
+   "salaryMin": 520,
+   "salaryMax": 720,
+   "type": "inhouse",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "新宿三丁目站 步行 5 分钟",
+   "station": "新宿三丁目",
+   "commuteMin": 31,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "SQL 实务,有 dbt 经验优先",
+   "scores": {
+    "overtime": 13,
+    "salary": 14,
+    "ownProduct": 12,
+    "commute": 7,
+    "direction": 32,
+    "chance": 14
+   },
+   "industry": "电商",
+   "role": "分析工程师",
+   "product": "自营网上商城",
+   "work": "搭建销售数据集市,各部门仪表盘",
+   "fit": 3,
+   "fitReason": "属于数据方向,要求也够得到",
+   "pros": [
+    "希望方向",
+    "满足要求"
+   ],
+   "cons": [
+    "固定加班 30 小时"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 335000,
+    "fixedOtPay": 70000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n04",
+   "source": "M",
+   "company": "株式会社カゼマチ",
+   "short": "Kazemachi",
+   "position": "バックエンドエンジニア(接客チャット)",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "type": "mixed",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "目黑站 步行 6 分钟",
+   "station": "目黒",
+   "commuteMin": 25,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "网页开发 2 年以上",
+   "scores": {
+    "overtime": 16,
+    "salary": 9,
+    "ownProduct": 9,
+    "commute": 8,
+    "direction": 24,
+    "chance": 16
+   },
+   "industry": "客服工具",
+   "role": "后端工程师",
+   "product": "客服聊天工具(部分外包)",
+   "work": "Node.js API 开发,按客户定制",
+   "fit": 2,
+   "fitReason": "满足要求,但部分是外包开发",
+   "pros": [
+    "满足要求"
+   ],
+   "cons": [
+    "月固定工资略低于当前"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 320000,
+    "fixedOtPay": 48000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "n05",
+   "source": "G",
+   "company": "株式会社ユキウサギ",
+   "short": "Yukiusagi",
+   "position": "データ基盤エンジニア(ゲーム)",
+   "salaryMin": 600,
+   "salaryMax": 850,
+   "type": "own",
+   "fixedOtHours": 40,
+   "overtimeNote": "固定加班 40 小时",
+   "workplace": "新桥站 步行 5 分钟",
+   "station": "新橋",
+   "commuteMin": 33,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "数据平台 4 年以上,Spark",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 33,
+    "chance": 5
+   },
+   "industry": "游戏",
+   "role": "数据平台工程师",
+   "product": "手机游戏",
+   "work": "玩家日志平台和流处理开发",
+   "fit": 2,
+   "fitReason": "方向对口,但没有 Spark 经验",
+   "pros": [
+    "保障部分高"
+   ],
+   "cons": [
+    "没有 Spark 经验",
+    "固定加班 40 小时"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 380000,
+    "fixedOtPay": 110000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n06",
+   "source": "M",
+   "company": "株式会社ホシクズ工房",
+   "short": "Hoshikuzu Works",
+   "position": "Webエンジニア(ハンドメイドEC)",
+   "salaryMin": 420,
+   "salaryMax": 560,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "吉祥寺站 步行 6 分钟",
+   "station": "吉祥寺",
+   "commuteMin": 30,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "网页开发 1 年以上",
+   "scores": {
+    "overtime": 16,
+    "salary": 6,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 14,
+    "chance": 18
+   },
+   "industry": "手工艺品电商",
+   "role": "网页工程师",
+   "product": "手工艺品交易应用",
+   "work": "用 TypeScript 开发页面和 API",
+   "fit": 2,
+   "fitReason": "通过可能性高,但没有数据工作,工资也低",
+   "pros": [
+    "满足要求"
+   ],
+   "cons": [
+    "月固定工资低于当前"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 44000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "邮件推荐"
+  },
+  {
+   "id": "n07",
+   "source": "R",
+   "company": "株式会社アメフラシ",
+   "short": "Amefurashi",
+   "position": "インフラエンジニア(気象データ)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "mixed",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "大门站 步行 4 分钟",
+   "station": "大門",
+   "commuteMin": 36,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "AWS·Terraform 经验",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 9,
+    "commute": 5,
+    "direction": 18,
+    "chance": 10
+   },
+   "industry": "气象数据",
+   "role": "基础设施工程师",
+   "product": "气象数据服务(部分外包)",
+   "work": "用 Terraform 运维 AWS",
+   "fit": 2,
+   "fitReason": "AWS 和 Terraform 对口,但方向偏基础设施",
+   "pros": [
+    "能发挥 Terraform 经验"
+   ],
+   "cons": [
+    "不是数据或后端岗位"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 350000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n08",
+   "source": "D",
+   "company": "株式会社クサブエ",
+   "short": "Kusabue",
+   "position": "バックエンドエンジニア(農業IoT)",
+   "salaryMin": 480,
+   "salaryMax": 650,
+   "type": "mixed",
+   "overtimeNote": "未写明",
+   "workplace": "秋叶原站 步行 7 分钟",
+   "station": "秋葉原",
+   "commuteMin": 38,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "后端实务 2 年以上",
+   "scores": {
+    "overtime": 10,
+    "salary": 7,
+    "ownProduct": 9,
+    "commute": 5,
+    "direction": 22,
+    "chance": 15
+   },
+   "industry": "农业物联网",
+   "role": "后端工程师",
+   "product": "农场传感器服务(部分外包)",
+   "work": "传感器数据 API 开发",
+   "fit": 2,
+   "fitReason": "满足要求,但没有写明工资明细和加班",
+   "pros": [
+    "满足要求"
+   ],
+   "cons": [
+    "未写明工资明细和固定加班"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "undisclosed",
+    "bonus": "未注明",
+    "note": "未注明月薪明细"
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n09",
+   "source": "M",
+   "company": "株式会社ナミオト",
+   "short": "Namioto",
+   "position": "社内SE(音楽配信)",
+   "salaryMin": 450,
+   "salaryMax": 580,
+   "type": "inhouse",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "水道桥站 步行 3 分钟",
+   "station": "水道橋",
+   "commuteMin": 36,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "ERP 导入经验",
+   "scores": {
+    "overtime": 13,
+    "salary": 9,
+    "ownProduct": 12,
+    "commute": 5,
+    "direction": 10,
+    "chance": 7
+   },
+   "industry": "音乐流媒体",
+   "role": "内部系统工程师",
+   "product": "会计·版权管理系统(内部使用)",
+   "work": "套装软件运维,技术支持",
+   "fit": 1,
+   "fitReason": "以套装软件运维为主",
+   "pros": [
+    "内部岗位"
+   ],
+   "cons": [
+    "没有 ERP 经验"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 300000,
+    "fixedOtPay": 62000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "LinkedIn"
+  },
+  {
+   "id": "n10",
+   "source": "B",
+   "company": "株式会社ツチグモリ",
+   "short": "Tsuchigumori",
+   "position": "データコンサルタント",
+   "salaryMin": 700,
+   "salaryMax": 1000,
+   "type": "si",
+   "fixedOtHours": 40,
+   "overtimeNote": "固定加班 40 小时",
+   "workplace": "东京站 步行 8 分钟",
+   "station": "東京",
+   "commuteMin": 32,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "数据或咨询 3 年以上",
+   "scores": {
+    "overtime": 6,
+    "salary": 15,
+    "ownProduct": 4,
+    "commute": 6,
+    "direction": 16,
+    "chance": 12
+   },
+   "industry": "咨询",
+   "role": "数据顾问",
+   "product": "客户数据项目",
+   "work": "整理客户需求和数据设计",
+   "fit": 2,
+   "fitReason": "工资高,但以客户项目为主",
+   "pros": [
+    "保障部分高"
+   ],
+   "cons": [
+    "没有自有产品",
+    "固定加班 40 小时"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 400000,
+    "fixedOtPay": 120000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n11",
+   "source": "M",
+   "company": "株式会社ヒナタボコ",
+   "short": "Hinataboko",
+   "position": "QAエンジニア(介護SaaS)",
+   "salaryMin": 400,
+   "salaryMax": 540,
+   "type": "own",
+   "fixedOtHours": 20,
+   "overtimeNote": "固定加班 20 小时",
+   "workplace": "三鹰站 步行 9 分钟",
+   "station": "三鷹",
+   "commuteMin": 44,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "开发或测试经验",
+   "scores": {
+    "overtime": 16,
+    "salary": 6,
+    "ownProduct": 15,
+    "commute": 4,
+    "direction": 6,
+    "chance": 17
+   },
+   "industry": "护理 SaaS",
+   "role": "QA 工程师",
+   "product": "面向护理机构的记录 SaaS",
+   "work": "测试自动化,发布前检查",
+   "fit": 1,
+   "fitReason": "通过可能性高,但离希望岗位较远",
+   "pros": [
+    "满足要求"
+   ],
+   "cons": [
+    "通勤 44 分钟",
+    "月固定工资低于当前"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 290000,
+    "fixedOtPay": 42000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "via": "邮件推荐"
+  },
+  {
+   "id": "n12",
+   "source": "R",
+   "company": "株式会社トオリアメ",
+   "short": "Tooriame",
+   "position": "データエンジニア(電力需給)",
+   "salaryMin": 650,
+   "salaryMax": 900,
+   "type": "inhouse",
+   "fixedOtHours": 0,
+   "overtimeNote": "加班费全额支付",
+   "workplace": "青山一丁目站 步行 2 分钟",
+   "station": "青山一丁目",
+   "commuteMin": 18,
+   "transfers": 0,
+   "commuteStatus": "ok",
+   "requirements": "数据工程 5 年以上",
+   "scores": {
+    "overtime": 20,
+    "salary": 14,
+    "ownProduct": 12,
+    "commute": 9,
+    "direction": 36,
+    "chance": 4
+   },
+   "industry": "能源",
+   "role": "数据工程师",
+   "product": "电力供需预测系统(内部使用)",
+   "work": "BigQuery 数据平台和预测管道开发",
+   "fit": 2,
+   "fitReason": "条件最好,但离 5 年以上的要求差得多",
+   "pros": [
+    "加班费全额支付",
+    "希望方向"
+   ],
+   "cons": [
+    "数据工程 5 年以上的要求"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 400000,
+    "fixedOtPay": 0,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n13",
+   "source": "D",
+   "company": "株式会社カワセミ堂",
+   "short": "Kawasemido",
+   "position": "バックエンドエンジニア(オンライン書店)",
+   "salaryMin": 500,
+   "salaryMax": 680,
+   "type": "own",
+   "fixedOtHours": 25,
+   "overtimeNote": "固定加班 25 小时",
+   "workplace": "饭田桥站 步行 5 分钟",
+   "station": "飯田橋",
+   "commuteMin": 33,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Java 实务 3 年以上",
+   "scores": {
+    "overtime": 14,
+    "salary": 12,
+    "ownProduct": 15,
+    "commute": 6,
+    "direction": 25,
+    "chance": 9
+   },
+   "industry": "网上书店",
+   "role": "后端工程师",
+   "product": "网上书店",
+   "work": "订单·库存 API 开发,旧系统迁移",
+   "fit": 2,
+   "fitReason": "订单 API 经验对口,但主要语言是 Java",
+   "pros": [
+    "能发挥电商经验"
+   ],
+   "cons": [
+    "Java 经验少"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "monthly",
+    "base": 325000,
+    "fixedOtPay": 58000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n14",
+   "source": "B",
+   "company": "株式会社モミジバ",
+   "short": "Momijiba",
+   "position": "プラットフォームエンジニア(医療予約)",
+   "salaryMin": 700,
+   "salaryMax": 950,
+   "type": "own",
+   "overtimeNote": "专业业务型裁量劳动制",
+   "workplace": "日本桥站 步行 3 分钟",
+   "station": "日本橋",
+   "commuteMin": 31,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "Kubernetes 3 年以上,带队经验",
+   "scores": {
+    "overtime": 8,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 19,
+    "chance": 4
+   },
+   "industry": "医疗预约",
+   "role": "平台工程师",
+   "product": "诊所预约服务",
+   "work": "Kubernetes 平台运维,开发工具建设",
+   "fit": 1,
+   "fitReason": "Kubernetes 和带队要求以目前经历较难",
+   "pros": [
+    "年薪水平"
+   ],
+   "cons": [
+    "没有 Kubernetes 和带队经验",
+    "裁量劳动制看不到加班上限"
+   ],
+   "status": "todo",
+   "salary": {
+    "payType": "annual",
+    "annual": 7000000,
+    "bonus": "年薪制(无奖金)",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15"
+  },
+  {
+   "id": "n15",
+   "source": "G",
+   "company": "株式会社ヨイヤミ",
+   "short": "Yoiyami",
+   "position": "バックエンドエンジニア(ライブ配信)",
+   "salaryMin": 550,
+   "salaryMax": 750,
+   "type": "own",
+   "fixedOtHours": 30,
+   "overtimeNote": "固定加班 30 小时",
+   "workplace": "六本木站 步行 4 分钟",
+   "station": "六本木",
+   "commuteMin": 28,
+   "transfers": 1,
+   "commuteStatus": "ok",
+   "requirements": "大流量运维经验",
+   "scores": {
+    "overtime": 13,
+    "salary": 15,
+    "ownProduct": 15,
+    "commute": 7,
+    "direction": 24,
+    "chance": 6
+   },
+   "industry": "直播",
+   "role": "后端工程师",
+   "product": "直播应用",
+   "work": "用 Go 开发低延迟 API",
+   "fit": 2,
+   "fitReason": "Go 对口,但没有大流量经验",
+   "pros": [
+    "使用 Go"
+   ],
+   "cons": [
+    "必须有大流量经验"
+   ],
+   "status": "rejected",
+   "salary": {
+    "payType": "monthly",
+    "base": 345000,
+    "fixedOtPay": 75000,
+    "allowances": 0,
+    "bonus": "每年 2 次",
+    "note": ""
+   },
+   "url": "",
+   "updated": "2026-12-15",
+   "statusDate": "2026-12-18"
+  }
+ ],
+ "excluded": [
+  {
+   "company": "株式会社カザミドリ",
+   "position": "バックエンドエンジニア(大阪)",
+   "salaryMin": 500,
+   "salaryMax": 700,
+   "location": "大阪府大阪市",
+   "reason": "通勤圈外",
+   "url": ""
+  },
+  {
+   "company": "株式会社ホシゾラ北海道",
+   "position": "Webエンジニア",
+   "salaryMin": 450,
+   "salaryMax": 600,
+   "location": "北海道札幌市",
+   "reason": "通勤圈外",
+   "url": ""
+  },
+  {
+   "company": "株式会社アサギリ・テクノ",
+   "position": "Javaエンジニア(客先常駐)",
+   "salaryMin": 400,
+   "salaryMax": 550,
+   "location": "東京都港区 (客户现场)",
+   "reason": "客户现场常驻(SES·派遣)",
+   "url": ""
+  },
+  {
+   "company": "株式会社ミナモシステム",
+   "position": "インフラエンジニア(客先)",
+   "salaryMin": 420,
+   "salaryMax": 600,
+   "location": "東京都千代田区 (客户现场)",
+   "reason": "客户现场常驻(SES·派遣)",
+   "url": ""
+  },
+  {
+   "company": "株式会社ユキワリ",
+   "position": "Webエンジニア",
+   "salaryMin": 350,
+   "salaryMax": 450,
+   "location": "東京都新宿区",
+   "reason": "保障年收入远低于当前",
+   "url": ""
+  },
+  {
+   "company": "株式会社ネムノキ商事",
+   "position": "IT営業",
+   "salaryMin": 400,
+   "salaryMax": 600,
+   "location": "東京都中央区",
+   "reason": "非工程师岗位",
+   "url": ""
+  },
+  {
+   "company": "株式会社ツユクサ",
+   "position": "社内SE(ヘルプデスク)",
+   "salaryMin": 380,
+   "salaryMax": 480,
+   "location": "東京都品川区",
+   "reason": "非工程师岗位",
+   "url": ""
+  }
+ ],
+ "notes": [
+  {
+   "title": "doda 小结",
+   "items": [
+    "条件和可能性都均衡的是 **Harukaze Cloud**(通勤 9 分钟,满足要求)",
+    "**Kohaku Media** 符合要求,但固定加班 45 小时,优先级较低"
+   ]
+  },
+  {
+   "title": "Recruit Agent 小结",
+   "items": [
+    "**Mitra Data** 最接近希望方向,但数据管道 2 年以上的要求偏紧 → 向中介确认能否放宽",
+    "**Shirotsumekusa** 于 12/16 简历未通过"
+   ]
+  },
+  {
+   "title": "BizReach·Green 小结",
+   "items": [
+    "**Rurihako** 的邀约条件最好。关键在于用英语讨论设计,二面前准备英语",
+    "**Kumonosu Lab** 每周远程 3 天,保障部分与现在持平"
+   ]
+  }
+ ],
+ "nextSteps": [
+  "把三个网站的当前年薪统一为实际水平(504 万),并在备注中写明含 20 小时固定加班",
+  "面试和拿到邀约时,先确认 **月基本工资、固定加班时间、奖金实绩(几个月)**,再看总额",
+  "持工作签证的话,拿到内定后与公司确认新工作是否在当前在留资格范围内,入职后 14 天内申报所属机构",
+  "在希望职种中加入数据工程师、分析工程师 → 推荐范围更广"
+ ]
+}

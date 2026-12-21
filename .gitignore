@@ -1,0 +1,7 @@
+# Personal data: interview results, collected postings, report
+tenshoku/
+*.local.json
+# OS and tools
+.DS_Store
+__pycache__/
+*.pyc

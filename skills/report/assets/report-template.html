@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan job match report</title>
+<meta name="claude:search" content="Template for a Japan job-change matching report. Paste JSON describing job postings to draw a profile summary, per-site profile checks, company cards, a scatter plot of condition fit and chance of passing, commute times, real pay comparison, a ranking and excluded jobs. English, Korean, Japanese and Chinese screens and dark mode are chosen in the data display settings. It first shows a sample with a fictional person and companies. Data you enter stays in your browser. Tenshoku matching dashboard, job comparison table.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2254.8%22%20r%3D%223.2%22%20fill%3D%22%237B4FD0%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2234.3%22%20r%3D%224.7%22%20fill%3D%22%232F6FEB%22%2F%3E%3Ccircle%20cx%3D%229.2%22%20cy%3D%2212.8%22%20r%3D%226.3%22%20fill%3D%22%2312A38C%22%2F%3E%3Ccircle%20cx%3D%2229.7%22%20cy%3D%2254.8%22%20r%3D%224.7%22%20fill%3D%22%232F6FEB%22%2F%3E%3Ccircle%20cx%3D%2229.7%22%20cy%3D%2234.3%22%20r%3D%226.3%22%20fill%3D%22%2312A38C%22%2F%3E%3Ccircle%20cx%3D%2229.7%22%20cy%3D%2212.8%22%20r%3D%228%22%20fill%3D%22%23F2A71B%22%2F%3E%3Ccircle%20cx%3D%2251.2%22%20cy%3D%2254.8%22%20r%3D%226.3%22%20fill%3D%22%2312A38C%22%2F%3E%3Ccircle%20cx%3D%2251.2%22%20cy%3D%2234.3%22%20r%3D%228%22%20fill%3D%22%23F2A71B%22%2F%3E%3Ccircle%20cx%3D%2251.2%22%20cy%3D%2212.8%22%20r%3D%2210%22%20fill%3D%22%23F0592F%22%2F%3E%3Cpath%20d%3D%22M44.86%2011.91A6.4%206.4%200%200%201%2049.54%206.62%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+
+:root{
+  --ink:#18233B; --ink2:#3A4560; --muted:#6B7488; --line:#DDE2EA; --line2:#EDF0F5;
+  --paper:#F3F5F8; --surface:#fff;
+  --W:#C26A1E; --W-bg:#FBEEDF;   /* source color 1 */
+  --R:#2D5BD3; --R-bg:#E7EDFC;   /* source color 2 */
+  --S:#0E8A8A; --S-bg:#DFF3F2;--M:#8A4FB7;--M-bg:#F1E8F8;   /* source colors 3, 4 */
+  --c0:#4657C9; --c1:#13836F; --c2:#B97812; --c3:#3A8FB7; --c4:#7B45C9; --c5:#C4473A;
+  --good:#13836F; --mid:#B97812; --bad:#B4472E;
+  --soft:#F7F8FB; --sel:#EEF1FB; --chip:#EEF0F4; --good-bg:#E3F3EF; --mid-bg:#FBF0DC; --bad-bg:#FBE9E4;
+  --good-ink:#0F5E50; --mid-ink:#7A5208; --on-ink:#fff; --ai-line:#D8C6F2; --ai-bg:#F6F0FD; --bar0:#18233B; --bar1:#8C95A8;
+}
+body.dark{
+  --ink:#E7EAF1; --ink2:#C3C9D6; --muted:#8E97AA; --line:#2C3242; --line2:#1F2431;
+  --paper:#0C0C0C; --surface:#151922; --soft:#1B202B; --sel:#232B3D; --chip:#232836;
+  --R:#7C9BF5; --c4:#A98AF0; --c1:#3DBFA6;
+  --good:#3DBFA6; --mid:#E0A845; --bad:#F07C68;
+  --good-bg:#12312B; --mid-bg:#33280F; --bad-bg:#3A1C17; --good-ink:#8FE0CF; --mid-ink:#F0CB86;
+  --on-ink:#0C0C0C; --ai-line:#4A3A72; --ai-bg:#221B35; --bar0:#C9D2E6; --bar1:#5E6880;
+}
+body.dark .databar{background:#161B26}
+body.dark .databar.mine{background:#0F3B33}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP",sans-serif;font-size:14px;line-height:1.55;font-feature-settings:"tnum"}
+button{font:inherit;color:inherit}
+a{color:var(--R)}
+:focus-visible{outline:2px solid var(--R);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 28px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+header.top h1{font-size:26px;margin:0;line-height:1.25;letter-spacing:-.01em}
+header.top p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.src.W{background:var(--W-bg);color:var(--W)}.src.S{background:var(--S-bg);color:var(--S)}.src.R{background:var(--R-bg);color:var(--R)}.src.M{background:var(--M-bg);color:var(--M)}.src.G{background:var(--G-bg);color:var(--G)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.panel h2{font-size:15px;margin:0}
+.desc{font-size:12.5px;color:var(--muted);margin:3px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-bottom:18px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+
+/* profile */
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin:0}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink2);background:var(--surface)}
+.chips span.ai{border-color:var(--ai-line);background:var(--ai-bg);color:var(--c4)}
+.sw2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sw2 h3{font-size:13px;margin:0 0 6px}
+.sw2 ul{margin:0;padding-left:18px;font-size:13px}.sw2 li{margin:3px 0}
+.h-good{color:var(--good)}.h-bad{color:var(--bad)}
+.sites{display:grid;gap:10px}
+.site{border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--soft)}
+.site b{font-size:13px}
+.site ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}.site li{margin:2px 0}
+.sev{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-left:6px}
+.sev.hi{background:var(--bad-bg);color:var(--bad)}.sev.md{background:var(--mid-bg);color:var(--mid)}.sev.ok{background:var(--good-bg);color:var(--good)}
+
+/* weights */
+.weights{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line2);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.weights div{background:var(--surface);padding:12px 14px}
+.weights b{display:flex;align-items:center;gap:7px;font-size:13px}
+.weights b i{width:10px;height:10px;border-radius:3px}
+.weights span{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45}
+.weights em{font-style:normal;color:var(--ink2);font-weight:700;margin-left:auto}
+
+/* tabs */
+.tabs{display:flex;gap:6px;margin:6px 0 16px;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:10px 14px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab small{font-weight:500;color:var(--muted);margin-left:4px}
+
+/* status tabs */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.stab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink)}
+.stab small{margin-left:6px;color:var(--muted);font-weight:600}
+.stab[aria-selected="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.stab[aria-selected="true"] small{color:var(--muted)}
+.aplist{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.aplist h3{margin:0 0 10px;font-size:15px}
+.aprow{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13px}
+.aprow:first-of-type{border-top:0}
+.aprow b{font-size:14px}
+/* picks */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;text-align:left;display:block;width:100%}
+.pick:hover{border-color:var(--ink2)}
+.pick .rk{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.pick h3{margin:6px 0 2px;font-size:17px;line-height:1.3}
+.pick .ps{font-size:12px;color:var(--muted);margin-bottom:10px;min-height:2.9em}
+.score{display:flex;align-items:baseline;gap:6px}
+.score b{font-size:30px;line-height:1}
+.score span{font-size:12px;color:var(--muted)}
+.pick ul{margin:10px 0 0;padding-left:16px;font-size:12.5px}
+.pick li{margin:2px 0}
+.pick li.c{color:var(--bad)}
+
+/* matrix */
+.mx text{font-family:inherit}
+.dot{cursor:pointer}
+.dot:hover circle{stroke:var(--ink);stroke-width:2.5}
+.dot.sel circle{stroke:var(--ink);stroke-width:3}
+.mxlist{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:2px;font-size:12px;margin-top:8px;max-height:300px;overflow-y:auto;padding-right:4px}
+.mxlist div{display:flex;align-items:center;gap:6px;min-width:0;padding:3px 4px;border-radius:6px;cursor:pointer}
+.mxlist div:hover{background:var(--line2)}
+.mxlist .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mxlist .sc{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmpanel{display:flex;flex-direction:column}
+.cmpanel #commute{flex:1 1 0;min-height:320px}
+#commute{max-height:none;overflow-y:auto;padding-right:6px}
+.scrollbox{background:linear-gradient(var(--surface) 30%,transparent) center top/100% 28px no-repeat local,linear-gradient(transparent,var(--surface) 70%) center bottom/100% 28px no-repeat local,radial-gradient(farthest-side at 50% 0,rgba(24,35,59,.16),transparent) center top/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,rgba(24,35,59,.16),transparent) center bottom/100% 10px no-repeat scroll}
+.cnt-hint{font-size:11.5px;color:var(--muted);margin-top:6px;text-align:right}
+#salChart{max-height:680px;overflow:auto}
+.exc{columns:2;column-gap:20px;font-size:12.5px}.exc div{break-inside:avoid;padding:3px 0;border-bottom:1px solid var(--line2)}.exc small{color:var(--muted)}
+.mxlist div{break-inside:avoid;padding:2px 0;cursor:pointer;display:flex;gap:6px;align-items:center}
+.mxlist div:hover{color:var(--R)}
+.num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:10.5px;font-weight:700;color:#fff;flex-shrink:0}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+thead th{font-size:12px;color:var(--muted);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:10px 8px;border-bottom:1px solid var(--line2);font-size:13px;vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}
+tbody tr.sel{background:var(--sel)}
+.co{font-weight:700}
+.pos{display:block;font-size:12px;color:var(--muted);max-width:300px}
+.big{font-size:18px;font-weight:700}
+.stk{display:flex;height:10px;width:170px;border-radius:5px;overflow:hidden;background:var(--line2)}
+.stk i{display:block;height:100%}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.p-good{background:var(--good-bg);color:var(--good)}.p-mid{background:var(--mid-bg);color:var(--mid)}.p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-gray{background:var(--chip);color:var(--ink2)}
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:12.5px;background:var(--surface)}
+
+/* detail */
+.detail{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.detail h3{font-size:19px;margin:6px 0 2px;line-height:1.3}
+.detail .p{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.brk{display:grid;grid-template-columns:64px 1fr 40px;gap:6px 10px;align-items:center;font-size:12.5px;margin:12px 0 14px}
+.brk .tr{height:9px;background:var(--line2);border-radius:5px;overflow:hidden}
+.brk .tr i{display:block;height:100%;border-radius:5px}
+.brk .v{text-align:right;font-weight:600;color:var(--ink2)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:10px;overflow:hidden;margin-bottom:14px}
+.kv div{background:var(--surface);padding:8px 10px}
+.kv b{display:block;font-size:14px}
+.kv span{font-size:11.5px;color:var(--muted)}
+.detail dl{display:grid;grid-template-columns:64px 1fr;gap:8px 12px;font-size:13px;margin:0}
+.detail dt{color:var(--muted)}.detail dd{margin:0}
+.detail ul{margin:0;padding-left:16px}
+.detail li{margin:2px 0}
+.open{display:inline-block;margin-top:16px;font-weight:600;font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink)}
+.open:hover{border-color:var(--ink)}
+
+.bars .b{display:grid;grid-template-columns:minmax(150px,42%) 1fr 84px;align-items:center;gap:10px;font-size:12.5px;padding:3px 0;cursor:pointer}
+.bars .b:hover .lab{color:var(--R)}
+.bars .trk{height:10px;background:var(--line2);border-radius:5px;overflow:hidden;position:relative}
+.bars .fill{height:100%;border-radius:5px}
+.bars .v{text-align:right;color:var(--ink2);font-weight:600}
+.bars .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:6px;align-items:center}
+.notes ul{margin:8px 0 0;padding-left:18px;font-size:13px}.notes li{margin:4px 0}
+/* salary */
+.salkpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.salkpi div{background:var(--surface);padding:12px 14px}
+.salkpi b{display:block;font-size:22px;line-height:1.2}
+.salkpi span{font-size:12px;color:var(--muted)}
+.base-box{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:13px;margin-bottom:14px;line-height:1.6}
+.base-box b{font-weight:700}
+.slg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-bottom:6px}
+.slg span{display:inline-flex;gap:6px;align-items:center}
+.slg i{width:12px;height:10px;border-radius:2px;display:inline-block}
+.sal-tbl td,.sal-tbl th{font-size:12.5px;padding:8px 8px}
+.sal-tbl td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.up{color:var(--good);font-weight:700}.down{color:var(--bad);font-weight:700}
+/* custom dropdown */
+.dd{position:relative;display:inline-block}
+.dd-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px 6px 14px;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.dd-btn:hover{border-color:var(--ink2)}
+.dd-btn .car{width:8px;height:8px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.dd.open .dd-btn .car{transform:rotate(-135deg) translateY(-1px)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:6px;z-index:30;display:none;list-style:none;margin:0}
+.dd.open .dd-menu{display:block}
+.dd-menu li{padding:8px 10px;border-radius:8px;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--ink2)}
+.dd-menu li:hover,.dd-menu li.act{background:var(--soft);color:var(--ink)}
+.dd-menu li[aria-selected=true]{color:var(--ink);font-weight:700}
+.dd-menu li[aria-selected=true]::after{content:"";width:10px;height:5px;border-left:2px solid var(--R);border-bottom:2px solid var(--R);transform:rotate(-45deg) translateY(-2px)}
+/* scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+/* company cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:8px;text-align:left}
+.ccard:hover{border-color:var(--ink2)}
+.ccard.sel{box-shadow:0 0 0 2px var(--ink) inset}
+.ccard .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ccard h3{margin:2px 0 0;font-size:15.5px;line-height:1.35}
+.ccard .role{font-size:12.5px;color:var(--ink2)}
+.ccard .sc{font-size:22px;font-weight:700;line-height:1}
+.ccard .ind{display:inline-block;font-size:11.5px;font-weight:600;background:var(--chip);color:var(--ink2);border-radius:6px;padding:2px 8px}
+.ccard dl{display:grid;grid-template-columns:54px 1fr;gap:5px 10px;margin:0;font-size:12.5px}
+.ccard dt{color:var(--muted)}.ccard dd{margin:0}
+.fitbar{border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5}
+.fit3{background:var(--good-bg);color:var(--good-ink)}.fit2{background:var(--mid-bg);color:var(--mid-ink)}.fit1{background:var(--soft);color:var(--ink2)}
+.fitbar b{margin-right:6px}
+.grp-h td{background:var(--soft,var(--soft));font-weight:700;font-size:13px;padding:10px 8px!important;border-top:2px solid var(--ink,#111)}
+.grp-h td span{color:var(--muted,#888);font-weight:500;margin-left:6px}
+.applied.declined{background:#9aa0a6}
+.applied{display:inline-block;font-size:11px;font-weight:700;color:var(--on-ink);background:var(--ink);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.cardtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.more{margin-top:14px;text-align:center}
+.more button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-size:12.5px;cursor:pointer}
+footer{font-size:12px;color:var(--muted);margin-top:22px;line-height:1.6}
+
+@media (max-width:1100px){
+  .s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+  .explorer{grid-template-columns:1fr}.detail{position:static;max-height:none;overflow:visible}
+  .picks{grid-template-columns:1fr}
+  .weights{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:640px){
+  .wrap{padding:18px 14px 40px}.sw2{grid-template-columns:1fr}.weights{grid-template-columns:repeat(2,1fr)}
+  .hide-m{display:none}.mxlist{grid-template-columns:1fr}
+}
+
+/* kit */
+:root{color-scheme:light}
+:root:has(body.dark){color-scheme:dark}
+html,body{background:var(--paper)}
+*{min-width:0}
+body{overflow-x:clip}
+.scroll{overflow-x:auto}
+.tabs{overflow-x:auto;scrollbar-width:thin}
+.tab{flex:none;white-space:nowrap;min-height:44px}
+.stab,.chip,.dd-btn,.more button{min-height:40px}
+.hsrc{display:flex;gap:8px;flex-wrap:wrap}
+.databar{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#18233B;color:#fff;padding:10px max(16px,calc((100% - 1360px)/2 + 28px));font-size:13.5px}
+.databar.mine{background:#0F5E50}
+.databar[hidden]{display:none}
+.db-txt{flex:1 1 260px}
+.db-btns{display:flex;gap:8px;flex-wrap:wrap}
+.dbb{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.dbb:hover{background:rgba(255,255,255,.12)}
+.dbb.pri{background:#fff;color:#18233B;border-color:#fff}
+.dbb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.overlay{position:fixed;inset:0;background:rgba(24,35,59,.45);display:grid;place-items:center;padding:16px;z-index:50}
+.overlay[hidden]{display:none}
+.inpanel{background:var(--surface);border-radius:16px;padding:20px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.inpanel h2{margin:0;font-size:18px}
+.inpanel .desc{margin:0 0 6px}
+.flab{font-size:13px;font-weight:700;margin-top:4px}
+#fileIn{font-size:14px}
+#jsonIn{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;background:var(--soft);color:var(--ink)}
+.inerr{font-size:13px;color:var(--bad)}.inerr ul{margin:4px 0 0;padding-left:18px}
+.inbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+.inbtns .dbb{color:var(--ink);border-color:var(--line)}
+.inbtns .dbb.pri{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.inbtns .dbb:focus-visible{outline-color:var(--R)}
+.panel[hidden]{display:none}
+@media (max-width:640px){
+  header.top h1{font-size:22px}
+  .aprow{grid-template-columns:1fr auto;row-gap:4px}
+  .aprow>.src{grid-column:1/-1;justify-self:start}
+  .salkpi{grid-template-columns:repeat(2,1fr)}
+  .kv{grid-template-columns:1fr 1fr}
+  .exc{columns:1}
+  .bars .b{grid-template-columns:minmax(0,40%) 1fr 74px}
+  .stk{width:110px}
+  .databar{padding:10px 16px}
+}
+
+[data-hide]{display:none!important}
+.mx{max-width:760px;display:block;margin:0 auto}
+.ccard dl{grid-template-columns:minmax(54px,max-content) 1fr}
+.detail dl{grid-template-columns:minmax(64px,max-content) 1fr}
+.ccard dt,.detail dt{white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="databar" id="databar">
+  <div class="db-txt" id="dbTxt"></div>
+  <div class="db-btns">
+    <button type="button" class="dbb pri" id="openIn" data-t="Load my data">Load my data</button>
+    <button type="button" class="dbb" id="copySample" data-t="Copy sample JSON">Copy sample JSON</button>
+    <button type="button" class="dbb" id="useSample" hidden data-t="View sample">View sample</button>
+    <button type="button" class="dbb" id="clearMine" hidden data-t="Delete my saved data">Delete my saved data</button>
+  </div>
+</div>
+
+<div class="overlay" id="inBox" hidden>
+  <div class="inpanel" role="dialog" aria-modal="true" aria-labelledby="inTitle">
+    <h2 id="inTitle" data-t="Build the report from my data">Build the report from my data</h2>
+    <p class="desc" data-t="Paste the JSON the skill made or choose a .json file. Data stays in this browser and is never sent anywhere.">Paste the JSON the skill made or choose a .json file. Data stays in this browser and is never sent anywhere.</p>
+    <label class="flab" for="fileIn" data-t="Open a file">Open a file</label>
+    <input type="file" id="fileIn" accept=".json,application/json">
+    <label class="flab" for="jsonIn" data-t="Or paste">Or paste</label>
+    <textarea id="jsonIn" spellcheck="false" placeholder='{"schemaVersion":1, "meta":{...}, "jobs":[...]}'></textarea>
+    <div class="inerr" id="inErr" role="alert"></div>
+    <div class="inbtns">
+      <button type="button" class="dbb" id="closeIn" data-t="Close">Close</button>
+      <button type="button" class="dbb pri" id="applyIn" data-t="Build report">Build report</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="badBox" role="alert" style="overflow-wrap:anywhere" hidden></div>
+<div class="wrap" id="app">
+<header class="top">
+  <div>
+    <h1 id="hTitle"></h1>
+    <p id="hSub"></p>
+  </div>
+  <div class="hsrc" id="hSrc"></div>
+</header>
+
+<div class="grid">
+  <section class="panel s7" data-sec="profile">
+    <h2 data-t="My profile">My profile</h2>
+    <div class="desc" id="pfNote"></div>
+    <dl class="facts" id="facts"></dl>
+    <div class="sw2" style="margin-top:16px">
+      <div><h3 class="h-good" data-t="Strengths for matching">Strengths for matching</h3><ul id="strengths"></ul></div>
+      <div><h3 class="h-bad" data-t="Likely reasons for rejection">Likely reasons for rejection</h3><ul id="risks"></ul></div>
+    </div>
+  </section>
+
+  <section class="panel s5" data-sec="sites">
+    <h2 data-t="Profile check by site">Profile check by site</h2>
+    <div class="desc" data-t="Agents and companies see these values, so they directly affect matching">Agents and companies see these values, so they directly affect matching</div>
+    <div class="sites" id="sites"></div>
+  </section>
+</div>
+
+<div class="weights" id="weights" data-sec="weights"></div>
+
+<div class="tabs scroll" role="tablist" id="tabs"></div>
+
+<div class="stabs" role="tablist" id="stabs">
+  <button class="stab" data-st="AP" aria-selected="true"><span data-t="In progress">In progress</span><small id="cAP"></small></button>
+  <button class="stab" data-st="TODO" aria-selected="false"><span data-t="To review">To review</span><small id="cTODO"></small></button>
+  <button class="stab" data-st="REJ" aria-selected="false"><span data-t="Rejected">Rejected</span><small id="cREJ"></small></button>
+  <button class="stab" data-st="DEC" aria-selected="false"><span data-t="Withdrawn">Withdrawn</span><small id="cDEC"></small></button>
+  <button class="stab" data-st="ALL" aria-selected="false"><span data-t="All">All</span><small id="cALL"></small></button>
+</div>
+<div id="picks" class="picks"></div>
+
+<section class="panel" style="margin-bottom:18px" data-sec="cards">
+  <h2 data-t="Companies at a glance">Companies at a glance</h2>
+  <div class="desc" data-t="Industry, role, product, actual work and how well each fits your background, from the original postings. Tap a card to open the details below.">Industry, role, product, actual work and how well each fits your background, from the original postings. Tap a card to open the details below.</div>
+  <div class="cardtools" role="toolbar" id="fitTools">
+    <button class="chip" data-fit="0" aria-pressed="true" data-t="All">All</button>
+    <button class="chip" data-fit="3" aria-pressed="false" data-t="Good fit">Good fit</button>
+    <button class="chip" data-fit="2" aria-pressed="false" data-t="Partial fit">Partial fit</button>
+    <button class="chip" data-fit="1" aria-pressed="false" data-t="Poor fit">Poor fit</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="more" id="more"></div>
+</section>
+
+<div class="grid">
+  <section class="panel s6" data-sec="matrix">
+    <h2 data-t="Condition fit × chance of passing">Condition fit × chance of passing</h2>
+    <div class="desc" data-t="Top right fits your conditions and has a better chance of passing screening. Tap a dot to open the details. Faded dots are outside the current tab or filter.">Top right fits your conditions and has a better chance of passing screening. Tap a dot to open the details. Faded dots are outside the current tab or filter.</div>
+    <div id="matrix"></div>
+  </section>
+  <section class="panel s6 cmpanel" data-sec="commute">
+    <h2 id="cmTitle"></h2>
+    <div class="desc" data-t="Train time between stations plus walk from the station. Client-site and out-of-area jobs are left out">Train time between stations plus walk from the station. Client-site and out-of-area jobs are left out</div>
+    <div class="bars scrollbox" id="commute"></div><div class="cnt-hint" id="commuteHint"></div>
+  </section>
+</div>
+
+<section class="panel" style="margin-bottom:18px" id="salSec" data-sec="salary">
+  <h2 data-t="Real pay: posted minimum vs. what is actually guaranteed">Real pay: posted minimum vs. what is actually guaranteed</h2>
+  <div class="desc" data-t="Calculated from each posting's monthly pay breakdown (base, fixed overtime, allowances). Commuting allowance is excluded as reimbursement. Bonuses depend on performance, so they are not counted as guaranteed.">Calculated from each posting's monthly pay breakdown (base, fixed overtime, allowances). Commuting allowance is excluded as reimbursement. Bonuses depend on performance, so they are not counted as guaranteed.</div>
+  <div class="base-box" id="baseBox"></div>
+  <div class="salkpi" id="salKpi"></div>
+  <div class="slg" id="salLg"></div>
+  <div id="salChart" class="scrollbox"></div><div class="cnt-hint" id="salHint"></div>
+  <div class="scroll" style="margin-top:14px"><table class="sal-tbl"><thead><tr><th data-t="Company">Company</th><th style="text-align:right" data-t="Fixed monthly">Fixed monthly</th><th data-t="Breakdown">Breakdown</th><th style="text-align:right" data-t="Guaranteed annual">Guaranteed annual</th><th style="text-align:right" data-t="Posted minimum">Posted minimum</th><th style="text-align:right" data-t="Bonus-dependent">Bonus-dependent</th><th style="text-align:right" data-t="vs. current (month)">vs. current (month)</th><th style="text-align:right" data-t="Hourly">Hourly</th><th data-t="Bonus">Bonus</th></tr></thead><tbody id="salBody"></tbody></table></div>
+  <div class="desc" style="margin:10px 0 0" id="hourNote"></div>
+</section>
+
+<section class="panel" style="margin-bottom:18px" data-sec="ranking">
+  <h2 data-t="Ranking">Ranking</h2>
+  <div class="desc" data-t="Overall = condition fit × (0.5 + 0.5 × chance). A low chance can halve the score even when conditions are good.">Overall = condition fit × (0.5 + 0.5 × chance). A low chance can halve the score even when conditions are good.</div>
+  <div class="tools">
+    <button class="chip" data-f="own" aria-pressed="false" data-t="Own product only">Own product only</button>
+    <button class="chip" data-f="ot" aria-pressed="false" data-t="Fixed overtime ≤ 30h">Fixed overtime ≤ 30h</button>
+    <button class="chip" data-f="sal" aria-pressed="false" id="fSal"></button>
+    <button class="chip" data-f="near" aria-pressed="false" data-t="Commute ≤ 30 min">Commute ≤ 30 min</button>
+    <button class="chip" data-f="dir" aria-pressed="false" id="fDir"></button>
+    <button class="chip" data-f="visa" aria-pressed="false" data-t="Visa support stated">Visa support stated</button>
+    <button class="chip" data-f="inexp" aria-pressed="false" data-t="Inexperience OK">Inexperience OK</button>
+    <div class="dd" id="sortDD">
+      <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false"><span class="lab" data-t="Overall score">Overall score</span><i class="car"></i></button>
+      <ul class="dd-menu" role="listbox" tabindex="-1">
+        <li role="option" data-v="overall" aria-selected="true" data-t="Overall score">Overall score</li>
+        <li role="option" data-v="cond" aria-selected="false" data-t="By condition fit">By condition fit</li>
+        <li role="option" data-v="pos" aria-selected="false" data-t="By chance of passing">By chance of passing</li>
+        <li role="option" data-v="fit" aria-selected="false" data-t="Role fit">Role fit</li>
+        <li role="option" data-v="commute" aria-selected="false" data-t="Shortest commute">Shortest commute</li>
+        <li role="option" data-v="guar" aria-selected="false" data-t="Guaranteed annual pay">Guaranteed annual pay</li>
+        <li role="option" data-v="min" aria-selected="false" data-t="By posted minimum">By posted minimum</li>
+      </ul>
+    </div>
+  </div>
+  <div class="explorer">
+    <div style="min-width:0;overflow-x:auto">
+      <table id="rankTbl">
+        <thead><tr><th>#</th><th data-t="Company / position">Company / position</th><th data-t="Overall">Overall</th><th class="hide-m" data-t="By item">By item</th><th data-t="Salary (min / guaranteed)">Salary (min / guaranteed)</th><th class="hide-m" data-t="Fixed overtime">Fixed overtime</th><th class="hide-m" data-t="Commute">Commute</th><th class="hide-m" data-t="Chance">Chance</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <aside class="panel detail" id="detail"></aside>
+  </div>
+</section>
+
+<section class="panel" id="excPanel" style="margin-bottom:18px" data-sec="excluded">
+  <h2 data-t="Jobs excluded after review">Jobs excluded after review</h2>
+  <div class="desc" data-t="Jobs checked in detail and removed because they did not meet your conditions, grouped by reason.">Jobs checked in detail and removed because they did not meet your conditions, grouped by reason.</div>
+  <div id="exc"></div>
+</section>
+
+<div class="grid notes" id="notes" data-sec="notes"></div>
+
+<footer id="foot"></footer>
+</div>
+
+<script id="report-data" type="application/json">null</script>
+<script>
+const SAMPLE={"schemaVersion": 1, "meta": {"title": "Job match report: SaaS backend / data engineering", "subtitle": "Postings from doda, Recruit Agent, BizReach, Green and email recommendations, checked against the original job sheets. Out-of-area, client-site and over-45h fixed-overtime jobs are listed under \"Excluded\"", "updated": "2026-12-19", "homeStation": "三軒茶屋", "disclaimer": "Scores are estimates based on the postings and do not guarantee an offer. Commute time is train time between stations plus the walk from the station. Most postings may not be shared with third parties, so keep this report for your own review."}, "display": {"lang": "en", "theme": "auto", "hide": []}, "profile": {"sourceNote": "Compiled from the doda web resume, Recruit Agent resume and BizReach career history", "facts": [{"label": "Basics", "value": "Age 29 · JLPT N1 · TOEIC 800"}, {"label": "Current job", "value": "株式会社サンプルコマース (about 300 people) · backend for an e-commerce platform · joined April 2022 → **about 4 years 9 months of experience**"}, {"label": "Work", "value": "Payment and order APIs, nightly batch performance tuning, part of the internal data pipeline"}, {"label": "Target", "value": "**SaaS backend / data engineering**, ideally remote 2+ days a week"}, {"label": "Salary", "value": "About ¥5.04M now (incl. bonus) · ¥4.44M guaranteed"}], "skills": ["Go", "TypeScript", "Node.js", "PostgreSQL", "AWS", "Terraform", "BigQuery (\u003c 1 year)"], "focusSkills": ["dbt", "Airflow", "Data modeling"], "strengths": ["Designed core payment and order APIs", "Hands-on with both backend and data pipelines", "Works fully in Japanese, can write documents in English"], "risks": ["Short data engineering track record (about 1 year)", "No lead or management experience", "Infrastructure requirements such as Kubernetes"]}, "japan": {"visa": "Engineer/Specialist in Humanities/International Services", "visaExpiry": "2028-03", "jlpt": "N1", "relocation": false, "note": "Must notify the Immigration Services Agency of the employer change within 14 days"}, "siteChecks": [{"site": "Recruit Agent", "severity": "hi", "items": ["Current salary is registered as **¥4.2M**, below the real ¥5.04M", "Add data engineer to target roles"]}, {"site": "doda", "severity": "md", "items": ["Self-PR focuses on payment APIs; add the data pipeline work", "Registered as unable to relocate"]}, {"site": "BizReach", "severity": "ok", "items": ["Career history complete. Just check scout settings"]}], "sources": [{"id": "D", "name": "doda", "color": "#C26A1E"}, {"id": "R", "name": "Recruit Agent", "color": "#2D5BD3"}, {"id": "B", "name": "BizReach", "color": "#0E8A8A"}, {"id": "G", "name": "Green", "color": "#B4446E"}, {"id": "M", "name": "Email / LinkedIn", "color": "#8A4FB7"}], "baseline": {"monthlyBase": 300000, "fixedOtPay": 50000, "fixedOtHours": 20, "allowances": 20000, "allowanceNote": "Housing allowance", "commuteMonthly": 12000, "bonusAnnual": 600000, "dailyHours": 8, "note": "From the December payslip. The current pay already includes 20h of fixed overtime, so a company with fewer fixed-overtime hours is better at the same monthly pay."}, "criteria": {"overtime": {"label": "Overtime", "max": 20, "desc": "Full marks at ≤ 20h fixed and ≤ 20h average; lowest at 45h+"}, "salary": {"label": "Salary", "max": 15, "desc": "Fixed monthly pay × 12 (no bonus). Below current guaranteed pay loses points; not stated = 7"}, "ownProduct": {"label": "Own product", "max": 15, "desc": "Own product full marks, in-house 12, mixed 9, contract 4, SES/dispatch 0"}, "commute": {"label": "Commute", "max": 10, "desc": "Full marks within 25 min; remote 3+ days counts as full"}, "direction": {"label": "Direction", "max": 40, "desc": "Data engineering 32–40, SaaS backend 24–30, infrastructure 16–20, other 0–15"}, "chance": {"label": "Chance", "max": 20, "desc": "Chance of passing screening against the must-have requirements"}}, "directionLabel": "Data / backend direction", "jobs": [{"id": "j01", "source": "D", "company": "株式会社ハルカゼクラウド", "short": "Harukaze Cloud", "position": "バックエンドエンジニア(Go/経費精算SaaS)", "salaryMin": 550, "salaryMax": 750, "type": "own", "fixedOtHours": 20, "overtimeNote": "~18h average · paid in full above 20h", "workplace": "Shibuya Sta., 5-min walk", "station": "渋谷", "commuteMin": 9, "transfers": 0, "commuteStatus": "ok", "requirements": "3+ years of Go or backend work, RDB design", "scores": {"overtime": 16, "salary": 13, "ownProduct": 15, "commute": 10, "direction": 30, "chance": 15}, "industry": "HR / expense SaaS", "role": "Backend engineer", "product": "Corporate expense SaaS", "work": "Go microservices, payment and accounting integration APIs", "fit": 3, "fitReason": "Go and RDB experience matches the requirements, backend-focused", "pros": ["Own SaaS", "9-minute commute", "Meets requirements"], "cons": ["Little data work"], "status": "applied", "salary": {"payType": "monthly", "base": 340000, "fixedOtPay": 60000, "allowances": 0, "bonus": "Twice a year (performance-based)", "note": ""}, "url": "", "updated": "2026-12-15", "stage": "1st interview 12/24", "statusDate": "2026-12-17", "visaSupport": true, "japaneseLevel": "Business level (N2+)"}, {"id": "j02", "source": "R", "company": "ミトラデータ株式会社", "short": "Mitra Data", "position": "データエンジニア(BigQuery/dbt)", "salaryMin": 600, "salaryMax": 850, "type": "own", "fixedOtHours": 30, "overtimeNote": "30h fixed · excess paid", "workplace": "Directly connected to Otemachi Sta.", "station": "大手町", "commuteMin": 25, "transfers": 1, "commuteStatus": "ok", "requirements": "Production SQL, 2+ years building data pipelines", "scores": {"overtime": 13, "salary": 15, "ownProduct": 15, "commute": 8, "direction": 38, "chance": 11}, "industry": "Data analytics platform", "role": "Data engineer", "product": "Enterprise data integration platform", "work": "Data modeling on BigQuery and dbt, running Airflow", "fit": 3, "fitReason": "Closest to the target, but pipeline experience is tight", "pros": ["Exactly the target direction", "Guaranteed pay above current"], "cons": ["2+ years of pipelines is tight", "30h fixed overtime"], "status": "applied", "salary": {"payType": "monthly", "base": 380000, "fixedOtPay": 90000, "allowances": 0, "bonus": "Once a year (review-based)", "note": ""}, "url": "", "updated": "2026-12-15", "stage": "In document screening", "statusDate": "2026-12-16", "visaSupport": true, "japaneseLevel": "Business level (N2+)"}, {"id": "j03", "source": "B", "company": "株式会社ソラマメ技研", "short": "Soramame Giken", "position": "SREエンジニア", "salaryMin": 650, "salaryMax": 900, "type": "mixed", "fixedOtHours": null, "overtimeNote": "Discretionary work system", "workplace": "Shinagawa Sta., 8-min walk", "station": "品川", "commuteMin": 30, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years running AWS, hands-on Kubernetes", "scores": {"overtime": 8, "salary": 15, "ownProduct": 9, "commute": 7, "direction": 20, "chance": 8}, "industry": "IoT platform", "role": "SRE", "product": "IoT platform for manufacturers (partly contract)", "work": "Automating infrastructure operations, incident response", "fit": 2, "fitReason": "AWS experience helps, but the direction is infrastructure", "pros": ["High salary range"], "cons": ["No visible overtime cap under the discretionary system", "Little Kubernetes experience"], "status": "todo", "salary": {"payType": "annual", "annual": 7000000, "bonus": "Annual salary (no bonus)", "note": "Annual salary incl. 40h fixed overtime"}, "url": "", "updated": "2026-12-15", "label": "scout"}, {"id": "j04", "source": "G", "company": "株式会社クモノスラボ", "short": "Kumonosu Lab", "position": "フルスタックエンジニア(Next.js/Go)", "salaryMin": 480, "salaryMax": 650, "type": "own", "fixedOtHours": 15, "overtimeNote": "15h fixed · ~10h average", "workplace": "Shimokitazawa Sta., 3-min walk", "station": "下北沢", "commuteMin": 8, "transfers": 0, "commuteStatus": "remote", "requirements": "2+ years of web service development", "scores": {"overtime": 18, "salary": 10, "ownProduct": 15, "commute": 10, "direction": 26, "chance": 17}, "industry": "Education", "role": "Full-stack engineer", "product": "Learning management app for cram schools", "work": "Next.js screens and Go APIs together", "fit": 3, "fitReason": "Low requirements and good conditions, but not a data role", "pros": ["Remote 3 days a week", "Little overtime", "Meets requirements"], "cons": ["Guaranteed pay same as now"], "status": "todo", "salary": {"payType": "monthly", "base": 330000, "fixedOtPay": 30000, "allowances": 10000, "bonus": "Twice a year (2 months of base pay)", "note": ""}, "url": "", "updated": "2026-12-15", "inexperienced": {"industry": true, "role": false, "junior": false}}, {"id": "j05", "source": "M", "company": "株式会社アオイロ物流テック", "short": "Aoiro Logitech", "position": "社内システムエンジニア(物流DX)", "salaryMin": 500, "salaryMax": 620, "type": "inhouse", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Shin-Kiba Sta., 10-min walk", "station": "新木場", "commuteMin": 42, "transfers": 2, "commuteStatus": "ok", "requirements": "Experience developing or running internal systems", "scores": {"overtime": 16, "salary": 9, "ownProduct": 12, "commute": 4, "direction": 18, "chance": 18}, "industry": "Logistics", "role": "In-house SE", "product": "Warehouse management system (internal)", "work": "Automating internal work, managing outside vendors", "fit": 2, "fitReason": "Good chance but long commute and a management-heavy role", "pros": ["Meets requirements", "In-house development"], "cons": ["42-min commute, 2 transfers", "Fixed monthly pay below current"], "status": "todo", "salary": {"payType": "monthly", "base": 310000, "fixedOtPay": 45000, "allowances": 0, "bonus": "Twice a year (4 months last year)", "note": ""}, "url": "", "updated": "2026-12-15", "via": "LinkedIn"}, {"id": "j06", "source": "D", "company": "株式会社ナナホシペイメント", "short": "Nanahoshi Payment", "position": "決済基盤エンジニア", "salaryMin": 700, "salaryMax": 1000, "type": "own", "fixedOtHours": 40, "overtimeNote": "40h fixed", "workplace": "Directly connected to Roppongi-itchome Sta.", "station": "六本木一丁目", "commuteMin": 28, "transfers": 1, "commuteStatus": "ok", "requirements": "5+ years on payment systems, lead experience", "scores": {"overtime": 6, "salary": 15, "ownProduct": 15, "commute": 7, "direction": 24, "chance": 6}, "industry": "Fintech", "role": "Payment platform engineer", "product": "Online payment service", "work": "Designing the payment core, leading a team", "fit": 2, "fitReason": "Payment experience fits, but years and lead requirements are high", "pros": ["Payment domain experience applies directly"], "cons": ["5+ years and lead required", "40h fixed overtime"], "status": "declined", "salary": {"payType": "monthly", "base": 480000, "fixedOtPay": 150000, "allowances": 0, "bonus": "Once a year", "note": ""}, "url": "", "updated": "2026-12-15", "statusDate": "2026-12-12"}, {"id": "j07", "source": "R", "company": "株式会社シロツメクサ", "short": "Shirotsumekusa", "position": "データ基盤エンジニア(医療SaaS)", "salaryMin": 550, "salaryMax": 800, "type": "own", "fixedOtHours": 25, "overtimeNote": "25h fixed", "workplace": "Jimbocho Sta., 2-min walk", "station": "神保町", "commuteMin": 30, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years building data platforms, medical data a plus", "scores": {"overtime": 14, "salary": 14, "ownProduct": 15, "commute": 7, "direction": 35, "chance": 9}, "industry": "Healthcare SaaS", "role": "Data platform engineer", "product": "Clinical data analytics SaaS for hospitals", "work": "Data warehouse design, ETL development", "fit": 3, "fitReason": "Right direction, but the 3-year requirement is the issue", "pros": ["Target direction"], "cons": ["3+ years on data platforms required"], "status": "rejected", "salary": {"payType": "monthly", "base": 360000, "fixedOtPay": 75000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "statusDate": "2026-12-16"}, {"id": "j08", "source": "R", "company": "株式会社ヒトツボシ・システムズ", "short": "Hitotsuboshi Systems", "position": "アプリケーションエンジニア", "salaryMin": 450, "salaryMax": 600, "type": "si", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Client site (Tokyo 23 wards)", "station": "-", "commuteMin": null, "transfers": null, "commuteStatus": "client", "requirements": "Java development experience", "scores": {"overtime": 12, "salary": 6, "ownProduct": 4, "commute": 3, "direction": 14, "chance": 16}, "industry": "SI", "role": "Application engineer", "product": "Client business systems", "work": "Development at the client site", "fit": 1, "fitReason": "Client-site work, which doesn't match the conditions", "pros": ["Meets requirements"], "cons": ["Client-site work", "No own product"], "status": "declined", "salary": {"payType": "monthly", "base": 300000, "fixedOtPay": 60000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "statusDate": "2026-12-10"}, {"id": "j09", "source": "B", "company": "株式会社ルリハコ", "short": "Rurihako", "position": "バックエンドエンジニア(英語環境)", "salaryMin": 650, "salaryMax": 900, "type": "own", "fixedOtHours": 0, "overtimeNote": "Overtime paid in full · ~12h average", "workplace": "Ebisu Sta., 4-min walk", "station": "恵比寿", "commuteMin": 14, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years of backend, can discuss designs in English", "scores": {"overtime": 20, "salary": 15, "ownProduct": 15, "commute": 9, "direction": 28, "chance": 12}, "industry": "Travel platform", "role": "Backend engineer", "product": "Booking platform for overseas travelers", "work": "Booking and payment APIs, meetings in English", "fit": 3, "fitReason": "Best conditions, English design discussions are the key", "pros": ["Little overtime", "English environment", "High guaranteed pay"], "cons": ["Interview in English"], "status": "applied", "salary": {"payType": "monthly", "base": 480000, "fixedOtPay": 0, "allowances": 0, "bonus": "Once a year (performance bonus)", "note": "", "avgOtHours": 12, "avgOtPay": 45000}, "url": "", "updated": "2026-12-15", "stage": "Scheduling 2nd interview", "statusDate": "2026-12-18", "label": "offer", "visaSupport": true, "japaneseLevel": "Conversational (English at work)"}, {"id": "j10", "source": "G", "company": "株式会社ツキミソウ", "short": "Tsukimisou", "position": "データアナリティクスエンジニア", "salaryMin": 520, "salaryMax": 700, "type": "own", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Naka-Meguro Sta., 6-min walk", "station": "中目黒", "commuteMin": 10, "transfers": 1, "commuteStatus": "ok", "requirements": "Production SQL, BI tools", "scores": {"overtime": 16, "salary": 11, "ownProduct": 15, "commute": 10, "direction": 34, "chance": 14}, "industry": "Ad analytics", "role": "Analytics engineer", "product": "Ad measurement SaaS", "work": "dbt modeling, dashboard design", "fit": 3, "fitReason": "Fits the data direction with low requirements, fixed pay is a little lower", "pros": ["Target direction", "10-minute commute"], "cons": ["Fixed monthly pay ¥10k below current"], "status": "todo", "salary": {"payType": "monthly", "base": 320000, "fixedOtPay": 40000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "addedOn": "2026-12-18", "inexperienced": {"industry": true, "role": true, "junior": false}}, {"id": "j11", "source": "M", "company": "株式会社ハナビシ総研", "short": "Hanabishi Research", "position": "AIエンジニア(研究開発)", "salaryMin": 600, "salaryMax": 800, "type": "own", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Hongo-sanchome Sta., 5-min walk", "station": "本郷三丁目", "commuteMin": 38, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years of ML in Python, published papers", "scores": {"overtime": 13, "salary": 15, "ownProduct": 15, "commute": 5, "direction": 22, "chance": 4}, "industry": "AI research", "role": "AI engineer", "product": "In-house NLP engine", "work": "Model research and development", "fit": 1, "fitReason": "Research track record required, hard with current experience", "pros": ["Salary range"], "cons": ["Papers required", "No ML experience"], "status": "todo", "salary": {"payType": "undisclosed", "bonus": "Not stated", "note": "Monthly breakdown not stated"}, "url": "", "updated": "2026-12-15", "via": "Email recommendation"}, {"id": "j12", "source": "D", "company": "株式会社コハクメディア", "short": "Kohaku Media", "position": "Webエンジニア(Rails)", "salaryMin": 450, "salaryMax": 600, "type": "own", "fixedOtHours": 45, "overtimeNote": "45h fixed", "workplace": "Ikebukuro Sta., 7-min walk", "station": "池袋", "commuteMin": 32, "transfers": 1, "commuteStatus": "ok", "requirements": "2+ years of Rails or web development", "scores": {"overtime": 4, "salary": 8, "ownProduct": 15, "commute": 6, "direction": 16, "chance": 17}, "industry": "Media", "role": "Web engineer", "product": "Lifestyle information media", "work": "Rails feature development", "fit": 2, "fitReason": "Meets requirements, but 45h fixed overtime", "pros": ["Meets requirements", "Own service"], "cons": ["45h fixed overtime"], "status": "todo", "salary": {"payType": "monthly", "base": 280000, "fixedOtPay": 90000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "j13", "source": "R", "company": "株式会社ユウヅツ", "short": "Yuuzutsu", "position": "バックエンドエンジニア(物流SaaS)", "salaryMin": 560, "salaryMax": 760, "type": "own", "fixedOtHours": 20, "overtimeNote": "20h fixed · ~15h average", "workplace": "Gotanda Sta., 3-min walk", "station": "五反田", "commuteMin": 22, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years of backend", "scores": {"overtime": 16, "salary": 14, "ownProduct": 15, "commute": 9, "direction": 28, "chance": 13}, "industry": "Logistics SaaS", "role": "Backend engineer", "product": "Delivery management SaaS", "work": "Go and TypeScript APIs, data integration", "fit": 3, "fitReason": "Mix of backend and data integration, close to the target", "pros": ["Own SaaS", "22-minute commute"], "cons": ["Design assignment in the interview"], "status": "applied", "salary": {"payType": "monthly", "base": 350000, "fixedOtPay": 55000, "allowances": 0, "bonus": "Twice a year (3 months last year)", "note": ""}, "url": "", "updated": "2026-12-15", "stage": "Passed screening · 1st interview 1/8", "statusDate": "2026-12-18", "hold": true}, {"id": "n01", "source": "R", "company": "株式会社ツムギソラ", "short": "Tsumugisora", "position": "データエンジニア(小売向け需要予測SaaS)", "salaryMin": 600, "salaryMax": 800, "type": "own", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Omotesando Sta., 4-min walk", "station": "表参道", "commuteMin": 16, "transfers": 0, "commuteStatus": "ok", "requirements": "2+ years in data engineering, Python", "scores": {"overtime": 16, "salary": 14, "ownProduct": 15, "commute": 9, "direction": 34, "chance": 8}, "industry": "Retail SaaS", "role": "Data engineer", "product": "Demand forecasting SaaS for retailers", "work": "dbt models and Airflow pipelines", "fit": 3, "fitReason": "Right on target, but the years required are tight", "pros": ["Target direction", "16-minute commute"], "cons": ["2+ years in data engineering required"], "status": "todo", "salary": {"payType": "monthly", "base": 360000, "fixedOtPay": 55000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n02", "source": "D", "company": "株式会社ホタルブネ", "short": "Hotarubune", "position": "バックエンドエンジニア(予約管理SaaS)", "salaryMin": 500, "salaryMax": 700, "type": "own", "fixedOtHours": 25, "overtimeNote": "25h fixed", "workplace": "Kudanshita Sta., 3-min walk", "station": "九段下", "commuteMin": 27, "transfers": 0, "commuteStatus": "ok", "requirements": "3+ years of backend work", "scores": {"overtime": 14, "salary": 12, "ownProduct": 15, "commute": 7, "direction": 27, "chance": 12}, "industry": "Booking SaaS", "role": "Backend engineer", "product": "Booking management SaaS for shops", "work": "Go APIs, calendar and payment integration", "fit": 3, "fitReason": "Payment API experience carries over directly", "pros": ["Own SaaS", "No transfers"], "cons": ["25h fixed overtime"], "status": "todo", "salary": {"payType": "monthly", "base": 330000, "fixedOtPay": 60000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n03", "source": "R", "company": "株式会社ミズタマリ", "short": "Mizutamari", "position": "アナリティクスエンジニア(EC)", "salaryMin": 520, "salaryMax": 720, "type": "inhouse", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Shinjuku-sanchome Sta., 5-min walk", "station": "新宿三丁目", "commuteMin": 31, "transfers": 1, "commuteStatus": "ok", "requirements": "SQL work experience, dbt a plus", "scores": {"overtime": 13, "salary": 14, "ownProduct": 12, "commute": 7, "direction": 32, "chance": 14}, "industry": "E-commerce", "role": "Analytics engineer", "product": "Online store run by the company", "work": "Sales data marts, dashboards for each team", "fit": 3, "fitReason": "Data direction with reachable requirements", "pros": ["Target direction", "Meets requirements"], "cons": ["30h fixed overtime"], "status": "todo", "salary": {"payType": "monthly", "base": 335000, "fixedOtPay": 70000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n04", "source": "M", "company": "株式会社カゼマチ", "short": "Kazemachi", "position": "バックエンドエンジニア(接客チャット)", "salaryMin": 450, "salaryMax": 600, "type": "mixed", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Meguro Sta., 6-min walk", "station": "目黒", "commuteMin": 25, "transfers": 1, "commuteStatus": "ok", "requirements": "2+ years of web development", "scores": {"overtime": 16, "salary": 9, "ownProduct": 9, "commute": 8, "direction": 24, "chance": 16}, "industry": "Customer support tools", "role": "Backend engineer", "product": "Chat support tool (some contract work)", "work": "Node.js APIs, client customization", "fit": 2, "fitReason": "Requirements are met, but part of the work is contract", "pros": ["Meets requirements"], "cons": ["Fixed monthly pay slightly below current"], "status": "todo", "salary": {"payType": "monthly", "base": 320000, "fixedOtPay": 48000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "via": "LinkedIn"}, {"id": "n05", "source": "G", "company": "株式会社ユキウサギ", "short": "Yukiusagi", "position": "データ基盤エンジニア(ゲーム)", "salaryMin": 600, "salaryMax": 850, "type": "own", "fixedOtHours": 40, "overtimeNote": "40h fixed", "workplace": "Shimbashi Sta., 5-min walk", "station": "新橋", "commuteMin": 33, "transfers": 1, "commuteStatus": "ok", "requirements": "4+ years on data platforms, Spark", "scores": {"overtime": 6, "salary": 15, "ownProduct": 15, "commute": 6, "direction": 33, "chance": 5}, "industry": "Games", "role": "Data platform engineer", "product": "Smartphone games", "work": "Player log platform, streaming jobs", "fit": 2, "fitReason": "Right direction, but Spark experience is missing", "pros": ["Guaranteed pay is high"], "cons": ["No Spark experience", "40h fixed overtime"], "status": "todo", "salary": {"payType": "monthly", "base": 380000, "fixedOtPay": 110000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n06", "source": "M", "company": "株式会社ホシクズ工房", "short": "Hoshikuzu Works", "position": "Webエンジニア(ハンドメイドEC)", "salaryMin": 420, "salaryMax": 560, "type": "own", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Kichijoji Sta., 6-min walk", "station": "吉祥寺", "commuteMin": 30, "transfers": 1, "commuteStatus": "ok", "requirements": "1+ years of web development", "scores": {"overtime": 16, "salary": 6, "ownProduct": 15, "commute": 7, "direction": 14, "chance": 18}, "industry": "Handmade marketplace", "role": "Web engineer", "product": "Marketplace app for handmade goods", "work": "Screens and APIs in TypeScript", "fit": 2, "fitReason": "Easy to pass, but no data work and lower pay", "pros": ["Meets requirements"], "cons": ["Fixed monthly pay below current"], "status": "todo", "salary": {"payType": "monthly", "base": 300000, "fixedOtPay": 44000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "via": "Email recommendation"}, {"id": "n07", "source": "R", "company": "株式会社アメフラシ", "short": "Amefurashi", "position": "インフラエンジニア(気象データ)", "salaryMin": 550, "salaryMax": 750, "type": "mixed", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Daimon Sta., 4-min walk", "station": "大門", "commuteMin": 36, "transfers": 1, "commuteStatus": "ok", "requirements": "AWS and Terraform experience", "scores": {"overtime": 13, "salary": 15, "ownProduct": 9, "commute": 5, "direction": 18, "chance": 10}, "industry": "Weather data", "role": "Infrastructure engineer", "product": "Weather data service (some contract work)", "work": "AWS operations with Terraform", "fit": 2, "fitReason": "AWS and Terraform fit, but it leans to infrastructure", "pros": ["Terraform experience counts"], "cons": ["Not a data or backend role"], "status": "todo", "salary": {"payType": "monthly", "base": 350000, "fixedOtPay": 75000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n08", "source": "D", "company": "株式会社クサブエ", "short": "Kusabue", "position": "バックエンドエンジニア(農業IoT)", "salaryMin": 480, "salaryMax": 650, "type": "mixed", "overtimeNote": "Not stated", "workplace": "Akihabara Sta., 7-min walk", "station": "秋葉原", "commuteMin": 38, "transfers": 1, "commuteStatus": "ok", "requirements": "2+ years of backend work", "scores": {"overtime": 10, "salary": 7, "ownProduct": 9, "commute": 5, "direction": 22, "chance": 15}, "industry": "AgriTech / IoT", "role": "Backend engineer", "product": "Farm sensor service (some contract work)", "work": "Sensor data APIs", "fit": 2, "fitReason": "Requirements fit, but pay and overtime are not stated", "pros": ["Meets requirements"], "cons": ["Pay breakdown and fixed overtime not stated"], "status": "todo", "salary": {"payType": "undisclosed", "bonus": "Not stated", "note": "Monthly breakdown not stated"}, "url": "", "updated": "2026-12-15"}, {"id": "n09", "source": "M", "company": "株式会社ナミオト", "short": "Namioto", "position": "社内SE(音楽配信)", "salaryMin": 450, "salaryMax": 580, "type": "inhouse", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Suidobashi Sta., 3-min walk", "station": "水道橋", "commuteMin": 36, "transfers": 1, "commuteStatus": "ok", "requirements": "ERP implementation experience", "scores": {"overtime": 13, "salary": 9, "ownProduct": 12, "commute": 5, "direction": 10, "chance": 7}, "industry": "Music streaming", "role": "In-house SE", "product": "Accounting and rights systems (internal)", "work": "Running packaged software, helpdesk", "fit": 1, "fitReason": "Mostly packaged software operations", "pros": ["In-house role"], "cons": ["No ERP experience"], "status": "todo", "salary": {"payType": "monthly", "base": 300000, "fixedOtPay": 62000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "via": "LinkedIn"}, {"id": "n10", "source": "B", "company": "株式会社ツチグモリ", "short": "Tsuchigumori", "position": "データコンサルタント", "salaryMin": 700, "salaryMax": 1000, "type": "si", "fixedOtHours": 40, "overtimeNote": "40h fixed", "workplace": "Tokyo Sta., 8-min walk", "station": "東京", "commuteMin": 32, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years in data or consulting", "scores": {"overtime": 6, "salary": 15, "ownProduct": 4, "commute": 6, "direction": 16, "chance": 12}, "industry": "Consulting", "role": "Data consultant", "product": "Client data projects", "work": "Requirements work and data design for clients", "fit": 2, "fitReason": "Pay is high, but the work is client projects", "pros": ["Guaranteed pay is high"], "cons": ["No own product", "40h fixed overtime"], "status": "todo", "salary": {"payType": "monthly", "base": 400000, "fixedOtPay": 120000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n11", "source": "M", "company": "株式会社ヒナタボコ", "short": "Hinataboko", "position": "QAエンジニア(介護SaaS)", "salaryMin": 400, "salaryMax": 540, "type": "own", "fixedOtHours": 20, "overtimeNote": "20h fixed", "workplace": "Mitaka Sta., 9-min walk", "station": "三鷹", "commuteMin": 44, "transfers": 1, "commuteStatus": "ok", "requirements": "Development or testing experience", "scores": {"overtime": 16, "salary": 6, "ownProduct": 15, "commute": 4, "direction": 6, "chance": 17}, "industry": "Care SaaS", "role": "QA engineer", "product": "Record-keeping SaaS for care homes", "work": "Test automation, release checks", "fit": 1, "fitReason": "Easy to pass, but far from the target role", "pros": ["Meets requirements"], "cons": ["44-minute commute", "Fixed monthly pay below current"], "status": "todo", "salary": {"payType": "monthly", "base": 290000, "fixedOtPay": 42000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "via": "Email recommendation"}, {"id": "n12", "source": "R", "company": "株式会社トオリアメ", "short": "Tooriame", "position": "データエンジニア(電力需給)", "salaryMin": 650, "salaryMax": 900, "type": "inhouse", "fixedOtHours": 0, "overtimeNote": "Overtime paid in full", "workplace": "Aoyama-itchome Sta., 2-min walk", "station": "青山一丁目", "commuteMin": 18, "transfers": 0, "commuteStatus": "ok", "requirements": "5+ years in data engineering", "scores": {"overtime": 20, "salary": 14, "ownProduct": 12, "commute": 9, "direction": 36, "chance": 4}, "industry": "Energy", "role": "Data engineer", "product": "Power supply and demand forecasting (internal)", "work": "Data platform on BigQuery, forecasting pipelines", "fit": 2, "fitReason": "Best conditions, but far short of the 5 years required", "pros": ["Overtime paid in full", "Target direction"], "cons": ["5+ years in data engineering required"], "status": "todo", "salary": {"payType": "monthly", "base": 400000, "fixedOtPay": 0, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n13", "source": "D", "company": "株式会社カワセミ堂", "short": "Kawasemido", "position": "バックエンドエンジニア(オンライン書店)", "salaryMin": 500, "salaryMax": 680, "type": "own", "fixedOtHours": 25, "overtimeNote": "25h fixed", "workplace": "Iidabashi Sta., 5-min walk", "station": "飯田橋", "commuteMin": 33, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years of Java", "scores": {"overtime": 14, "salary": 12, "ownProduct": 15, "commute": 6, "direction": 25, "chance": 9}, "industry": "Online bookstore", "role": "Backend engineer", "product": "Online bookstore", "work": "Order and stock APIs, moving off an old system", "fit": 2, "fitReason": "Order API experience fits, but Java is the main language", "pros": ["E-commerce experience counts"], "cons": ["Little Java experience"], "status": "todo", "salary": {"payType": "monthly", "base": 325000, "fixedOtPay": 58000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n14", "source": "B", "company": "株式会社モミジバ", "short": "Momijiba", "position": "プラットフォームエンジニア(医療予約)", "salaryMin": 700, "salaryMax": 950, "type": "own", "overtimeNote": "Discretionary work system", "workplace": "Nihombashi Sta., 3-min walk", "station": "日本橋", "commuteMin": 31, "transfers": 1, "commuteStatus": "ok", "requirements": "3+ years of Kubernetes, lead experience", "scores": {"overtime": 8, "salary": 15, "ownProduct": 15, "commute": 7, "direction": 19, "chance": 4}, "industry": "Healthcare booking", "role": "Platform engineer", "product": "Clinic booking service", "work": "Kubernetes platform, developer tooling", "fit": 1, "fitReason": "Kubernetes and lead requirements are out of reach for now", "pros": ["Salary range"], "cons": ["No Kubernetes or lead experience", "Discretionary work hides the overtime cap"], "status": "todo", "salary": {"payType": "annual", "annual": 7000000, "bonus": "Annual salary (no bonus)", "note": ""}, "url": "", "updated": "2026-12-15"}, {"id": "n15", "source": "G", "company": "株式会社ヨイヤミ", "short": "Yoiyami", "position": "バックエンドエンジニア(ライブ配信)", "salaryMin": 550, "salaryMax": 750, "type": "own", "fixedOtHours": 30, "overtimeNote": "30h fixed", "workplace": "Roppongi Sta., 4-min walk", "station": "六本木", "commuteMin": 28, "transfers": 1, "commuteStatus": "ok", "requirements": "High-traffic operations experience", "scores": {"overtime": 13, "salary": 15, "ownProduct": 15, "commute": 7, "direction": 24, "chance": 6}, "industry": "Live streaming", "role": "Backend engineer", "product": "Live streaming app", "work": "Low-latency APIs in Go", "fit": 2, "fitReason": "Go fits, but there was no high-traffic experience", "pros": ["Uses Go"], "cons": ["High-traffic experience required"], "status": "rejected", "salary": {"payType": "monthly", "base": 345000, "fixedOtPay": 75000, "allowances": 0, "bonus": "Twice a year", "note": ""}, "url": "", "updated": "2026-12-15", "statusDate": "2026-12-18"}], "excluded": [{"company": "株式会社カザミドリ", "position": "バックエンドエンジニア(大阪)", "salaryMin": 500, "salaryMax": 700, "location": "大阪府大阪市", "reason": "Outside commuting area", "url": ""}, {"company": "株式会社ホシゾラ北海道", "position": "Webエンジニア", "salaryMin": 450, "salaryMax": 600, "location": "北海道札幌市", "reason": "Outside commuting area", "url": ""}, {"company": "株式会社アサギリ・テクノ", "position": "Javaエンジニア(客先常駐)", "salaryMin": 400, "salaryMax": 550, "location": "東京都港区 (client site)", "reason": "Client-site (SES / dispatch)", "url": ""}, {"company": "株式会社ミナモシステム", "position": "インフラエンジニア(客先)", "salaryMin": 420, "salaryMax": 600, "location": "東京都千代田区 (client site)", "reason": "Client-site (SES / dispatch)", "url": ""}, {"company": "株式会社ユキワリ", "position": "Webエンジニア", "salaryMin": 350, "salaryMax": 450, "location": "東京都新宿区", "reason": "Guaranteed pay far below current", "url": ""}, {"company": "株式会社ネムノキ商事", "position": "IT営業", "salaryMin": 400, "salaryMax": 600, "location": "東京都中央区", "reason": "Not an engineering role", "url": ""}, {"company": "株式会社ツユクサ", "position": "社内SE(ヘルプデスク)", "salaryMin": 380, "salaryMax": 480, "location": "東京都品川区", "reason": "Not an engineering role", "url": ""}], "notes": [{"title": "doda notes", "items": ["**Harukaze Cloud** scores well on both conditions and chance (9-minute commute, meets requirements)", "**Kohaku Media** fits the requirements but has 45h fixed overtime, so it is lower priority"]}, {"title": "Recruit Agent notes", "items": ["**Mitra Data** is closest to the target direction, but the 2-year pipeline requirement is tight → ask the agent if it can be relaxed", "**Shirotsumekusa** rejected at screening on 12/16"]}, {"title": "BizReach / Green notes", "items": ["The **Rurihako** offer has the best terms. English design discussions are the hurdle, so prepare English before the 2nd interview", "**Kumonosu Lab** allows 3 remote days; guaranteed pay is the same as now"]}], "nextSteps": ["Set the current salary on all three sites to the real level (¥5.04M), and note that it includes 20h of fixed overtime", "At interview and offer stage, check **monthly base pay, fixed-overtime hours and bonus track record (months paid)** before the total", "On a work visa, confirm after the offer that the new duties fit your residence status, and notify the Immigration Services Agency within 14 days of joining", "Add data engineer and analytics engineer to target roles to widen recommendations"]};
+const I18N={
+"ko": {
+"({0}h worth)": "({0}시간분)",
+"(no bonus)": "(상여 0)",
+"(bonus {0} extra)": "(상여 {0} 별도)",
+"(incl. overtime)": "(잔업 반영)",
+"(about {0} incl. avg. overtime)": "(평균잔업 반영 약 {0})",
+"Could not read as JSON: {0}": "JSON으로 읽을 수 없습니다: {0}",
+"SES / dispatch": "SES·파견",
+"baseline (current pay) is empty, so the comparison with your current pay is skipped.": "baseline(현재 월급)이 비어 있어 현재 대비 비교를 생략합니다.",
+"The jobs array needs at least one job": "jobs 배열에 공고가 1건 이상 있어야 합니다",
+"schemaVersion must be 1": "schemaVersion은 1이어야 합니다",
+"A sources array (where jobs came from) is required": "sources 배열(공고 출처)이 필요합니다",
+"{0} is not an object": "{0} 가 객체가 아닙니다",
+"scroll inside the {0}": "{0} 안에서 스크롤",
+"added {0}": "{0} 추가",
+"{0}.company is missing": "{0}.company 가 없습니다",
+"{0}.id \"{1}\" is duplicated": "{0}.id \"{1}\" 가 중복입니다",
+"{0}.id is missing": "{0}.id 가 없습니다",
+"{0}.scores needs numbers for all of {1}": "{0}.scores 에 {1} 숫자가 모두 필요합니다",
+"{0}.source \"{1}\" is not in sources": "{0}.source \"{1}\" 가 sources에 없습니다",
+"{0}.status must be applied, todo, rejected or declined": "{0}.status 는 applied, todo, rejected, declined 중 하나",
+"{0}.type must be own, inhouse, mixed, si or ses": "{0}.type 은 own, inhouse, mixed, si, ses 중 하나",
+"{0}": "{0}건",
+"until {1}/{0}": "{0}년 {1}월까지",
+"¥{0}M": "{0}만",
+"{0} min": "{0}분",
+"¥{0}": "{0}엔",
+"#{0}": "{0}위",
+"{0} pts": "{0}점",
+"Chance": "가능성",
+"Updated": "갱신",
+"Concerns": "걸리는 점",
+"Jobs excluded after review": "검토 후 제외한 공고",
+"Little experience OK": "경험 적음 환영",
+"Client site": "고객처",
+"Fixed overtime": "고정잔업",
+"Fixed overtime ≤ 30h": "고정잔업 30h 이하",
+"Fixed overtime pay": "고정잔업수당",
+"Fixed overtime pay / fixed allowances": "고정잔업수당·고정수당",
+"Please fix": "고쳐야 할 곳",
+"This file has your data, but the report can't be drawn until these points are fixed. Ask your AI agent to rebuild it.": "이 파일에 내 데이터가 들어 있지만, 아래를 고쳐야 리포트를 그릴 수 있습니다. AI 에이전트에게 다시 만들어 달라고 하세요.",
+"Select a job.": "공고를 선택하세요.",
+"Open the original posting": "구인표 원문 열기",
+"Industry, role, product, actual work and how well each fits your background, from the original postings. Tap a card to open the details below.": "구인표 원문을 바탕으로 업계·직종·프로덕트·실제 업무와 내 경력과의 맞음 정도를 정리. 카드를 누르면 아래 상세가 열립니다.",
+"Posted minimum": "구인표 하한",
+"Calculated from each posting's monthly pay breakdown (base, fixed overtime, allowances). Commuting allowance is excluded as reimbursement. Bonuses depend on performance, so they are not counted as guaranteed.": "구인표의 월급 내역(기본급·고정잔업수당·수당)으로 계산. 통근수당은 실비라 제외. 상여는 실적·평가에 따라 달라지므로 \"보장\"에서 뺐습니다.",
+"Out of area": "권역 외",
+"An error occurred while drawing: {0}": "그리는 중 오류가 났습니다: {0}",
+"Base": "기본",
+"Base salary": "기본급",
+"Skills": "기술",
+"Companies at a glance": "기업별 한눈에 정리",
+"Other": "기타",
+"Show {0} more": "나머지 {0} 더 보기",
+"Negative": "나쁜 평",
+"Low": "낮음",
+"Load my data": "내 데이터 넣기",
+"Build the report from my data": "내 데이터로 리포트 그리기",
+"Showing your data ({0} jobs). It is stored only in this browser.": "내 데이터를 보여 주고 있습니다 (공고 {0}). 이 브라우저에만 저장돼 있습니다.",
+"Showing your data. This browser can't store it, so load it again next time.": "내 데이터를 보여 주고 있습니다. 이 브라우저에서는 저장할 수 없어 새로 열면 다시 넣어야 합니다.",
+"My profile": "내 프로필 요약",
+"Breakdown": "내역",
+"No breakdown": "내역 미기재",
+"High": "높음",
+"Next steps": "다음에 하면 좋은 것",
+"Close": "닫기",
+"Or paste": "또는 붙여 넣기",
+"Remote": "리모트",
+"{0} reviews": "리뷰 {0}",
+"Build report": "리포트 그리기",
+"What fits": "맞는 점",
+"Strengths for matching": "매칭에 유리한 점",
+"list": "목록은",
+"Inexperience OK": "미경험·경험 적음 환영",
+"Not stated": "미기재",
+"Unknown": "미상",
+"Direction": "방향",
+"Guaranteed": "보장",
+"Guaranteed annual": "보장 연수입",
+"Guaranteed annual pay": "보장 연수입순",
+"Guaranteed ≥ {0}": "보장분 {0} 이상",
+"Guaranteed pay alone ≥ current {0}": "보장분만으로 현재 {0} 이상",
+"Guaranteed ≥ current": "보장분이 현재 이상",
+"Copy was blocked": "복사가 막혔습니다",
+"Copied": "복사했습니다",
+"Partial fit": "부분적으로 맞음",
+"Rejected": "불합격",
+"Baseline": "비교 기준",
+"Baseline (current)": "비교 기준 (현재)",
+"Visa support": "비자 지원",
+"Visa support stated": "비자 지원 명시",
+"In-house": "사내 내제",
+"Profile check by site": "사이트별 프로필 점검",
+"Withdrawn": "사퇴",
+"Jobs checked in detail and removed because they did not meet your conditions, grouped by reason.": "상세까지 확인하고 조건에 맞지 않아 뺀 공고입니다. 제외 사유별로 묶었습니다.",
+"Bonus": "상여",
+"Meets posted minimum without bonus": "상여 없이도 구인표 하한과 같음",
+"At the posted minimum even without bonus": "상여 없이도 하한 수준",
+"Bonus-dependent": "상여 의존",
+"Status": "상태",
+"Copy sample JSON": "샘플 JSON 복사",
+"Showing sample data. The person and companies are fictional.": "샘플 데이터를 보여 주고 있습니다. 가상의 인물과 가상의 회사입니다.",
+"View sample": "샘플로 보기",
+"Allowance": "수당",
+"Fix recommended": "수정 권장",
+"Contract / SIer": "수탁·SIer",
+"Ranking": "순위표",
+"Scout": "스카우트",
+"Paste the JSON the skill made or choose a .json file. Data stays in this browser and is never sent anywhere.": "스킬이 만든 JSON을 붙여 넣거나 .json 파일을 고르세요. 데이터는 이 브라우저에만 저장되고 어디로도 보내지 않습니다.",
+"Hourly": "시간당 환산",
+"Hourly = fixed monthly pay ÷ (daily hours {0}h × 20.25 days + fixed overtime hours).": "시간당 환산 = 월 고정급 ÷ (하루 소정시간 {0}h × 20.25일 + 고정잔업시간).",
+"Actual work": "실제 업무",
+"Real pay": "실질급여",
+"Real pay comparison": "실질급여 비교",
+"Real pay: posted minimum vs. what is actually guaranteed": "실질급여: 구인표 하한 vs 실제로 보장되는 금액",
+"To review": "아직 봐야 할 것",
+"Poor fit": "안 맞음",
+"OK": "양호",
+"New to industry OK": "업계 미경험 OK",
+"Role fit filter": "업무 적합도 필터",
+"Role fit": "업무 적합도순",
+"none": "없음",
+"Agents and companies see these values, so they directly affect matching": "에이전트·기업이 보는 값이라 매칭 결과에 직접 영향",
+"Train time between stations plus walk from the station. Client-site and out-of-area jobs are left out": "역 간 소요 + 역에서 회사까지 도보. 고객처 상주형과 권역 외 근무지는 목록에서 제외",
+"Salary": "연봉",
+"Salary (min / guaranteed)": "연봉 (하한 / 보장)",
+"By posted minimum": "연봉 하한순",
+"Salary talk on hold": "연봉 협상 보류",
+"Annual salary {0} ÷ 12": "연봉제 {0} ÷ 12",
+"Top right fits your conditions and has a better chance of passing screening. Tap a dot to open the details. Faded dots are outside the current tab or filter.": "오른쪽 위일수록 내 조건에도 맞고 서류 통과 가능성도 높음. 점을 누르면 상세가 열립니다. 흐린 점은 지금 고른 탭이나 필터 밖의 공고입니다.",
+"Offer": "오퍼",
+"Apply first": "우선 지원 후보",
+"{0}/month → {1}/year": "월 {0} → 연 {1}",
+"Fixed monthly": "월 고정급",
+"Monthly breakdown not stated": "월급 내역 미기재",
+"Breakdown stated, so calculable": "월급 내역이 적혀 있어 계산 가능",
+"Pay not stated": "월급 미기재",
+"Paid leave used {0}%": "유급 소화 {0}%",
+"Applied": "응모 완료",
+"In progress": "응모 중",
+"No active applications.": "응모 중인 공고가 없습니다.",
+"Showing the data in this file ({0} jobs).": "이 파일에 담긴 데이터를 보여 주고 있습니다 (공고 {0}).",
+"Job match report": "이직 매칭 리포트",
+"Japan job match report": "일본 이직 매칭 리포트",
+"Working in Japan": "일본 취업",
+"Minor fixes": "일부 수정",
+"Own": "자사",
+"Own product": "자사 프로덕트",
+"Own product only": "자사 프로덕트만",
+"Own + contract": "자사+수탁 혼합",
+"Overtime": "잔업",
+"Overtime {0}h/month": "잔업 월 {0}h",
+"Where overtime is paid in full, actual overtime adds to this.": "잔업수당 전액 지급형은 실제 잔업한 만큼 더 받습니다.",
+"Good fit": "잘 맞음",
+"Residence status": "재류자격",
+"Delete my saved data": "저장한 내 데이터 지우기",
+"Can relocate": "전근·전거 가능",
+"Cannot relocate": "전근·전거 불가",
+"All": "전체",
+"All sources": "전체 통합",
+"No sites checked.": "점검한 사이트가 없습니다.",
+"No score": "점수 없음",
+"Scores are estimates based on the postings and do not guarantee an offer.": "점수는 구인표 내용으로 판단한 추정치이며 합격을 보장하지 않습니다.",
+"Show less": "접기",
+"Terms": "조건",
+"Condition fit": "조건 적합도",
+"Condition fit × chance of passing": "조건 적합도 × 합격 가능성",
+"By condition fit": "조건 적합도순",
+"Distribution of condition fit and chance": "조건 적합도와 합격 가능성 분포",
+"No jobs match these filters.": "조건에 맞는 공고가 없습니다.",
+"Overall": "종합",
+"Overall = condition fit × (0.5 + 0.5 × chance). A low chance can halve the score even when conditions are good.": "종합 = 조건 적합도 × (0.5 + 0.5 × 합격 가능성). 가능성이 낮으면 조건이 좋아도 점수가 절반까지 깎입니다.",
+"Overall score": "종합 점수순",
+"Positive": "좋은 평",
+"Mid": "중간",
+"Stated": "지원 명시",
+"Not offered": "지원 없음",
+"New to role OK": "직종·실무 미경험 OK",
+"Application status": "진행 상태",
+"chart": "차트는",
+"The top level is not a { } object": "최상위가 { } 객체가 아닙니다",
+"Source": "출처",
+"Likely reasons for rejection": "탈락 요인이 되기 쉬운 점",
+"Commute": "통근",
+"Commute ≤ 30 min": "통근 30분 이내",
+"commute from {0} Station": "통근 기준 {0}역",
+"Commute time": "통근 시간",
+"Commute time (from {0})": "통근 시간 ({0} 출발)",
+"No jobs with commute times.": "통근 시간이 있는 공고가 없습니다.",
+"Shortest commute": "통근 짧은 순",
+"commuting allowance {0} excluded": "통근수당 {0}은 제외",
+"Open a file": "파일에서 열기",
+"Could not read the file": "파일을 읽지 못했습니다",
+"Avg. salary {0}": "평균 연봉 {0}",
+"Avg. overtime pay (estimated, paid in full)": "평균 잔업수당 (전액 지급형 추정)",
+"avg. overtime {0}h ≈ {1}": "평균잔업 {0}h분 약 {1}",
+"Reputation": "평판",
+"Position": "포지션",
+"Product": "프로덕트",
+"Requirements": "필수 요건",
+"Min": "하한",
+"Avg. bonus-dependent part of the minimum (calculable jobs)": "하한 중 상여 의존 평균 (계산 가능 공고)",
+"<b style=\"color:var(--mid)\">{0}</b> up to the minimum depends on bonus etc.": "하한까지 <b style=\"color:var(--mid)\">{0}</b>은 상여 등 변동분",
+"Gap to the minimum (bonus etc., not guaranteed)": "하한까지 남은 부분 (상여 등, 보장 아님)",
+"Chance of passing": "합격 가능성",
+"By chance of passing": "합격 가능성순",
+"By item": "항목별",
+"No matching jobs.": "해당 공고가 없습니다.",
+"Current {0}": "현재 {0}",
+"vs. current (month)": "현재 대비 월",
+"<b>{0}</b> jobs in report ({1} applied), {2} excluded": "현재 리포트 <b>{0}</b> (응모 중 {1}), 제외 {2}",
+"vs. current {0}/month": "현재 월 {0} 대비",
+"Currently applied: {0}": "현재 응모 중 {0}",
+"Currently about {0}.": "현재는 약 {0}.",
+"No reputation info checked": "확인한 평판 정보 없음",
+"{0} transfers": "환승 {0}회",
+"{0} transfer(s)": "환승{0}",
+"Company": "회사",
+"Company / position": "회사 / 포지션",
+"Target direction": "희망 방향",
+"Industry": "업계",
+"Role": "직종",
+"Type": "형태",
+"Location": "근무지",
+"Japanese": "일본어",
+"Visa": "비자"
+},
+"ja": {
+"({0}h worth)": "({0}時間分)",
+"(no bonus)": "(賞与なし)",
+"(bonus {0} extra)": "(賞与 {0} は別)",
+"(incl. overtime)": "(残業込み)",
+"(about {0} incl. avg. overtime)": "(平均残業込みで約 {0})",
+"Could not read as JSON: {0}": "JSONとして読み込めません: {0}",
+"SES / dispatch": "SES・派遣",
+"baseline (current pay) is empty, so the comparison with your current pay is skipped.": "baseline(現在の月給)が空のため、現在との比較は省略します。",
+"The jobs array needs at least one job": "jobs 配列に求人が1件以上必要です",
+"schemaVersion must be 1": "schemaVersion は 1 にしてください",
+"A sources array (where jobs came from) is required": "sources 配列(求人の入手元)が必要です",
+"{0} is not an object": "{0} がオブジェクトではありません",
+"scroll inside the {0}": "{0}枠内でスクロール",
+"added {0}": "{0} 追加",
+"{0}.company is missing": "{0}.company がありません",
+"{0}.id \"{1}\" is duplicated": "{0}.id \"{1}\" が重複しています",
+"{0}.id is missing": "{0}.id がありません",
+"{0}.scores needs numbers for all of {1}": "{0}.scores に {1} の数値がすべて必要です",
+"{0}.source \"{1}\" is not in sources": "{0}.source \"{1}\" が sources にありません",
+"{0}.status must be applied, todo, rejected or declined": "{0}.status は applied, todo, rejected, declined のいずれか",
+"{0}.type must be own, inhouse, mixed, si or ses": "{0}.type は own, inhouse, mixed, si, ses のいずれか",
+"{0}": "{0}件",
+"until {1}/{0}": "{0}年{1}月まで",
+"¥{0}M": "{0}万",
+"{0} min": "{0}分",
+"¥{0}": "{0}円",
+"#{0}": "{0}位",
+"{0} pts": "{0}点",
+"Chance": "可能性",
+"Updated": "更新",
+"Concerns": "気になる点",
+"Jobs excluded after review": "検討の上で除外した求人",
+"Little experience OK": "経験浅め歓迎",
+"Client site": "客先",
+"Fixed overtime": "固定残業",
+"Fixed overtime ≤ 30h": "固定残業30h以下",
+"Fixed overtime pay": "固定残業代",
+"Fixed overtime pay / fixed allowances": "固定残業代・固定手当",
+"Please fix": "修正が必要な箇所",
+"This file has your data, but the report can't be drawn until these points are fixed. Ask your AI agent to rebuild it.": "このファイルには自分のデータが入っていますが、次の点を直すまでレポートを表示できません。AIに作り直しを頼んでください。",
+"Select a job.": "求人を選んでください。",
+"Open the original posting": "求人票の原文を開く",
+"Industry, role, product, actual work and how well each fits your background, from the original postings. Tap a card to open the details below.": "求人票の原文をもとに、業界・職種・プロダクト・実際の業務と自分の経歴との合い具合を整理。カードを押すと下に詳細が開きます。",
+"Posted minimum": "求人票の下限",
+"Calculated from each posting's monthly pay breakdown (base, fixed overtime, allowances). Commuting allowance is excluded as reimbursement. Bonuses depend on performance, so they are not counted as guaranteed.": "求人票の月給内訳(基本給・固定残業代・手当)から計算。通勤手当は実費のため除外。賞与は業績・評価で変わるため「保証」から外しています。",
+"Out of area": "通勤圏外",
+"An error occurred while drawing: {0}": "描画中にエラーが起きました: {0}",
+"Base": "基本",
+"Base salary": "基本給",
+"Skills": "技術",
+"Companies at a glance": "企業別まとめ",
+"Other": "その他",
+"Show {0} more": "残り{0}を表示",
+"Negative": "悪い評判",
+"Low": "低",
+"Load my data": "自分のデータを入れる",
+"Build the report from my data": "自分のデータでレポートを作る",
+"Showing your data ({0} jobs). It is stored only in this browser.": "自分のデータを表示しています(求人 {0})。このブラウザにだけ保存されています。",
+"Showing your data. This browser can't store it, so load it again next time.": "自分のデータを表示しています。このブラウザでは保存できないため、開き直したら再度入れてください。",
+"My profile": "プロフィール概要",
+"Breakdown": "内訳",
+"No breakdown": "内訳記載なし",
+"High": "高",
+"Next steps": "次にやるとよいこと",
+"Close": "閉じる",
+"Or paste": "または貼り付け",
+"Remote": "リモート",
+"{0} reviews": "口コミ {0}",
+"Build report": "レポートを作る",
+"What fits": "合う点",
+"Strengths for matching": "マッチングで有利な点",
+"list": "リスト",
+"Inexperience OK": "未経験・経験浅め歓迎",
+"Not stated": "記載なし",
+"Unknown": "不明",
+"Direction": "方向性",
+"Guaranteed": "保証",
+"Guaranteed annual": "保証年収",
+"Guaranteed annual pay": "保証年収順",
+"Guaranteed ≥ {0}": "保証分 {0} 以上",
+"Guaranteed pay alone ≥ current {0}": "保証分だけで現在の {0} 以上",
+"Guaranteed ≥ current": "保証分が現在以上",
+"Copy was blocked": "コピーできませんでした",
+"Copied": "コピーしました",
+"Partial fit": "一部合う",
+"Rejected": "不合格",
+"Baseline": "比較基準",
+"Baseline (current)": "比較基準(現在)",
+"Visa support": "ビザ支援",
+"Visa support stated": "ビザ支援の明記あり",
+"In-house": "社内内製",
+"Profile check by site": "サイト別プロフィール点検",
+"Withdrawn": "辞退",
+"Jobs checked in detail and removed because they did not meet your conditions, grouped by reason.": "詳細まで確認し、条件に合わず外した求人です。除外理由ごとにまとめています。",
+"Bonus": "賞与",
+"Meets posted minimum without bonus": "賞与なしでも求人票の下限と同じ",
+"At the posted minimum even without bonus": "賞与なしでも下限の水準",
+"Bonus-dependent": "賞与依存",
+"Status": "状態",
+"Copy sample JSON": "サンプルJSONをコピー",
+"Showing sample data. The person and companies are fictional.": "サンプルデータを表示しています。架空の人物と架空の会社です。",
+"View sample": "サンプルを表示",
+"Allowance": "手当",
+"Fix recommended": "修正推奨",
+"Contract / SIer": "受託・SIer",
+"Ranking": "ランキング",
+"Scout": "スカウト",
+"Paste the JSON the skill made or choose a .json file. Data stays in this browser and is never sent anywhere.": "スキルが作ったJSONを貼り付けるか、.jsonファイルを選んでください。データはこのブラウザにだけ保存され、どこにも送信しません。",
+"Hourly": "時給換算",
+"Hourly = fixed monthly pay ÷ (daily hours {0}h × 20.25 days + fixed overtime hours).": "時給換算 = 月の固定給 ÷ (1日の所定時間 {0}h × 20.25日 + 固定残業時間)。",
+"Actual work": "実際の業務",
+"Real pay": "実質給与",
+"Real pay comparison": "実質給与の比較",
+"Real pay: posted minimum vs. what is actually guaranteed": "実質給与:求人票の下限と実際に保証される額",
+"To review": "未確認",
+"Poor fit": "合わない",
+"OK": "良好",
+"New to industry OK": "業界未経験OK",
+"Role fit filter": "業務適合度フィルター",
+"Role fit": "業務適合度順",
+"none": "なし",
+"Agents and companies see these values, so they directly affect matching": "エージェント・企業が見る値なので、マッチング結果に直接影響",
+"Train time between stations plus walk from the station. Client-site and out-of-area jobs are left out": "駅間の所要時間+駅から会社までの徒歩。客先常駐と通勤圏外の勤務地はリストから除外",
+"Salary": "年収",
+"Salary (min / guaranteed)": "年収(下限/保証)",
+"By posted minimum": "年収下限順",
+"Salary talk on hold": "年収交渉保留",
+"Annual salary {0} ÷ 12": "年俸制 {0} ÷ 12",
+"Top right fits your conditions and has a better chance of passing screening. Tap a dot to open the details. Faded dots are outside the current tab or filter.": "右上ほど自分の条件に合い、書類通過の可能性も高い。点を押すと詳細が開きます。薄い点は、選択中のタブやフィルターに入らない求人です。",
+"Offer": "オファー",
+"Apply first": "優先応募候補",
+"{0}/month → {1}/year": "月 {0} → 年 {1}",
+"Fixed monthly": "月の固定給",
+"Monthly breakdown not stated": "月給内訳の記載なし",
+"Breakdown stated, so calculable": "月給内訳があり計算可能",
+"Pay not stated": "月給記載なし",
+"Paid leave used {0}%": "有給消化 {0}%",
+"Applied": "応募済み",
+"In progress": "応募中",
+"No active applications.": "応募中の求人はありません。",
+"Showing the data in this file ({0} jobs).": "このファイルに入っているデータを表示しています(求人 {0})。",
+"Job match report": "転職マッチングレポート",
+"Japan job match report": "日本転職マッチングレポート",
+"Working in Japan": "日本での就労",
+"Minor fixes": "一部修正",
+"Own": "自社",
+"Own product": "自社プロダクト",
+"Own product only": "自社プロダクトのみ",
+"Own + contract": "自社+受託",
+"Overtime": "残業",
+"Overtime {0}h/month": "残業 月{0}h",
+"Where overtime is paid in full, actual overtime adds to this.": "残業代全額支給型は、実際に残業した分だけ上乗せされます。",
+"Good fit": "よく合う",
+"Residence status": "在留資格",
+"Delete my saved data": "保存したデータを消す",
+"Can relocate": "転勤・転居可",
+"Cannot relocate": "転勤・転居不可",
+"All": "すべて",
+"All sources": "全体",
+"No sites checked.": "点検したサイトはありません。",
+"No score": "スコアなし",
+"Scores are estimates based on the postings and do not guarantee an offer.": "スコアは求人票の内容から判断した推定値で、合格を保証するものではありません。",
+"Show less": "たたむ",
+"Terms": "条件",
+"Condition fit": "条件適合度",
+"Condition fit × chance of passing": "条件適合度 × 合格可能性",
+"By condition fit": "条件適合度順",
+"Distribution of condition fit and chance": "条件適合度と合格可能性の分布",
+"No jobs match these filters.": "条件に合う求人はありません。",
+"Overall": "総合",
+"Overall = condition fit × (0.5 + 0.5 × chance). A low chance can halve the score even when conditions are good.": "総合 = 条件適合度 × (0.5 + 0.5 × 合格可能性)。可能性が低いと、条件が良くても点数が最大半分まで下がります。",
+"Overall score": "総合スコア順",
+"Positive": "良い評判",
+"Mid": "中",
+"Stated": "支援の明記あり",
+"Not offered": "支援なし",
+"New to role OK": "職種・実務未経験OK",
+"Application status": "選考状況",
+"chart": "チャート",
+"The top level is not a { } object": "最上位が { } オブジェクトではありません",
+"Source": "入手元",
+"Likely reasons for rejection": "落ちる要因になりやすい点",
+"Commute": "通勤",
+"Commute ≤ 30 min": "通勤30分以内",
+"commute from {0} Station": "通勤の基準は{0}駅",
+"Commute time": "通勤時間",
+"Commute time (from {0})": "通勤時間({0}発)",
+"No jobs with commute times.": "通勤時間のある求人はありません。",
+"Shortest commute": "通勤が短い順",
+"commuting allowance {0} excluded": "通勤手当 {0} は除外",
+"Open a file": "ファイルから開く",
+"Could not read the file": "ファイルを読み込めませんでした",
+"Avg. salary {0}": "平均年収 {0}",
+"Avg. overtime pay (estimated, paid in full)": "平均残業代(全額支給型の推定)",
+"avg. overtime {0}h ≈ {1}": "平均残業 {0}h分 約 {1}",
+"Reputation": "評判",
+"Position": "ポジション",
+"Product": "プロダクト",
+"Requirements": "必須要件",
+"Min": "下限",
+"Avg. bonus-dependent part of the minimum (calculable jobs)": "下限のうち賞与依存の平均(計算可能な求人)",
+"<b style=\"color:var(--mid)\">{0}</b> up to the minimum depends on bonus etc.": "下限までの <b style=\"color:var(--mid)\">{0}</b> は賞与などの変動分",
+"Gap to the minimum (bonus etc., not guaranteed)": "下限までの残り(賞与など、保証ではない)",
+"Chance of passing": "合格可能性",
+"By chance of passing": "合格可能性順",
+"By item": "項目別",
+"No matching jobs.": "該当する求人はありません。",
+"Current {0}": "現在 {0}",
+"vs. current (month)": "現在比(月)",
+"<b>{0}</b> jobs in report ({1} applied), {2} excluded": "レポート対象 <b>{0}</b>(応募中 {1})、除外 {2}",
+"vs. current {0}/month": "現在の月 {0} 比",
+"Currently applied: {0}": "現在応募中 {0}",
+"Currently about {0}.": "現在は約 {0}。",
+"No reputation info checked": "確認した評判情報なし",
+"{0} transfers": "乗換 {0}回",
+"{0} transfer(s)": "乗換{0}",
+"Company": "会社",
+"Company / position": "会社/ポジション",
+"Target direction": "希望の方向性",
+"Industry": "業界",
+"Role": "職種",
+"Type": "形態",
+"Location": "勤務地",
+"Japanese": "日本語",
+"Visa": "ビザ"
+},
+"zh": {
+"({0}h worth)": "({0}小时)",
+"(no bonus)": "(无奖金)",
+"(bonus {0} extra)": "(奖金 {0} 另计)",
+"(incl. overtime)": "(含加班)",
+"(about {0} incl. avg. overtime)": "(含平均加班约 {0})",
+"Could not read as JSON: {0}": "无法作为 JSON 读取:{0}",
+"SES / dispatch": "SES・派遣",
+"baseline (current pay) is empty, so the comparison with your current pay is skipped.": "baseline(当前月薪)为空,因此省略与当前的比较。",
+"The jobs array needs at least one job": "jobs 数组至少需要 1 条职位",
+"schemaVersion must be 1": "schemaVersion 必须为 1",
+"A sources array (where jobs came from) is required": "需要 sources 数组(职位来源)",
+"{0} is not an object": "{0} 不是对象",
+"scroll inside the {0}": "可在{0}内滚动",
+"added {0}": "{0} 新增",
+"{0}.company is missing": "缺少 {0}.company",
+"{0}.id \"{1}\" is duplicated": "{0}.id \"{1}\" 重复",
+"{0}.id is missing": "缺少 {0}.id",
+"{0}.scores needs numbers for all of {1}": "{0}.scores 需要 {1} 的全部数值",
+"{0}.source \"{1}\" is not in sources": "{0}.source \"{1}\" 不在 sources 中",
+"{0}.status must be applied, todo, rejected or declined": "{0}.status 须为 applied、todo、rejected、declined 之一",
+"{0}.type must be own, inhouse, mixed, si or ses": "{0}.type 须为 own、inhouse、mixed、si、ses 之一",
+"{0}": "{0}条",
+"until {1}/{0}": "至{0}年{1}月",
+"¥{0}M": "{0}万",
+"{0} min": "{0}分钟",
+"¥{0}": "{0}日元",
+"#{0}": "第{0}名",
+"{0} pts": "{0}分",
+"Chance": "可能性",
+"Updated": "更新",
+"Concerns": "顾虑点",
+"Jobs excluded after review": "审查后排除的职位",
+"Little experience OK": "欢迎经验较少者",
+"Client site": "客户现场",
+"Fixed overtime": "固定加班",
+"Fixed overtime ≤ 30h": "固定加班30小时以下",
+"Fixed overtime pay": "固定加班费",
+"Fixed overtime pay / fixed allowances": "固定加班费・固定津贴",
+"Please fix": "需要修改",
+"This file has your data, but the report can't be drawn until these points are fixed. Ask your AI agent to rebuild it.": "此文件包含你的数据，但需先修正以下问题才能显示报告。请让 AI 重新生成。",
+"Select a job.": "请选择职位。",
+"Open the original posting": "打开招聘原文",
+"Industry, role, product, actual work and how well each fits your background, from the original postings. Tap a card to open the details below.": "根据招聘原文整理行业、职种、产品、实际工作以及与我的经历的匹配程度。点击卡片可在下方查看详情。",
+"Posted minimum": "招聘下限",
+"Calculated from each posting's monthly pay breakdown (base, fixed overtime, allowances). Commuting allowance is excluded as reimbursement. Bonuses depend on performance, so they are not counted as guaranteed.": "根据招聘中的月薪明细(基本工资・固定加班费・津贴)计算。交通补贴为实报实销,不计入。奖金随业绩和评价变动,不计入“保障”。",
+"Out of area": "通勤圈外",
+"An error occurred while drawing: {0}": "绘制时出错:{0}",
+"Base": "基本",
+"Base salary": "基本工资",
+"Skills": "技术",
+"Companies at a glance": "企业一览",
+"Other": "其他",
+"Show {0} more": "显示剩余{0}",
+"Negative": "差评",
+"Low": "低",
+"Load my data": "导入我的数据",
+"Build the report from my data": "用我的数据生成报告",
+"Showing your data ({0} jobs). It is stored only in this browser.": "正在显示我的数据(职位 {0})。数据只保存在此浏览器中。",
+"Showing your data. This browser can't store it, so load it again next time.": "正在显示我的数据。此浏览器无法保存,重新打开时需要再次导入。",
+"My profile": "我的简介",
+"Breakdown": "明细",
+"No breakdown": "无明细",
+"High": "高",
+"Next steps": "下一步建议",
+"Close": "关闭",
+"Or paste": "或粘贴",
+"Remote": "远程",
+"{0} reviews": "评价 {0}",
+"Build report": "生成报告",
+"What fits": "匹配点",
+"Strengths for matching": "匹配优势",
+"list": "列表",
+"Inexperience OK": "欢迎无经验・经验少",
+"Not stated": "未注明",
+"Unknown": "不明",
+"Direction": "方向",
+"Guaranteed": "保障",
+"Guaranteed annual": "保障年收入",
+"Guaranteed annual pay": "保障年收入",
+"Guaranteed ≥ {0}": "保障部分 {0} 以上",
+"Guaranteed pay alone ≥ current {0}": "仅保障部分即达到当前 {0} 以上",
+"Guaranteed ≥ current": "保障部分不低于当前",
+"Copy was blocked": "复制被阻止",
+"Copied": "已复制",
+"Partial fit": "部分匹配",
+"Rejected": "未通过",
+"Baseline": "比较基准",
+"Baseline (current)": "比较基准(当前)",
+"Visa support": "签证支持",
+"Visa support stated": "注明签证支持",
+"In-house": "内部开发",
+"Profile check by site": "各网站简历检查",
+"Withdrawn": "已辞退",
+"Jobs checked in detail and removed because they did not meet your conditions, grouped by reason.": "已查看详情但因不符合条件而排除的职位,按排除原因分组。",
+"Bonus": "奖金",
+"Meets posted minimum without bonus": "不含奖金也达到招聘下限",
+"At the posted minimum even without bonus": "不含奖金也达到下限",
+"Bonus-dependent": "依赖奖金",
+"Status": "状态",
+"Copy sample JSON": "复制示例 JSON",
+"Showing sample data. The person and companies are fictional.": "正在显示示例数据。人物和公司均为虚构。",
+"View sample": "查看示例",
+"Allowance": "津贴",
+"Fix recommended": "建议修改",
+"Contract / SIer": "外包・SIer",
+"Ranking": "排名",
+"Scout": "猎头邀请",
+"Paste the JSON the skill made or choose a .json file. Data stays in this browser and is never sent anywhere.": "粘贴技能生成的 JSON,或选择 .json 文件。数据只保存在此浏览器中,不会发送到任何地方。",
+"Hourly": "时薪换算",
+"Hourly = fixed monthly pay ÷ (daily hours {0}h × 20.25 days + fixed overtime hours).": "时薪换算 = 月固定工资 ÷(每日规定工时 {0}h × 20.25天 + 固定加班时间)。",
+"Actual work": "实际工作",
+"Real pay": "实际工资",
+"Real pay comparison": "实际工资比较",
+"Real pay: posted minimum vs. what is actually guaranteed": "实际工资:招聘下限与实际保障金额",
+"To review": "待查看",
+"Poor fit": "不匹配",
+"OK": "良好",
+"New to industry OK": "无行业经验可",
+"Role fit filter": "工作匹配度筛选",
+"Role fit": "工作匹配度",
+"none": "无",
+"Agents and companies see these values, so they directly affect matching": "中介和企业会看到这些信息,直接影响匹配结果",
+"Train time between stations plus walk from the station. Client-site and out-of-area jobs are left out": "车站间所需时间加车站到公司的步行时间。客户现场常驻和通勤圈外的职位不列入",
+"Salary": "年薪",
+"Salary (min / guaranteed)": "年薪(下限/保障)",
+"By posted minimum": "年薪下限",
+"Salary talk on hold": "薪资谈判暂缓",
+"Annual salary {0} ÷ 12": "年薪制 {0} ÷ 12",
+"Top right fits your conditions and has a better chance of passing screening. Tap a dot to open the details. Faded dots are outside the current tab or filter.": "越靠右上越符合条件,简历通过可能性也越高。点击圆点查看详情。较淡的圆点不在当前标签或筛选范围内。",
+"Offer": "邀约",
+"Apply first": "优先投递候选",
+"{0}/month → {1}/year": "月 {0} → 年 {1}",
+"Fixed monthly": "月固定工资",
+"Monthly breakdown not stated": "未注明月薪明细",
+"Breakdown stated, so calculable": "有月薪明细可计算",
+"Pay not stated": "未注明月薪",
+"Paid leave used {0}%": "带薪休假使用率 {0}%",
+"Applied": "已投递",
+"In progress": "投递中",
+"No active applications.": "没有投递中的职位。",
+"Showing the data in this file ({0} jobs).": "正在显示此文件中的数据(职位 {0})。",
+"Job match report": "跳槽匹配报告",
+"Japan job match report": "日本跳槽匹配报告",
+"Working in Japan": "在日本就业",
+"Minor fixes": "部分修改",
+"Own": "自有产品",
+"Own product": "自有产品",
+"Own product only": "仅自有产品",
+"Own + contract": "自有+外包",
+"Overtime": "加班",
+"Overtime {0}h/month": "加班 每月{0}小时",
+"Where overtime is paid in full, actual overtime adds to this.": "加班费全额支付型会按实际加班另外支付。",
+"Good fit": "很匹配",
+"Residence status": "在留资格",
+"Delete my saved data": "删除已保存的数据",
+"Can relocate": "可调动・搬迁",
+"Cannot relocate": "不可调动・搬迁",
+"All": "全部",
+"All sources": "全部来源",
+"No sites checked.": "没有检查过的网站。",
+"No score": "无评分",
+"Scores are estimates based on the postings and do not guarantee an offer.": "分数是根据招聘内容判断的估计值,不保证录用。",
+"Show less": "收起",
+"Terms": "条件",
+"Condition fit": "条件匹配度",
+"Condition fit × chance of passing": "条件匹配度 × 通过可能性",
+"By condition fit": "条件匹配度",
+"Distribution of condition fit and chance": "条件匹配度与通过可能性分布",
+"No jobs match these filters.": "没有符合条件的职位。",
+"Overall": "综合",
+"Overall = condition fit × (0.5 + 0.5 × chance). A low chance can halve the score even when conditions are good.": "综合 = 条件匹配度 ×(0.5 + 0.5 × 通过可能性)。可能性低时,即使条件好分数也最多减半。",
+"Overall score": "综合分数",
+"Positive": "好评",
+"Mid": "中",
+"Stated": "注明支持",
+"Not offered": "不支持",
+"New to role OK": "无职种・实务经验可",
+"Application status": "进展状态",
+"chart": "图表",
+"The top level is not a { } object": "最上层不是 { } 对象",
+"Source": "来源",
+"Likely reasons for rejection": "容易落选的因素",
+"Commute": "通勤",
+"Commute ≤ 30 min": "通勤30分钟以内",
+"commute from {0} Station": "通勤起点 {0}站",
+"Commute time": "通勤时间",
+"Commute time (from {0})": "通勤时间(从{0}出发)",
+"No jobs with commute times.": "没有含通勤时间的职位。",
+"Shortest commute": "通勤时间短",
+"commuting allowance {0} excluded": "不含交通补贴 {0}",
+"Open a file": "从文件打开",
+"Could not read the file": "无法读取文件",
+"Avg. salary {0}": "平均年薪 {0}",
+"Avg. overtime pay (estimated, paid in full)": "平均加班费(全额支付型估算)",
+"avg. overtime {0}h ≈ {1}": "平均加班 {0}小时 约 {1}",
+"Reputation": "口碑",
+"Position": "职位",
+"Product": "产品",
+"Requirements": "必要条件",
+"Min": "下限",
+"Avg. bonus-dependent part of the minimum (calculable jobs)": "下限中依赖奖金的平均额(可计算职位)",
+"<b style=\"color:var(--mid)\">{0}</b> up to the minimum depends on bonus etc.": "距下限的 <b style=\"color:var(--mid)\">{0}</b> 为奖金等浮动部分",
+"Gap to the minimum (bonus etc., not guaranteed)": "距下限的差额(奖金等,非保障)",
+"Chance of passing": "通过可能性",
+"By chance of passing": "通过可能性",
+"By item": "分项",
+"No matching jobs.": "没有相应职位。",
+"Current {0}": "当前 {0}",
+"vs. current (month)": "与当前相比(月)",
+"<b>{0}</b> jobs in report ({1} applied), {2} excluded": "报告收录 <b>{0}</b>(投递中 {1}),排除 {2}",
+"vs. current {0}/month": "与当前月薪 {0} 相比",
+"Currently applied: {0}": "当前投递中 {0}",
+"Currently about {0}.": "当前约 {0}。",
+"No reputation info checked": "无已确认的口碑信息",
+"{0} transfers": "换乘 {0}次",
+"{0} transfer(s)": "换乘{0}",
+"Company": "公司",
+"Company / position": "公司/职位",
+"Target direction": "希望方向",
+"Industry": "行业",
+"Role": "职种",
+"Type": "形式",
+"Location": "工作地点",
+"Japanese": "日语",
+"Visa": "签证"
+}
+};
+</script>
+<script>
+{
+/* Japan job-change matching report template. Swap the data (JSON) and the same page is drawn.
+   Data priority: data embedded in this file (#report-data) > data saved in the browser > sample.
+   Nothing is sent to any server. */
+const KEY='jpMatchKit.data.v1';
+const PALETTE=['#C26A1E','#2D5BD3','#0E8A8A','#B4446E','#8A4FB7','#3A7D2C','#9A6B00','#5B6478'];
+const CK=['overtime','salary','ownProduct','commute','direction','chance'];
+const CHEX=['#4657C9','#13836F','#B97812','#3A8FB7','#7B45C9','#C4473A'];
+const SECS=['profile','sites','weights','cards','matrix','commute','salary','ranking','excluded','notes'];
+let LANG='en';
+const T=(k,...a)=>((LANG!=='en'&&I18N[LANG]&&I18N[LANG][k])||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const TYPEK={own:'Own product',inhouse:'In-house',mixed:'Own + contract',si:'Contract / SIer',ses:'SES / dispatch'};
+const TYPE=t=>T(TYPEK[t]||'Not stated');
+const FITL=f=>T({3:'Good fit',2:'Partial fit',1:'Poor fit'}[f]);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const safeUrl=u=>/^https?:\/\//i.test(String(u||''))?esc(u):'';
+const num=v=>typeof v==='number'&&isFinite(v)?v:null;
+
+let D,J,EXC,SRC,SCOL,CRIT,BASE,mode='sample';
+
+/* ---------- Validate and normalize data ---------- */
+function check(d){
+  const e=[];
+  if(!d||typeof d!=='object'||Array.isArray(d)) return [T('The top level is not a { } object')];
+  if(d.schemaVersion!==1) e.push(T('schemaVersion must be 1'));
+  if(!Array.isArray(d.jobs)||!d.jobs.length) e.push(T('The jobs array needs at least one job'));
+  if(!Array.isArray(d.sources)||!d.sources.length) e.push(T('A sources array (where jobs came from) is required'));
+  const ids=new Set((d.sources||[]).map(s=>s&&s.id)), seen=new Set();
+  (d.jobs||[]).forEach((j,i)=>{
+    const w=`jobs[${i}]`;
+    if(!j||typeof j!=='object'){e.push(T('{0} is not an object',w));return}
+    if(!j.id) e.push(T('{0}.id is missing',w)); else if(seen.has(j.id)) e.push(T('{0}.id "{1}" is duplicated',w,j.id)); else seen.add(j.id);
+    if(!j.company) e.push(T('{0}.company is missing',w));
+    if(!ids.has(j.source)) e.push(T('{0}.source "{1}" is not in sources',w,j.source));
+    if(!j.scores||CK.some(k=>num(j.scores[k])==null)) e.push(T('{0}.scores needs numbers for all of {1}',w,CK.join(', ')));
+    if(j.status&&!['applied','todo','rejected','declined'].includes(j.status)) e.push(T('{0}.status must be applied, todo, rejected or declined',w));
+    if(j.type&&!TYPEK[j.type]) e.push(T('{0}.type must be own, inhouse, mixed, si or ses',w));
+  });
+  return e.slice(0,8);
+}
+function prep(d){
+  const c=d.criteria||{}, defL=['Overtime','Salary','Own','Commute','Direction','Chance'];
+  CRIT=CK.map((k,i)=>({k:(c[k]&&c[k].label)||T(defL[i]),max:num(c[k]&&c[k].max)||[20,15,15,10,40,20][i],d:(c[k]&&c[k].desc)||'',hex:CHEX[i]}));
+  SRC={};SCOL={};
+  d.sources.forEach((s,i)=>{SRC[s.id]=s.name||s.id;SCOL[s.id]=/^#[0-9a-f]{6}$/i.test(s.color||'')?s.color:PALETTE[i%PALETTE.length]});
+  const b=d.baseline||{};
+  BASE={base:num(b.monthlyBase)||0,fotp:num(b.fixedOtPay)||0,fot:num(b.fixedOtHours)||0,oth:num(b.allowances)||0,othNote:b.allowanceNote||T('Allowance'),cm:num(b.commuteMonthly),bonus:num(b.bonusAnnual)||0,hours:num(b.dailyHours)||8,note:b.note||''};
+  BASE.m=BASE.base+BASE.fotp+BASE.oth; BASE.g=BASE.m*12;
+  BASE.hourly=BASE.m?Math.round(BASE.m/(BASE.hours*20.25+BASE.fot)):null;
+  const condMax=CRIT.slice(0,5).reduce((a,c)=>a+c.max,0), chMax=CRIT[5].max;
+  J=d.jobs.map((x,i)=>{
+    const s=CK.map(k=>num(x.scores[k])||0);
+    const condPct=Math.round(s.slice(0,5).reduce((a,v)=>a+v,0)/condMax*100), posPct=Math.round(s[5]/chMax*100);
+    const sl=x.salary||{}, pt=sl.payType||'undisclosed';
+    let mFix=null;
+    if(pt==='annual'&&num(sl.annual)) mFix=Math.round(sl.annual/12);
+    else if(pt==='monthly'&&num(sl.base)!=null) mFix=(sl.base||0)+(num(sl.fixedOtPay)||0)+(num(sl.allowances)||0);
+    const est=mFix!=null&&num(sl.avgOtPay)?mFix+sl.avgOtPay:null, guar=mFix!=null?mFix*12:null, fot=num(x.fixedOtHours);
+    const sal={pt,base:pt==='monthly'?num(sl.base):null,fotp:num(sl.fixedOtPay),oth:num(sl.allowances),nen:pt==='annual'?num(sl.annual):null,mFix,guar,est,
+      otAvg:num(sl.avgOtHours),otPay:num(sl.avgOtPay),btxt:sl.bonus||T('Not stated'),note:sl.note||(mFix==null?T('Monthly breakdown not stated'):''),
+      hourly:mFix!=null&&fot!=null?Math.round(mFix/(BASE.hours*20.25+fot)):null,vsNow:mFix!=null&&BASE.m?mFix-BASE.m:null};
+    const st=x.status||'todo', cs=x.commuteStatus||'ok';
+    return {uid:i+1,id:x.id,src:x.source,co:x.company||'',short:x.short||x.company||'',pos:x.position||'',
+      min:num(x.salaryMin)||0,max:num(x.salaryMax)||0,type:x.type||null,fot,ot:x.overtimeNote||'',
+      station:x.workplace||x.station||'',commute:cs==='client'||cs==='outside'||cs==='unknown'?null:num(x.commuteMin),tr:num(x.transfers),cs,
+      req:x.requirements||'',s,condPct,posPct,overall:Math.round(condPct*(0.5+0.5*posPct/100)),
+      prof:{ind:x.industry||'',role:x.role||x.position||'',prod:x.product||'',work:x.work||'',fit:[1,2,3].includes(x.fit)?x.fit:2,why:x.fitReason||''},
+      pros:Array.isArray(x.pros)?x.pros:[],cons:Array.isArray(x.cons)?x.cons:[],
+      applied:st==='applied',rejected:st==='rejected',declined:st==='declined'||st==='rejected',stage:x.stage||'',stDate:x.statusDate||'',hold:!!x.hold,
+      label:x.label||'',via:x.via||'',added:x.addedOn||'',inexp:x.inexperienced||null,visa:x.visaSupport,jp:x.japaneseLevel||'',
+      ow:x.review||null,url:x.url||'',upd:x.updated||'',sal};
+  });
+  EXC=Array.isArray(d.excluded)?d.excluded:[];
+}
+
+/* ---------- Display settings: language, theme, hidden sections ---------- */
+function applyLang(dp){
+  LANG=['ko','ja','en','zh'].includes(dp.lang)?dp.lang:'en';
+  document.documentElement.lang=LANG==='zh'?'zh-Hans':LANG;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+}
+function applyDisplay(){
+  const dp=D.display||{};
+  applyLang(dp);
+  $('stabs').setAttribute('aria-label',T('Application status'));$('fitTools').setAttribute('aria-label',T('Role fit filter'));
+  applyTheme();
+  const hide=new Set(Array.isArray(dp.hide)?dp.hide:[]);
+  document.querySelectorAll('[data-sec]').forEach(e=>{e.toggleAttribute('data-hide',hide.has(e.dataset.sec))});
+}
+function fixGrids(){
+  document.querySelectorAll('.grid:not(#notes)').forEach(g=>{const v=[...g.children].filter(c=>!c.hasAttribute('data-hide'));[...g.children].forEach(c=>c.style.gridColumn='');if(v.length===1)v[0].style.gridColumn='span 12';g.toggleAttribute('data-hide',!v.length)});
+}
+function applyTheme(){
+  const t=(D&&D.display&&D.display.theme)||'auto', host=document.documentElement.dataset.theme;
+  const dark=t==='dark'||(t==='auto'&&(host?host==='dark':matchMedia('(prefers-color-scheme: dark)').matches));
+  document.body.classList.toggle('dark',dark);
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{applyTheme();if(J)renderAll()});
+const tmo=new MutationObserver(()=>{applyTheme();if(J)renderAll()});tmo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- Small helpers ---------- */
+const srcTag=id=>`<span class="src" style="background:${SCOL[id]}26;color:${SCOL[id]}">${esc(SRC[id]||id)}</span>`;
+const unitMan=v=>LANG==='en'?(String(v)==='-'?'-':T('¥{0}M',String(v).replace(/[\d,.]+/g,n=>String(+(parseFloat(n.replace(/,/g,''))/100).toFixed(2))))):T('¥{0}M',v);
+const rngU=j=>!j.min?T('Not stated'):unitMan(rng(j));
+const rng=j=>!j.min?T('Not stated'):(j.max&&j.max!==j.min)?`${j.min}~${j.max.toLocaleString()}`:`${j.min}~`;
+const col=v=>v>=70?'var(--good)':v>=50?'var(--mid)':'var(--bad)';
+const posLabel=p=>p>=70?[T('High'),'p-good']:p>=40?[T('Mid'),'p-mid']:[T('Low'),'p-bad'];
+const fotTxt=j=>j.fot==null?T('Not stated'):j.fot===0?T('none'):j.fot+'h';
+const fotCls=j=>j.fot==null?'':j.fot<=20?'p-good':j.fot<=30?'p-mid':'p-bad';
+const mins=v=>T('{0} min',v);
+const cmTxt=j=>j.cs==='outside'?T('Out of area'):j.cs==='unknown'?T('Unknown'):j.cs==='client'?T('Client site'):j.cs==='remote'?(j.commute!=null?mins(j.commute)+' · '+T('Remote'):T('Remote')):j.commute==null?T('Unknown'):mins(j.commute);
+const man=v=>v==null?'-':unitMan((Math.round(v/1000)/10).toLocaleString());
+const yen=v=>v==null?'-':T('¥{0}',v.toLocaleString());
+const cnt=n=>T('{0}',n);
+const gEff=j=>j.sal.est?j.sal.est*12:j.sal.guar;
+const guarTxt=j=>j.sal.guar==null?T('Not stated'):man(gEff(j))+(j.sal.est?' '+T('(incl. overtime)'):'');
+const guarCol=j=>{const g=gEff(j);return g==null?'var(--muted)':!BASE.g||g>=BASE.g?'var(--good)':'var(--bad)'};
+const mdate=s=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s)?(+s.slice(5,7))+'/'+(+s.slice(8)):'';
+const stTags=j=>(j.applied?'<span class="applied">'+(j.stage?esc(j.stage):T('Applied'))+'</span>':'')+(j.hold?'<span class="applied" style="background:var(--mid-bg);color:var(--mid)">'+T('Salary talk on hold')+'</span>':'')+(j.declined?'<span class="applied declined">'+(j.rejected?T('Rejected'):T('Withdrawn'))+(mdate(j.stDate)?' '+mdate(j.stDate):'')+'</span>':'');
+const inexpTags=j=>!j.inexp?'':[j.inexp.industry?`<span class="pill p-good">${T('New to industry OK')}</span>`:'',j.inexp.role?`<span class="pill p-good">${T('New to role OK')}</span>`:'',j.inexp.junior?`<span class="pill p-good">${T('Little experience OK')}</span>`:''].join(' ');
+const visaTag=j=>j.visa===true?`<span class="pill p-good">${T('Visa support')}</span>`:'';
+const lblTxt=j=>j.label==='offer'?T('Offer'):T('Scout');
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+const st={tab:'ALL',status:'AP',sel:null,f:{own:false,ot:false,sal:false,near:false,dir:false,visa:false,inexp:false},sort:'overall',fit:0,cardsAll:false};
+const GRP=j=>j.applied?0:j.rejected?2:j.declined?3:1, GRPL=['In progress','To review','Rejected','Withdrawn'];
+const STF={AP:j=>j.applied,TODO:j=>!j.applied&&!j.declined,REJ:j=>!j.applied&&j.rejected,DEC:j=>!j.applied&&j.declined&&!j.rejected,ALL:()=>true};
+function srcPool(){return st.tab==='ALL'?J:J.filter(j=>j.src===st.tab)}
+function pool(){return srcPool().filter(STF[st.status])}
+function filtered(){
+  const dirMin=CRIT[4].max*0.75;
+  return pool().filter(j=>{
+    if(st.f.own&&!(j.type==='own'||j.type==='inhouse'))return false;
+    if(st.f.ot&&!(j.fot!=null&&j.fot<=30))return false;
+    if(st.f.sal&&!(gEff(j)!=null&&gEff(j)>=BASE.g))return false;
+    if(st.f.near&&!(j.cs==='remote'||(j.commute!=null&&j.commute<=30)))return false;
+    if(st.f.dir&&j.s[4]<dirMin)return false;
+    if(st.f.visa&&j.visa!==true)return false;
+    if(st.f.inexp&&!(j.inexp&&(j.inexp.industry||j.inexp.role||j.inexp.junior)))return false;
+    return true;
+  });
+}
+function sorted(list){
+  const k=st.sort;
+  return [...list].sort((a,b)=>(GRP(a)-GRP(b))||(k==='overall'?b.overall-a.overall:k==='cond'?b.condPct-a.condPct:k==='pos'?b.posPct-a.posPct||b.overall-a.overall:k==='fit'?(b.prof.fit-a.prof.fit)||(b.overall-a.overall):k==='min'?b.min-a.min:k==='guar'?(gEff(b)??-1)-(gEff(a)??-1):(a.commute??999)-(b.commute??999)));
+}
+function rankMap(){const r={};[...srcPool()].sort((a,b)=>b.overall-a.overall).forEach((j,i)=>r[j.uid]=i+1);return r}
+
+/* ---------- Static sections ---------- */
+function renderStatic(){
+  const m=D.meta||{}, p=D.profile||{}, jp=D.japan||{};
+  $('hTitle').textContent=m.title||T('Job match report');
+  document.title=mode==='sample'?T('Japan job match report'):(m.title||T('Japan job match report'));
+  $('hSub').innerHTML=[m.updated?esc(m.updated.replace(/-/g,'/'))+' '+T('Updated'):'',m.subtitle?esc(m.subtitle):'',T('<b>{0}</b> jobs in report ({1} applied), {2} excluded',cnt(J.length),cnt(J.filter(STF.AP).length),cnt(EXC.length)),m.homeStation?T('commute from {0} Station',esc(m.homeStation)):''].filter(Boolean).join(' · ');
+  $('hSrc').innerHTML=D.sources.map(s=>`<span class="src" style="background:${SCOL[s.id]}26;color:${SCOL[s.id]}">${esc(s.name)} ${cnt(J.filter(j=>j.src===s.id).length)}</span>`).join('');
+  $('pfNote').textContent=p.sourceNote||'';
+  const ex=jp.visaExpiry&&/^\d{4}-\d{2}$/.test(jp.visaExpiry)?T('until {1}/{0}',jp.visaExpiry.slice(0,4),+jp.visaExpiry.slice(5)):'';
+  const jf=[jp.visa?T('Residence status')+' '+jp.visa+(ex?' ('+ex+')':''):'',jp.jlpt?'JLPT '+jp.jlpt:'',jp.relocation===false?T('Cannot relocate'):jp.relocation===true?T('Can relocate'):'',jp.note||''].filter(Boolean).join(' · ');
+  const facts=[...(p.facts||[])];
+  if(jf) facts.splice(Math.min(1,facts.length),0,{label:T('Working in Japan'),value:jf});
+  const chips=(p.skills||[]).map(s=>`<span>${esc(s)}</span>`).join('')+(p.focusSkills||[]).map(s=>`<span class="ai">${esc(s)}</span>`).join('');
+  $('facts').innerHTML=facts.map(f=>`<dt>${esc(f.label)}</dt><dd>${md(f.value)}</dd>`).join('')+(chips?`<dt>${T('Skills')}</dt><dd><div class="chips">${chips}</div></dd>`:'');
+  $('strengths').innerHTML=(p.strengths||[]).map(t=>`<li>${md(t)}</li>`).join('');
+  $('risks').innerHTML=(p.risks||[]).map(t=>`<li>${md(t)}</li>`).join('');
+  const SEV={hi:'Fix recommended',md:'Minor fixes',ok:'OK'};
+  $('sites').innerHTML=(D.siteChecks||[]).map(s=>{const v=SEV[s.severity]?s.severity:'md';return `<div class="site"><b>${esc(s.site)}</b><span class="sev ${v}">${esc(s.badge||T(SEV[v]))}</span><ul>${(s.items||[]).map(t=>`<li>${md(t)}</li>`).join('')}</ul></div>`}).join('')||`<div class="desc">${T('No sites checked.')}</div>`;
+  $('weights').innerHTML=CRIT.map(c=>`<div><b><i style="background:${c.hex}"></i>${esc(c.k)}<em>${T('{0} pts',c.max)}</em></b><span>${esc(c.d)}</span></div>`).join('');
+  $('tabs').innerHTML=[{id:'ALL',name:T('All sources')},...D.sources].map(s=>`<button class="tab" role="tab" data-tab="${esc(s.id)}" aria-selected="${st.tab===s.id}">${esc(s.name)}<small>${cnt(s.id==='ALL'?J.length:J.filter(j=>j.src===s.id).length)}</small></button>`).join('');
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{st.tab=t.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));st.sel=null;renderAll()}));
+  $('cmTitle').textContent=m.homeStation?T('Commute time (from {0})',m.homeStation):T('Commute time');
+  $('fSal').textContent=BASE.g?T('Guaranteed ≥ {0}',man(BASE.g)):T('Guaranteed ≥ current');
+  $('fDir').textContent=D.directionLabel||T('Target direction');
+  $('baseBox').innerHTML=BASE.m?`<b>${T('Baseline (current)')}</b>: ${T('Base salary')} ${BASE.base.toLocaleString()}${BASE.fotp?' + '+T('Fixed overtime pay')+' '+BASE.fotp.toLocaleString()+(BASE.fot?' '+T('({0}h worth)',BASE.fot):''):''}${BASE.oth?' + '+esc(BASE.othNote)+' '+BASE.oth.toLocaleString():''} = <b>${T('{0}/month → {1}/year',yen(BASE.m),man(BASE.g))}</b> ${BASE.bonus?T('(bonus {0} extra)',man(BASE.bonus)):T('(no bonus)')}${BASE.cm?' · '+T('commuting allowance {0} excluded',yen(BASE.cm)):''}. ${esc(BASE.note)}`:`<b>${T('Baseline')}</b>: ${T('baseline (current pay) is empty, so the comparison with your current pay is skipped.')}`;
+  $('salLg').innerHTML=`<span><i style="background:var(--bar0)"></i>${T('Base salary')}</span><span><i style="background:var(--bar1)"></i>${T('Fixed overtime pay / fixed allowances')}</span><span><i style="background:#13836F;opacity:.55"></i>${T('Avg. overtime pay (estimated, paid in full)')}</span><span><i style="background:repeating-linear-gradient(45deg,#B97812 0 3px,#FBF0DC 3px 6px)"></i>${T('Gap to the minimum (bonus etc., not guaranteed)')}</span>${BASE.g?`<span><i style="background:#C4473A;width:2px"></i>${T('Current {0}',man(BASE.g))}</span>`:''}`;
+  $('hourNote').textContent=T('Hourly = fixed monthly pay ÷ (daily hours {0}h × 20.25 days + fixed overtime hours).',BASE.hours)+(BASE.hourly?' '+T('Currently about {0}.',yen(BASE.hourly)):'')+' '+T('Where overtime is paid in full, actual overtime adds to this.');
+  $('notes').innerHTML=[...(D.notes||[]).map(n=>`<section class="panel s6"><h2>${esc(n.title)}</h2><ul>${(n.items||[]).map(t=>`<li>${md(t)}</li>`).join('')}</ul></section>`),
+    (D.nextSteps||[]).length?`<section class="panel s6"><h2>${T('Next steps')}</h2><ul>${D.nextSteps.map(t=>`<li>${md(t)}</li>`).join('')}</ul></section>`:''].join('');
+  $('foot').textContent=m.disclaimer||T('Scores are estimates based on the postings and do not guarantee an offer.');
+  $('excPanel').hidden=!EXC.length;
+  const groups={};EXC.forEach(e=>{const r=e.reason||T('Other');(groups[r]=groups[r]||[]).push(e)});
+  $('exc').innerHTML=Object.entries(groups).map(([r,l])=>`<h3 style="font-size:13px;margin:10px 0 6px">${esc(r)} <span style="color:var(--muted);font-weight:500">${cnt(l.length)}</span></h3><div class="exc">${l.map(e=>{const u=safeUrl(e.url),n=`<b>${esc(e.company)}</b>`;return `<div>${u?`<a href="${u}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none">${n}</a>`:n} <small>${esc(String(e.location||'').slice(0,16))} · ${unitMan((e.salaryMin??'-')+'~'+(e.salaryMax??''))}</small><br><small>${esc(String(e.position||'').slice(0,48))}</small></div>`}).join('')}</div>`).join('');
+  $('dbTxt').textContent=mode==='sample'?T('Showing sample data. The person and companies are fictional.'):mode==='file'?T('Showing the data in this file ({0} jobs).',cnt(J.length)):T('Showing your data ({0} jobs). It is stored only in this browser.',cnt(J.length));
+  $('databar').hidden=mode==='file'; // a built report needs no data loader
+  $('databar').classList.toggle('mine',mode!=='sample');
+  $('useSample').hidden=mode==='sample'; $('clearMine').hidden=!hasSaved();
+}
+
+/* ---------- Dynamic sections ---------- */
+function renderPicks(){
+  const sp=srcPool();['AP','TODO','REJ','DEC','ALL'].forEach(k=>{$('c'+k).textContent=cnt(sp.filter(STF[k]).length)});
+  const el=$('picks');
+  if(st.status!=='AP'){el.innerHTML='';return}
+  const ap=sp.filter(j=>j.applied).sort((a,b)=>b.overall-a.overall);
+  el.innerHTML=`<div class="aplist"><h3>${T('Currently applied: {0}',cnt(ap.length))}</h3>${ap.map(j=>`<div class="aprow" data-uid="${j.uid}" tabindex="0" role="button">${srcTag(j.src)}<span><b>${esc(j.co)}</b><br><span style="color:var(--muted)">${esc(j.stage||j.prof.role)}</span></span><span style="font-weight:700;color:${col(j.overall)}">${j.overall}</span><span>${rngU(j)}<br><small style="color:${guarCol(j)}">${T('Guaranteed')} ${guarTxt(j)}</small></span><span>${cmTxt(j)}</span></div>`).join('')||`<div class="desc">${T('No active applications.')}</div>`}</div>`;
+  el.querySelectorAll('.aprow').forEach(b=>{const go=()=>select(+b.dataset.uid,true);b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+}
+function renderCards(){
+  let l=sorted(filtered());
+  if(st.fit)l=l.filter(j=>j.prof.fit===st.fit);
+  const lim=st.cardsAll?l.length:12, rk=rankMap();
+  $('cards').innerHTML=l.slice(0,lim).map(j=>{const p=j.prof;return `<div class="ccard ${st.sel===j.uid?'sel':''}" data-uid="${j.uid}" tabindex="0" role="button">
+    <div class="top"><div>${srcTag(j.src)}${stTags(j)}<h3>${esc(j.co)}</h3><div class="role">${esc(p.role)}</div></div><div style="text-align:right"><div class="sc" style="color:${col(j.overall)}">${j.overall}</div><small style="color:var(--muted)">${T('#{0}',rk[j.uid])}</small></div></div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">${p.ind?`<span class="ind">${esc(p.ind)}</span>`:''}${visaTag(j)}${inexpTags(j)}</div>
+    <dl><dt>${T('Product')}</dt><dd>${esc(p.prod)||'-'}</dd><dt>${T('Actual work')}</dt><dd>${esc(p.work)||'-'}</dd><dt>${T('Terms')}</dt><dd>${rngU(j)} · ${T('Guaranteed')} ${guarTxt(j)} · ${T('Fixed overtime')} ${fotTxt(j)} · ${cmTxt(j)}</dd></dl>
+    <div class="fitbar fit${p.fit}"><b>${FITL(p.fit)}</b>${esc(p.why)}</div></div>`}).join('')||`<div class="desc">${T('No matching jobs.')}</div>`;
+  $('more').innerHTML=l.length>12?`<button type="button">${st.cardsAll?T('Show less'):T('Show {0} more',cnt(l.length-12))}</button>`:'';
+  const mb=document.querySelector('#more button');if(mb)mb.onclick=()=>{st.cardsAll=!st.cardsAll;renderCards()};
+  document.querySelectorAll('#cards .ccard').forEach(c=>{const go=()=>select(+c.dataset.uid,true);c.addEventListener('click',go);c.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+}
+function renderMatrix(){
+  /* Every job of the chosen source stays on the chart; the ones outside the current tab or filter are faded. */
+  const list=srcPool(), ids=new Set(filtered().map(j=>j.uid)), rk=rankMap();
+  const lo=Math.max(0,Math.min(30,Math.floor((Math.min(100,...list.map(j=>j.condPct))-5)/10)*10));
+  const W=620,H=380,L=46,R=16,T0=14,B=40;
+  const sx=v=>L+(v-lo)/(100-lo)*(W-L-R), sy=v=>T0+(1-v/100)*(H-T0-B);
+  let g=`<rect x="${sx(65)}" y="${sy(100)}" width="${sx(100)-sx(65)}" height="${sy(50)-sy(100)}" fill="var(--good-bg)" opacity=".7"/><text x="${sx(99)}" y="${sy(97)}" font-size="11" fill="var(--good)" text-anchor="end" font-weight="700">${T('Apply first')}</text>`;
+  for(let v=0;v<=100;v+=25)g+=`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line2)"/><text x="${L-8}" y="${sy(v)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${v}</text>`;
+  for(let v=lo;v<=100;v+=10)g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${T0}" y2="${H-B}" stroke="var(--line2)"/><text x="${sx(v)}" y="${H-B+16}" font-size="11" fill="var(--muted)" text-anchor="middle">${v}</text>`;
+  g+=`<text x="${(L+W-R)/2}" y="${H-6}" font-size="11.5" fill="var(--ink2)" text-anchor="middle">${T('Condition fit')} (${CRIT.slice(0,5).map(c=>esc(c.k)).join('·')})</text>`;
+  g+=`<text x="12" y="${(T0+H-B)/2}" font-size="11.5" fill="var(--ink2)" text-anchor="middle" transform="rotate(-90 12 ${(T0+H-B)/2})">${T('Chance of passing')}</text>`;
+  const placed=[];
+  const pts=[...list].sort((a,b)=>rk[a.uid]-rk[b.uid]).map(j=>{
+    let cx=sx(j.condPct), cy=sy(j.posPct), step=0;
+    while(placed.some(p=>Math.hypot(p[0]-cx,p[1]-cy)<21)&&step<12){step++;const a=step*2.1;cx=sx(j.condPct)+Math.cos(a)*11*Math.ceil(step/3);cy=sy(j.posPct)+Math.sin(a)*11*Math.ceil(step/3);}
+    placed.push([cx,cy]);return {j,cx,cy};
+  });
+  pts.reverse().forEach(({j,cx,cy})=>{
+    g+=`<g class="dot ${st.sel===j.uid?'sel':''}" data-uid="${j.uid}" tabindex="0" role="button" opacity="${ids.has(j.uid)?1:.4}"><title>${esc(j.co)} · ${T('Terms')} ${j.condPct} · ${T('Chance')} ${j.posPct}</title><circle cx="${cx}" cy="${cy}" r="10" fill="${SCOL[j.src]}" stroke="var(--surface)" stroke-width="2"/><text x="${cx}" y="${cy+3.6}" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">${rk[j.uid]}</text></g>`;
+  });
+  const legend=[...list].sort((a,b)=>rk[a.uid]-rk[b.uid]).map(j=>`<div data-uid="${j.uid}" tabindex="0" role="button"><span class="num" style="background:${SCOL[j.src]}">${rk[j.uid]}</span><span class="nm" title="${esc(j.co)}">${esc(j.short)}</span><span class="sc">${j.overall}</span></div>`).join('');
+  $('matrix').innerHTML=list.length?`<svg class="mx" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${T('Distribution of condition fit and chance')}">${g}</svg><div class="mxlist scrollbox">${legend}</div><div class="cnt-hint" id="mxHint"></div>`:`<div class="desc">${T('No matching jobs.')}</div>`;
+  scrollHint(document.querySelector('#matrix .mxlist'),$('mxHint'),list.length,T('list'));
+  document.querySelectorAll('#matrix .dot, #matrix .mxlist div').forEach(n=>{const go=()=>select(+n.dataset.uid,true);n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+}
+function renderCommute(){
+  const ids=new Set(filtered().map(j=>j.uid));
+  const list=[...pool()].filter(j=>j.commute!=null).sort((a,b)=>a.commute-b.commute);
+  $('commute').innerHTML=list.map(j=>{
+    const v=j.commute, w=Math.min(v,50)/50*100, c=v<=25?'var(--good)':v<=35?'var(--mid)':'var(--bad)';
+    return `<div class="b" data-uid="${j.uid}" style="opacity:${ids.has(j.uid)?1:.3}"><span class="lab" title="${esc(j.co)}"><span class="num" style="background:${SCOL[j.src]};width:8px;height:8px"></span>${esc(j.short)}</span><div class="trk"><div class="fill" style="width:${w}%;background:${c}"></div></div><span class="v">${mins(v)}${j.cs==='remote'?` <small style="color:var(--good);font-weight:600">${T('Remote')}</small>`:j.tr!=null?` <small style="color:var(--muted);font-weight:500">${T('{0} transfer(s)',j.tr)}</small>`:''}</span></div>`;
+  }).join('')||`<div class="desc">${T('No jobs with commute times.')}</div>`;
+  document.querySelectorAll('#commute .b').forEach(n=>n.addEventListener('click',()=>select(+n.dataset.uid,true)));
+  scrollHint($('commute'),$('commuteHint'),list.length,T('list'));
+}
+function renderSalary(){
+  const list=[...pool()].sort((a,b)=>(gEff(b)??-1)-(gEff(a)??-1));
+  const known=list.filter(j=>j.sal.guar!=null), fids=new Set(filtered().map(j=>j.uid));
+  const over=BASE.g?known.filter(j=>gEff(j)>=BASE.g).length:0;
+  const full=known.filter(j=>j.min*10000-gEff(j)<=50000).length;
+  const avgDep=known.length?Math.round(known.reduce((a,j)=>a+Math.max(0,j.min*10000-gEff(j)),0)/known.length):0;
+  $('salKpi').innerHTML=`<div><b>${known.length}<small style="font-size:13px;color:var(--muted)">/${cnt(list.length)}</small></b><span>${T('Breakdown stated, so calculable')}</span></div>
+   <div><b class="${over?'':'down'}">${BASE.g?cnt(over):'-'}</b><span>${T('Guaranteed pay alone ≥ current {0}',man(BASE.g))}</span></div>
+   <div><b>${cnt(full)}</b><span>${T('Meets posted minimum without bonus')}</span></div>
+   <div><b>${man(avgDep)}</b><span>${T('Avg. bonus-dependent part of the minimum (calculable jobs)')}</span></div>`;
+  const box=$('salChart'), W=Math.max(560,(box.clientWidth||900)-8);
+  const ink=css('--ink')||'#18233B', mu=css('--muted')||'#6B7488', ln=css('--line2')||'#EDF0F5', b0=css('--bar0')||'#18233B', b1=css('--bar1')||'#8C95A8', sel=css('--sel')||'#EEF1FB', chip=css('--chip')||'#EEF0F4', lne=css('--line')||'#C9CED8';
+  const cv=renderSalary._c||(renderSalary._c=document.createElement('canvas').getContext('2d')); cv.font='600 12px '+getComputedStyle(document.body).fontFamily;
+  const fit=(s,mx)=>{if(cv.measureText(s).width<=mx)return s;while(s.length>1&&cv.measureText(s+'…').width>mx)s=s.slice(0,-1);return s+'…'};
+  const L=Math.min(200,Math.max(60,...list.map(j=>cv.measureText(j.short).width))+22),R=140,rowH=24,TT=22,H=TT+list.length*rowH+8,HB=H+18;
+  const top=Math.max(BASE.g||0,...list.map(j=>Math.max(j.min*10000,(gEff(j)||0))));
+  const x1=Math.max(4000000,Math.ceil(top*1.08/2000000)*2000000), sx=v=>L+v/x1*(W-L-R);
+  let g='';
+  for(let v=0;v<=x1;v+=2000000)g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${TT-6}" y2="${H}" stroke="${ln}"/><text x="${sx(v)}" y="${TT-10}" font-size="11" fill="${mu}" text-anchor="middle">${unitMan(v/10000)}</text>`;
+  list.forEach((j,i)=>{const y=TT+i*rowH,cy=y+rowH/2,s=j.sal,dim=fids.has(j.uid)?1:.3;let bars='';
+    if(s.guar!=null){
+      const b=Math.min(s.base!=null?s.base:s.mFix,s.mFix)*12, rest=s.guar-b, ot=s.est?(s.est-s.mFix)*12:0, tp=s.guar+ot, lo=j.min*10000;
+      bars+=`<rect x="${sx(0)}" y="${cy-7}" width="${sx(b)-sx(0)}" height="14" fill="${b0}"/><rect x="${sx(b)}" y="${cy-7}" width="${Math.max(0,sx(b+rest)-sx(b))}" height="14" fill="${b1}"/>`;
+      if(ot)bars+=`<rect x="${sx(s.guar)}" y="${cy-7}" width="${sx(tp)-sx(s.guar)}" height="14" fill="#13836F" opacity=".55"/>`;
+      if(lo>tp)bars+=`<rect x="${sx(tp)}" y="${cy-7}" width="${sx(lo)-sx(tp)}" height="14" fill="url(#hatch)"/>`;
+      bars+=`<text x="${sx(Math.max(lo,tp))+6}" y="${cy+4}" font-size="11" fill="${ink}" font-weight="700">${man(tp)}</text>`;
+      if(lo>tp)bars+=`<text x="${sx(Math.max(lo,tp))+64}" y="${cy+4}" font-size="10.5" fill="#B97812">${T('Min')} ${unitMan(j.min||'-')}</text>`;
+    } else bars+=`<rect x="${sx(0)}" y="${cy-7}" width="${Math.max(0,sx(j.min*10000)-sx(0))}" height="14" fill="${chip}" stroke="${lne}" stroke-dasharray="3 2"/><text x="${sx(j.min*10000)+6}" y="${cy+4}" font-size="11" fill="${mu}">${T('Pay not stated')} · ${T('Min')} ${unitMan(j.min||'-')}</text>`;
+    g+=`<g class="dot" data-uid="${j.uid}" opacity="${dim}" style="cursor:pointer"><rect x="0" y="${y+1}" width="${W}" height="${rowH-2}" fill="${st.sel===j.uid?sel:'transparent'}" rx="5"/><text x="${L-10}" y="${cy+4}" font-size="12" text-anchor="end" fill="${ink}" font-weight="600"><title>${esc(j.co)}</title>${esc(fit(j.short,L-16))}</text>${bars}</g>`;
+  });
+  if(BASE.g)g+=`<line x1="${sx(BASE.g)}" x2="${sx(BASE.g)}" y1="${TT-4}" y2="${H}" stroke="#C4473A" stroke-width="2"/><text x="${sx(BASE.g)}" y="${H+14}" font-size="11" fill="#C4473A" font-weight="700" text-anchor="middle">${T('Current {0}',man(BASE.g))}</text>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${HB}" width="${W}" height="${HB}" style="display:block" role="img" aria-label="${T('Real pay comparison')}"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBF0DC"/><rect width="3" height="6" fill="#B97812"/></pattern></defs>${g}</svg>`;
+  box.querySelectorAll('.dot').forEach(n=>n.addEventListener('click',()=>select(+n.dataset.uid,true)));
+  scrollHint(box,$('salHint'),list.length,T('chart'));
+  $('salBody').innerHTML=list.map(j=>{const s=j.sal;
+    const parts=s.mFix==null?esc(s.note):[s.base!=null?T('Base')+' '+yen(s.base):'',s.fotp?T('Fixed overtime')+' '+yen(s.fotp)+(j.fot?' ('+j.fot+'h)':''):'',s.oth?T('Allowance')+' '+yen(s.oth):'',s.est?T('avg. overtime {0}h ≈ {1}',s.otAvg??'?',yen(s.otPay)):''].filter(Boolean).join(' + ')||T('No breakdown');
+    const vs=s.est&&BASE.m?s.est-BASE.m:s.vsNow;
+    return `<tr data-uid="${j.uid}" class="${st.sel===j.uid?'sel':''}"><td><span class="co">${esc(j.short)}</span>${st.tab==='ALL'?' '+srcTag(j.src):''}</td>
+     <td class="n"><b>${s.mFix==null?T('Not stated'):yen(s.est||s.mFix)}</b></td><td style="font-size:12px;color:var(--ink2);min-width:220px">${s.nen?T('Annual salary {0} ÷ 12',unitMan(s.nen/10000))+' · ':''}${parts}</td>
+     <td class="n"><b style="color:${guarCol(j)}">${s.guar==null?'-':man(gEff(j))}</b></td><td class="n">${unitMan(j.min||'-')}</td>
+     <td class="n">${s.guar==null?'-':(j.min*10000-gEff(j)>0?man(j.min*10000-gEff(j)):'0')}</td>
+     <td class="n">${vs==null?'-':`<span class="${vs>=0?'up':'down'}">${vs>=0?'+':''}${vs.toLocaleString()}</span>`}</td>
+     <td class="n">${s.hourly==null?'-':yen(s.hourly)}</td><td style="font-size:12px;color:var(--muted)">${esc(s.btxt)}</td></tr>`}).join('');
+  document.querySelectorAll('#salBody tr').forEach(r=>r.addEventListener('click',()=>select(+r.dataset.uid,true)));
+}
+function renderTable(){
+  const rk=rankMap(), list=sorted(filtered()), gc=[0,0,0,0];list.forEach(j=>gc[GRP(j)]++);
+  $('tbody').innerHTML=list.map((j,ix)=>{
+    const [pl,pc]=posLabel(j.posPct);
+    const gh=(ix===0||GRP(list[ix-1])!==GRP(j))?`<tr class="grp-h"><td colspan="8">${T(GRPL[GRP(j)])} <span>${cnt(gc[GRP(j)])}</span></td></tr>`:'';
+    return gh+`<tr data-uid="${j.uid}" class="${st.sel===j.uid?'sel':''}" tabindex="0">
+    <td style="color:var(--muted)">${rk[j.uid]}</td>
+    <td>${st.tab==='ALL'?srcTag(j.src)+'<br>':''}<span class="co">${esc(j.co)}</span>${stTags(j)}${j.label?` <span class="pill p-gray">${lblTxt(j)}</span>`:''}${j.via?` <span class="pill p-gray">${esc(j.via)}</span>`:''}${j.added?` <span class="pill p-good">${T('added {0}',mdate(j.added))}</span>`:''}${visaTag(j)?' '+visaTag(j):''}${owPill(j)}<span class="pos">${esc(j.prof.ind)} · ${esc(j.prof.role)}</span></td>
+    <td><span class="big" style="color:${col(j.overall)}">${j.overall}</span></td>
+    <td class="hide-m"><div class="stk" title="${esc(CRIT.map((c,i)=>c.k+' '+j.s[i]+'/'+c.max).join(' · '))}">${CRIT.map((c,i)=>`<i style="width:${j.s[i]}%;background:${c.hex}"></i>`).join('')}</div></td>
+    <td style="white-space:nowrap;font-weight:600">${rngU(j)}<br><small style="font-weight:500;color:${guarCol(j)}">${T('Guaranteed')} ${guarTxt(j)}</small></td>
+    <td class="hide-m"><span class="pill ${fotCls(j)}">${fotTxt(j)}</span></td>
+    <td class="hide-m" style="white-space:nowrap">${cmTxt(j)}</td>
+    <td class="hide-m"><span class="pill ${pc}">${pl}</span></td></tr>`}).join('')||`<tr><td colspan="8" style="color:var(--muted);padding:24px 8px">${T('No jobs match these filters.')}</td></tr>`;
+  document.querySelectorAll('#tbody tr[data-uid]').forEach(r=>{const go=()=>select(+r.dataset.uid,false);r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter')go()})});
+}
+const owPill=j=>!j.ow?'':num(j.ow.score)==null?` <span class="pill p-gray">${esc(j.ow.site||T('Reputation'))} ${T('No score')}</span>`:` <span class="pill ${j.ow.score>=3.5?'p-good':j.ow.score>=3.0?'p-gray':'p-bad'}">${esc(j.ow.site||T('Reputation'))} ${j.ow.score.toFixed(2)}</span>`;
+const owTxt=j=>{
+  if(!j.ow) return `<span style="color:var(--muted)">${T('No reputation info checked')}</span>`;
+  const o=j.ow,u=safeUrl(o.url),nm=esc(o.site||T('Reputation'));
+  let s=(u?`<a href="${u}" target="_blank" rel="noopener">${nm}</a>`:nm)+' '+(num(o.score)==null?T('No score'):'<b>'+o.score.toFixed(2)+'</b>')+(num(o.reviews)!=null?' · '+T('{0} reviews',cnt(o.reviews.toLocaleString())):'');
+  const m=[];if(num(o.overtime)!=null)m.push(T('Overtime {0}h/month',o.overtime));if(num(o.paidLeave)!=null)m.push(T('Paid leave used {0}%',o.paidLeave));if(num(o.avgSalary)!=null)m.push(T('Avg. salary {0}',unitMan(o.avgSalary)));
+  if(m.length)s+='<br>'+m.join(' · ');
+  if(o.good||o.bad)s+='<ul style="margin:6px 0 0 16px;padding:0">'+(o.good?`<li><b style="color:var(--good)">${T('Positive')}</b> ${esc(o.good)}</li>`:'')+(o.bad?`<li><b style="color:var(--bad)">${T('Negative')}</b> ${esc(o.bad)}</li>`:'')+'</ul>';
+  return s;
+};
+function renderDetail(){
+  const j=J.find(x=>x.uid===st.sel), el=$('detail');
+  if(!j){el.innerHTML=`<div class="desc">${T('Select a job.')}</div>`;return}
+  const [pl,pc]=posLabel(j.posPct), cur=j.sal.est||j.sal.mFix, u=safeUrl(j.url);
+  const dd=(k,v)=>`<dt>${T(k)}</dt><dd>${v||'-'}</dd>`;
+  el.innerHTML=`${srcTag(j.src)}${j.label?` <span class="pill p-gray">${lblTxt(j)}</span>`:''}
+   <h3>${esc(j.co)}${stTags(j)}</h3><p class="p">${esc(j.pos)}</p>
+   <div class="score"><b style="color:${col(j.overall)}">${j.overall}</b><span>${T('Overall')} · ${T('Condition fit')} ${j.condPct} · ${T('Chance of passing')} <span class="pill ${pc}">${pl}</span></span></div>
+   <div class="brk">${CRIT.map((c,i)=>`<span>${esc(c.k)}</span><div class="tr"><i style="width:${Math.min(100,j.s[i]/c.max*100)}%;background:${c.hex}"></i></div><span class="v">${j.s[i]}/${c.max}</span>`).join('')}</div>
+   <div class="kv"><div><b>${rngU(j)}</b><span>${T('Salary')}</span></div><div><b>${fotTxt(j)}</b><span>${T('Fixed overtime')}</span></div><div><b>${cmTxt(j)}</b><span>${T('Commute')}${j.tr!=null&&j.commute!=null?' · '+T('{0} transfers',j.tr):''}</span></div></div>
+   <div class="base-box" style="margin-bottom:14px"><b>${T('Real pay')}</b><br>${j.sal.mFix==null?esc(j.sal.note):`${T('Fixed monthly')} <b>${yen(j.sal.mFix)}</b>${j.sal.est?' '+T('(about {0} incl. avg. overtime)',yen(j.sal.est)):''} → ${T('Guaranteed')} <b>${man(gEff(j))}</b> / ${T('Min')} ${unitMan(j.min||'-')}<br>${j.min*10000-gEff(j)>0?T('<b style="color:var(--mid)">{0}</b> up to the minimum depends on bonus etc.',man(j.min*10000-gEff(j))):T('At the posted minimum even without bonus')}${BASE.m?' · '+T('vs. current {0}/month',man(BASE.m))+` <b class="${cur>=BASE.m?'up':'down'}">${(cur-BASE.m>=0?'+':'')}${yen(cur-BASE.m)}</b>`:''}${j.sal.note?'<br><span style="color:var(--muted)">'+esc(j.sal.note)+'</span>':''}`}<br><span style="color:var(--muted)">${T('Bonus')}: ${esc(j.sal.btxt)}</span></div>
+   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">${visaTag(j)}${inexpTags(j)}</div><div class="fitbar fit${j.prof.fit}" style="margin-bottom:12px"><b>${FITL(j.prof.fit)}</b>${esc(j.prof.why)}</div>
+   <dl>${dd('Industry',esc(j.prof.ind))}${dd('Role',esc(j.prof.role))}${dd('Product',esc(j.prof.prod))}${dd('Actual work',esc(j.prof.work))}${dd('Type',TYPE(j.type))}${dd('Location',esc(j.station))}${dd('Overtime',esc(j.ot))}${dd('Requirements',esc(j.req))}${dd('Japanese',esc(j.jp))}${dd('Visa',j.visa===true?T('Stated'):j.visa===false?T('Not offered'):T('Not stated'))}
+     ${dd('What fits','<ul>'+j.pros.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>')}${dd('Concerns','<ul style="color:var(--bad)">'+j.cons.map(p=>`<li>${esc(p)}</li>`).join('')+'</ul>')}${j.ow?dd('Reputation',owTxt(j)):''}${j.upd?dd('Updated',esc(j.upd.replace(/-/g,'/'))):''}
+   </dl>${u?`<a class="open" href="${u}" target="_blank" rel="noopener">${T('Open the original posting')}</a>`:''}`;
+}
+function select(uid,scroll){st.sel=uid;renderCards();renderMatrix();renderSalary();renderTable();renderDetail();
+  if(scroll)$('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}
+function scrollHint(box,hint,n,word){if(!box||!hint)return;hint.textContent=cnt(n)+(box.scrollHeight>box.clientHeight+2?' · '+T('scroll inside the {0}',word):'')}
+function renderAll(){
+  const l=filtered();
+  if(!l.some(j=>j.uid===st.sel))st.sel=((sorted(l)[0]||pool()[0])||{}).uid??null;
+  renderPicks();renderCards();renderMatrix();renderCommute();renderSalary();renderTable();renderDetail();
+}
+
+/* ---------- Load and save data ---------- */
+function hasSaved(){try{return !!localStorage.getItem(KEY)}catch(e){return false}}
+function load(d,m){
+  $('app').hidden=false;$('badBox').hidden=true;
+  D=d;mode=m;applyDisplay();prep(D);
+  st.tab='ALL';st.sel=null;st.status=J.some(STF.AP)?'AP':'ALL';
+  document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-selected',x.dataset.st===st.status));
+  const sl=document.querySelector('#sortDD li[aria-selected=true]');if(sl)document.querySelector('#sortDD .lab').textContent=sl.textContent;
+  renderStatic();fixGrids();renderAll();
+}
+/* Data built into this file is the user's own. If it is broken, say so; never fall back to the sample. */
+function loadEmbedded(){
+  const t=$('report-data').textContent.trim();
+  if(!t||t==='null') return false;
+  let d,errs;
+  try{d=JSON.parse(t)}catch(e){errs=[T('Could not read as JSON: {0}',e.message)]}
+  if(!errs){if(d&&d.display) applyLang(d.display);errs=check(d)}
+  if(!errs.length){try{load(d,'file');return true}catch(e){console.error(e);errs=[T('An error occurred while drawing: {0}',e.message)]}}
+  $('app').hidden=true;$('badBox').hidden=false;$('dbTxt').textContent='';$('useSample').hidden=false;$('clearMine').hidden=!hasSaved();
+  $('badBox').innerHTML=`<h2>${T('Please fix')}</h2><p>${T("This file has your data, but the report can't be drawn until these points are fixed. Ask your AI agent to rebuild it.")}</p><ul>${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  return true;
+}
+function boot(){
+  if(loadEmbedded()) return;
+  let saved=null;
+  try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(!check(d).length)saved=d}}catch(e){}
+  try{load(saved||SAMPLE,saved?'mine':'sample')}catch(e){console.error(e);load(SAMPLE,'sample')}
+}
+function showErr(m){$('inErr').innerHTML=m}
+function applyText(t){
+  let d;
+  try{d=JSON.parse(t)}catch(e){showErr(T('Could not read as JSON: {0}',esc(e.message)));return}
+  const errs=check(d);
+  if(errs.length){showErr('<b>'+T('Please fix')+'</b><ul>'+errs.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>');return}
+  try{load(d,'mine')}catch(e){showErr(T('An error occurred while drawing: {0}',esc(e.message)));boot();return}
+  let saved=true;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){saved=false}
+  $('clearMine').hidden=!saved;
+  if(!saved)$('dbTxt').textContent=T('Showing your data. This browser can\'t store it, so load it again next time.');
+  closeIn();window.scrollTo(0,0);
+}
+const openIn=()=>{$('inBox').hidden=false;showErr('');$('jsonIn').focus()};
+const closeIn=()=>{$('inBox').hidden=true;$('openIn').focus()};
+$('openIn').addEventListener('click',openIn);
+$('closeIn').addEventListener('click',closeIn);
+$('inBox').addEventListener('click',e=>{if(e.target===$('inBox'))closeIn()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('inBox').hidden)closeIn()});
+$('applyIn').addEventListener('click',()=>applyText($('jsonIn').value));
+$('fileIn').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('jsonIn').value=r.result;applyText(r.result)};r.onerror=()=>showErr(T('Could not read the file'));r.readAsText(f)});
+$('useSample').addEventListener('click',()=>load(SAMPLE,'sample'));
+$('clearMine').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}if(!loadEmbedded())load(SAMPLE,'sample')});
+$('copySample').addEventListener('click',async()=>{const b=$('copySample');try{await navigator.clipboard.writeText(JSON.stringify(SAMPLE,null,1));b.textContent=T('Copied')}catch(e){b.textContent=T('Copy was blocked');$('jsonIn').value=JSON.stringify(SAMPLE,null,1);openIn()}setTimeout(()=>b.textContent=T('Copy sample JSON'),2200)});
+
+document.querySelectorAll('.stab').forEach(t=>t.addEventListener('click',()=>{st.status=t.dataset.st;document.querySelectorAll('.stab').forEach(x=>x.setAttribute('aria-selected',x===t));st.sel=null;renderAll()}));
+document.querySelectorAll('.chip[data-f]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.f;st.f[k]=!st.f[k];b.setAttribute('aria-pressed',st.f[k]);renderAll()}));
+document.querySelectorAll('.chip[data-fit]').forEach(b=>b.addEventListener('click',()=>{st.fit=+b.dataset.fit;document.querySelectorAll('.chip[data-fit]').forEach(x=>x.setAttribute('aria-pressed',x===b));st.cardsAll=false;renderCards()}));
+{const dd=$('sortDD'),btn=dd.querySelector('.dd-btn'),menu=dd.querySelector('.dd-menu'),items=[...menu.querySelectorAll('li')];let ai=0;
+  const mark=()=>items.forEach((it,i)=>it.classList.toggle('act',i===ai));
+  const open=o=>{dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);if(o){ai=items.findIndex(i=>i.getAttribute('aria-selected')==='true');mark();menu.focus()}};
+  const pick=it=>{items.forEach(i=>i.setAttribute('aria-selected',i===it));btn.querySelector('.lab').textContent=it.textContent;st.sort=it.dataset.v;open(false);btn.focus();renderTable();renderCards()};
+  btn.addEventListener('click',()=>open(!dd.classList.contains('open')));
+  items.forEach((it,i)=>{it.addEventListener('click',()=>pick(it));it.addEventListener('mouseenter',()=>{ai=i;mark()})});
+  menu.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){ai=Math.min(items.length-1,ai+1);mark();e.preventDefault()}else if(e.key==='ArrowUp'){ai=Math.max(0,ai-1);mark();e.preventDefault()}else if(e.key==='Enter'||e.key===' '){pick(items[ai]);e.preventDefault()}else if(e.key==='Escape'){open(false);btn.focus()}});
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))open(false)});
+}
+let rsT;const ro=new ResizeObserver(()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(J)renderSalary()},150)});ro.observe($('salChart'));
+addEventListener('claude:export',e=>e.detail.setRows('#rankTbl',sorted(J).map(j=>({[T('Source')]:SRC[j.src],[T('Company')]:j.co,[T('Position')]:j.pos,[T('Status')]:T(GRPL[GRP(j)])+(j.stage?' · '+j.stage:''),[T('Overall')]:j.overall,[T('Condition fit')]:j.condPct,[T('Chance of passing')]:j.posPct,[T('Salary (min / guaranteed)')]:rngU(j)+' / '+guarTxt(j),[T('Fixed overtime')]:fotTxt(j),[T('Commute')]:cmTxt(j),[T('Requirements')]:j.req,[T('What fits')]:j.pros.join(' / '),[T('Concerns')]:j.cons.join(' / '),URL:j.url}))));
+boot();
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
